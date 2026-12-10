@@ -18,6 +18,14 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
   const [selected, setSelected] = useState<Project | null>(null);
 
   const { pingProjectId, pingProject, highlightSection, setHighlightSection, projectFilter, toggleProjectFilter } = useJarvisStore();
+  const requestedProject = useJarvisStore((s) => s.requestedProject);
+  const openProject = useJarvisStore((s) => s.openProject);
+  useEffect(() => {
+    if (!requestedProject) return;
+    const p = PROJECTS.find((x) => x.id === requestedProject);
+    if (p) setSelected(p);
+    openProject(null);
+  }, [requestedProject, openProject]);
   const shown = projectFilter ? PROJECTS.filter((p) => p.category === projectFilter) : PROJECTS;
   const rowRefs  = useRef<Record<string, HTMLButtonElement | null>>({});
   const pinging  = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
@@ -50,6 +58,7 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
     <>
       <motion.div
         className="panel-scan relative bg-[#050a0a]"
+        data-section="projects"
         animate={isHighlighted
           ? { boxShadow: ["inset 0 0 8px rgba(0,229,255,0.05)", "0 0 20px rgba(0,229,255,0.5)", "inset 0 0 8px rgba(0,229,255,0.05)"] }
           : { boxShadow: "inset 0 0 8px rgba(0,229,255,0.05)" }

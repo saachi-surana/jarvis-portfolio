@@ -7,6 +7,7 @@ import { takeShots, reducedMotion, type Target } from "./verify/shots";
 import { scrollCycle } from "./verify/scrollTest";
 import { overlayTest } from "./verify/overlayTest";
 import { widgetTest } from "./verify/widgetTest";
+import { paletteTest } from "./verify/paletteTest";
 import { watchConsole, waitForBoot } from "./verify/helpers";
 
 const args = process.argv.slice(2);
@@ -47,6 +48,7 @@ async function main() {
       await page.mouse.move(720, 450);
       for (const m of ["wheel-fast", "wheel-slow", "keyboard"] as const) await scrollCycle(page, m, "chromium", fails);
       await widgetTest(page, fails, notes);
+      await paletteTest(page, fails);
       await ctx.close();
       await b.close();
     }

@@ -58,6 +58,14 @@ export default function TopBar() {
         </div>
 
         <div className="flex items-center gap-4 relative z-0 shrink-0">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event("jarvis:palette"))}
+            className="hidden md:inline-flex items-center font-mono text-[0.65rem] tracking-[0.2em] uppercase text-[#94a3b8] hover:text-[#00e5ff] px-2 min-h-[32px] whitespace-nowrap"
+            aria-label="Open command palette (Command K)"
+          >
+            // CMD <span className="ml-1 text-[#00b8cc]">&#8984;K</span>
+          </button>
           <ContactButton />
           <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase hidden lg:inline">
             // SYSTEM ONLINE

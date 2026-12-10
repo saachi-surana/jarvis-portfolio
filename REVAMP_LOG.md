@@ -148,3 +148,22 @@
   main/revamp/revamp-auto and PRs. Fails on a11y < 95 or SEO < 90; perf < 85 is a warning (CI
   runners render WebGL in software). Reports are uploaded as a workflow artifact (not public storage).
 - Checked: verify `chunk7-a` (one WebKit "no WebGL context" note; re-run `chunk7-wk` clean).
+
+## Chunk 8 — extras (44, 46, 47; 45 and 48 skipped)
+- 44 ⌘K / Ctrl+K palette (`components/command/*`, commands in `lib/commands.ts`), styled as a
+  "JARVIS://" terminal prompt. Also opens from a "// CMD ⌘K" button in the TopBar (md+).
+  Commands: navigate (splash, HUD, projects, experience, skills, operator profile), open any
+  project overlay (scrolls into the HUD first), project pages, dial filters, email / copy email /
+  GitHub / LinkedIn, reactor modes. Arrow keys + Enter, Escape (capture phase, so it doesn't
+  trigger Escape-to-home), focus returns to where it was. Panels now carry `data-section`.
+- 46 Easter eggs (`components/command/EasterEggs.tsx`):
+  1. Konami code (↑↑↓↓←→←→BA) → reactor OVERDRIVE + JARVIS: "Cheat code accepted. Overdrive engaged."
+  2. "SELF DESTRUCT" in the palette → RED ALERT, then after 4 s "Self-destruct cancelled. Nice try."
+  (The existing "iron man" chat reply is still there.)
+- 47 `/projects/[slug]` (9 static pages: jarvis, studysync, notion-planner, query, snip, trafficop,
+  stellar-classification, flexnet, bin-sentinel). Built only from lib/projects.ts via the same
+  ProjectDetails body as the overlay (h1 on the page); per-page title/description/canonical; in the
+  sitemap; "NEXT // <project>" link. The overlay has a new "PROJECT PAGE →" link.
+- Checked: verify `chunk8-b` (new paletteTest: ⌘K from the splash, "flexnet" + Enter opens the
+  overlay, Escape closes without moving the page, all 9 project pages 200 with an h1).
+  Screenshots: palette at 1440, Bin Sentinel page at 393.

@@ -89,7 +89,7 @@ stay as-is unless Saachi asks.
 ## Current Step
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
 Step 0 iPhone fixes DONE. Chunk 3 DONE (dive default; ?transition=rings|charge dev-only).
-Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Chunk 7 DONE (39/40 skipped, need accounts). Next: Chunk 8 (44, 46, 47). Verify every step with `npx tsx scripts/verify.ts <step>`.
+Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Chunk 7 DONE (39/40 skipped, need accounts). Chunk 8 DONE (44, 46, 47; 45 sound + 48 /now skipped). Next: polish pass. Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
 
@@ -175,10 +175,10 @@ scrolling HTML, camera driven by scroll progress.
 - [DONE] 43. Lighthouse in CI
 
 ### Chunk 8 — Extras
-- [ ] 44. ⌘K command palette styled as the JARVIS terminal
+- [DONE] 44. ⌘K command palette styled as the JARVIS terminal
 - [ ] 45. Optional sound, off by default
-- [ ] 46. Easter eggs
-- [ ] 47. Full project pages at `/projects/[slug]` (MDX)
+- [DONE] 46. Easter eggs
+- [DONE] 47. Full project pages at `/projects/[slug]` (built from lib/projects.ts, no MDX)
 - [ ] 48. `/now` page
 
 ---

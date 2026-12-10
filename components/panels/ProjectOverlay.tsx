@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import type { Project } from "@/lib/projects";
 import { SPRING } from "@/lib/animations";
 import ProjectDetails from "./ProjectDetails";
+import ProjectLinks from "./ProjectLinks";
 import { useVisualViewportBox } from "@/lib/useVisualViewportBox";
 
 interface ProjectOverlayProps {
@@ -101,33 +102,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         <div className="flex flex-col gap-5 px-6 pb-6 pt-2">
           <ProjectDetails project={project} />
 
-          {/* Links */}
-          <div className="flex flex-col gap-2">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between px-4 py-3 font-ui font-semibold text-[0.78rem] tracking-[0.15em] text-[#00e5ff] uppercase transition-colors duration-150 hover:bg-[rgba(0,229,255,0.06)]"
-              style={{ border: "1px solid rgba(0,229,255,0.32)" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span>{project.githubLabel ?? "VIEW ON GITHUB"}</span>
-              <span className="font-mono text-[0.75rem]">&rarr;</span>
-            </a>
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 font-ui font-semibold text-[0.78rem] tracking-[0.15em] text-[#00b8cc] uppercase transition-colors duration-150 hover:bg-[rgba(0,229,255,0.04)]"
-                style={{ border: "1px solid rgba(0,229,255,0.18)" }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <span>LIVE DEPLOYMENT</span>
-                <span className="font-mono text-[0.75rem]">&rarr;</span>
-              </a>
-            )}
-          </div>
+          <ProjectLinks project={project} showPage />
 
           {/* Close hint */}
           <button

@@ -43,6 +43,7 @@ export default function Panel({
       }
       transition={{ duration: 0.8 }}
       data-operator-target={dataOperatorTarget || undefined}
+      data-section={sectionId}
       style={{
         border: `1px solid ${isHighlighted ? "#00e5ff" : "rgba(0,229,255,0.25)"}`,
         ...style,

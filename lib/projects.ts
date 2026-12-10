@@ -104,3 +104,7 @@ export const PROJECTS: Project[] = [
     githubLabel: "VIEW ON GITHUB (TEAMMATE'S REPO)",
   },
 ];
+
+// URL slug for /projects/[slug], e.g. "STELLAR CLASSIFICATION" → "stellar-classification".
+export const projectSlug = (p: Project) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const projectBySlug = (slug: string) => PROJECTS.find((p) => projectSlug(p) === slug);

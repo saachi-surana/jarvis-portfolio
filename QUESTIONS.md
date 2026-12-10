@@ -16,3 +16,7 @@
    default sans-serif, not Space Mono/Orbitron. Default: left as-is. Want it re-done in the HUD fonts?
 6. **/resume route (step 41)** — needs a resume PDF in /public. Default: skipped; chat still says
    "available on request".
+7. **Sound (step 45) and /now page (step 48)** — skipped per the work order. A /now page needs
+   your current-focus copy. Default: not built.
+8. **Easter egg lines** — wrote two short JARVIS lines for the Konami code and the palette's
+   SELF DESTRUCT (see REVAMP_LOG Chunk 8). They're jokes, not facts. Keep, reword, or drop?

@@ -74,7 +74,7 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
   };
 
   return (
-    <Panel noPadding>
+    <Panel noPadding sectionId="experience">
       <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
         // EXPERIENCE
       </h2>

@@ -11,19 +11,20 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function ProjectDetails({ project }: { project: Project }) {
+export default function ProjectDetails({ project, headingLevel = "h2" }: { project: Project; headingLevel?: "h1" | "h2" }) {
+  const Heading = headingLevel;
   return (
     <>
       <div>
         <p className="font-mono text-[0.62rem] tracking-[0.22em] text-[#00b8cc] uppercase mb-2">
           // PROJECT_{project.id}
         </p>
-        <h2
+        <Heading
           className="font-ui font-bold text-[1.5rem] tracking-[0.06em] text-white uppercase leading-none"
           style={{ textShadow: "0 0 12px rgba(255,255,255,0.1)" }}
         >
           {project.name}
-        </h2>
+        </Heading>
         <p className="font-ui font-medium text-[1rem] leading-[1.45] text-[#00e5ff] mt-2">
           {project.summary}
         </p>
