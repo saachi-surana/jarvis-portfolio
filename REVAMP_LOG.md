@@ -1,6 +1,55 @@
 # REVAMP_LOG — unattended session on `revamp-auto` (Dec 10, 2026)
 
-(Final summary goes at the top when the session ends.)
+## Final summary (read this first)
+
+**Branch:** `revamp-auto` (from `revamp`), pushed. main, dev and revamp untouched; nothing merged.
+
+**Preview:** Vercel builds every push to revamp-auto (all succeeded). Branch URL:
+https://jarvis-portfolio-git-revamp-auto-saachi-suranas-projects.vercel.app.
+It's behind Vercel Deployment Protection, so you need to be logged in to Vercel to open it
+(or turn on a shareable link in the Vercel dashboard to test on other phones).
+
+**Done**
+- Step 0: iPhone fixes (svh/lvh + safe areas, boot spacing, SCROLL cue, overlay close in WebKit).
+- Chunk 3: one persistent canvas, scroll-scrubbed dive with the operator-card morph. It's a
+  pure function of scroll and fully reversible; old locked sequence deleted; layering bugs fixed.
+- Chunk 4 (21–26): selective bloom, adaptive DPR, offscreen pause, reduced-motion/low-power path,
+  skip link, headings, focus styles.
+- Chunk 6 (32, 34, 37, 38): live Seattle weather/pressure, public GitHub stats, dials filter
+  projects, all via cached server routes.
+- Chunk 5 (28–31): cursor-reactive particles, scroll-velocity response, GLSL plasma core, panel
+  scan reveal, project-row glitch hover.
+- Chunk 7 (42, 43, part of 41): sitemap, robots, JSON-LD Person, themed 404, OG check, UTM helper,
+  Lighthouse CI workflow (passing on GitHub Actions).
+- Chunk 8 (44, 46, 47): ⌘K command palette, 2 easter eggs, `/projects/[slug]` pages.
+- Polish: splash card aligned to the HUD panel grid, new poster, fixed a real phone layout jump
+  (canvas default size).
+
+**Comparing the three transitions:** run `npm run dev`, then open
+`http://localhost:3000/` (dive, default), `http://localhost:3000/?transition=rings`, and
+`http://localhost:3000/?transition=charge` (press and hold on the splash, or just scroll).
+The parameter only works in dev; production always uses the dive.
+
+**Lighthouse (mobile, M4 GPU):**
+
+| | Perf | A11y | Best practices | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| Before (`revamp`) | 50 | 90 | 100 | 100 | 4.9 s | 5,110 ms | 0.004 |
+| After (`revamp-auto`) | 99 | 100 | 100 | 100 | 2.3 s | 40 ms | 0 |
+
+**Left to do**
+- 27: test on a real iPhone (Safari) and Android (Chrome) via the preview.
+- 33 Spotify, 35 WakaTime, 36 visitor ping/city: need keys or accounts.
+- 39/40 Vercel Analytics/PostHog: need your accounts. 41 `/resume`: needs a PDF.
+- 45 sound and 48 `/now`: skipped per the work order.
+- LinkedIn Post Inspector check once saachi.dev points at this deploy.
+
+**Questions:** see QUESTIONS.md (8 items, each with the default I used).
+
+**Re-verify:** `npx tsx scripts/verify.ts <name>` (build + Playwright, all sizes + WebKit iPhone);
+`scripts/lighthouse.sh <name>` for mobile Lighthouse.
+
+---
 
 ## Setup
 - Branch `revamp-auto` from `revamp`. Added devDeps `@playwright/test`, `tsx`; deps `gsap`, `lenis` (for Chunk 3).
@@ -147,6 +196,8 @@
 - 43 `.github/workflows/lighthouse.yml` + `lighthouserc.json`: mobile Lighthouse CI on pushes to
   main/revamp/revamp-auto and PRs. Fails on a11y < 95 or SEO < 90; perf < 85 is a warning (CI
   runners render WebGL in software). Reports are uploaded as a workflow artifact (not public storage).
+- CI fix (later): the first runs failed because `preset: "perf"` limited Lighthouse to the
+  performance category, so a11y/SEO had no score. Removed the preset; the run now passes.
 - Checked: verify `chunk7-a` (one WebKit "no WebGL context" note; re-run `chunk7-wk` clean).
 
 ## Chunk 8 — extras (44, 46, 47; 45 and 48 skipped)
