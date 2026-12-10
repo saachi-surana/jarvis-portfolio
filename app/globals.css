@@ -343,7 +343,8 @@ body::after {
   bottom: calc(var(--toolbar-gap) + max(1.75rem, calc(env(safe-area-inset-bottom) + 1.25rem)));
 }
 @media (min-width: 640px) {
-  .splash-id { left: 12px; right: auto; top: 64px; bottom: auto; }
+  /* Same inset as the HUD's first left-sidebar panel (TopBar + sidebar padding). */
+  .splash-id { left: 12px; right: auto; top: 62px; bottom: auto; }
 }
 
 /* Accessibility: skip link + visible focus everywhere */

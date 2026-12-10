@@ -107,5 +107,7 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
     return () => cancelAnimationFrame(rafRef.current);
   }, [size]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="block shrink-0" />;
+  // Sized in markup so the first paint (before the effect) isn't the 300×150
+  // canvas default, which briefly widened the mobile layout (CLS).
+  return <canvas ref={canvasRef} aria-hidden="true" width={size} height={size} style={{ width: size, height: size }} className="block shrink-0" />;
 }

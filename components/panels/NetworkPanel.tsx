@@ -29,7 +29,7 @@ export default function NetworkPanel(_props: NetworkPanelProps) {
       {/* Radar + data rows */}
       <div className="flex items-center gap-4 px-4 py-3">
         <RadarDisplay size={80} />
-        <div className="flex flex-col gap-[3px] flex-1">
+        <div className="flex flex-col gap-[3px] flex-1 min-w-0">
           <DataRow label="PING"      value="24ms"      valueColor="cyan"  />
           <DataRow label="BANDWIDTH" value="783 Mb/s"  valueColor="white" />
           <DataRow label="STATUS"    value="NOMINAL"   valueColor="cyan"  />

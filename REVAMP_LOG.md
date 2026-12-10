@@ -167,3 +167,18 @@
 - Checked: verify `chunk8-b` (new paletteTest: ⌘K from the splash, "flexnet" + Enter opens the
   overlay, Escape closes without moving the page, all 9 project pages 200 with an h1).
   Screenshots: palette at 1440, Bin Sentinel page at 393.
+
+## Polish pass
+- Contact sheets reviewed at 1440/1024/768/393 + iPhone (WebKit): splash t0, transition 25–100%,
+  HUD, overlay, palette, project page, 404. No overlaps or clipped text found.
+- Splash card top 64 → 62px so it lines up exactly with the HUD's first left-sidebar panel
+  (measured: card 12,62 vs CLOCK panel 12,62 at 1440/1024/768). Nothing else moved.
+- Poster (`public/reactor-poster.jpg`) re-cut from a real-GPU (Metal) frame; the old one had
+  the software-GL grey haze. 68 KB.
+- Real mobile bug found via CLS: the Network panel radar and the Voice waveform `<canvas>`
+  rendered at the browser default 300×150 until their effects ran, which briefly made the phone
+  layout 472px wide (page zoomed out, then snapped back). Both now get their size in markup.
+  Mobile Lighthouse CLS 0.071 → 0.
+- Final Lighthouse (mobile): perf 99, a11y 100, best practices 100, SEO 100
+  (LCP 2.3 s, TBT 40 ms, CLS 0).
+- Checked: verify `polish-a`, `polish-b` pass.

@@ -59,7 +59,9 @@ export default function Waveform({ width = 240, height = 40, color = "#00e5ff" }
       ref={canvasRef}
       aria-hidden="true"
       className="block"
-      style={{ imageRendering: "pixelated" }}
+      width={width}
+      height={height}
+      style={{ width, height, imageRendering: "pixelated" }}
     />
   );
 }
