@@ -204,7 +204,7 @@ scrolling HTML, camera driven by scroll progress.
 - Right sidebar order: OperatorID → Projects → Experience → Vitals → Network
 - Left sidebar order: Clock → About → Skills → Location → Operator → Diagnostics → Voice → Atmospheric
 - ROUTING: SINGLE URL. "/" = SplashSection (100vh) stacked above JarvisHUD (100vh, skipBoot). /hud redirects to "/" (307).
-- JarvisHUD root: `relative isolate transform-gpu` (containing block for fixed overlays). Do NOT change ProjectOverlay to absolute.
+- JarvisHUD root: `relative isolate transform-gpu` (containing block for fixed overlays — on phones that makes `fixed` relative to the multi-screen HUD). ProjectOverlay and the contact toast are therefore portaled to document.body. ProjectOverlay pushes a history entry on open (back gesture closes it; all close paths call history.back(), popstate closes; state is spread from history.state so Next's router keeps working); sticky [×] CLOSE (44px), bottom label hides [ESC] on hover:none devices. SplashIdentity hides itself once scrollY > 0.5×innerHeight (on iOS the 100vh splash is taller than innerHeight, so a strip of it stayed above the HUD).
 - SplashSection.runSequence: scroll-locked exit sequence; overlay reactor lands on HUD reactor via measured reactorCenter/reactorHeight from mouseZoneStore; tunables Z_RATIO, EXIT_MS. (To be replaced in Chunk 3.)
 - ArcReactor props: fullScreen (camera z=8.5, bloom 3.0, 3000 particles, nav disabled), paused (frameloop never), transparent (alpha canvas, no Vignette), spinningUp
 - Zone-based tilt: tiltMult = zone!=="IDLE" ? 0.42 : 0.28; mouseZoneStore IDLE_RADIUS=200px, atan2 zones, 400ms debounce

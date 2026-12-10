@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/projects";
 import { SPRING } from "@/lib/animations";
@@ -11,17 +12,43 @@ interface ProjectOverlayProps {
   onClose: () => void;
 }
 
+const OVERLAY_KEY = "projectOverlay";
+
 export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
+  // Opening pushes a history entry, so the phone back gesture / back button
+  // closes the overlay instead of leaving the site. Every other close path
+  // goes through history.back(), and popstate does the actual close. The
+  // existing state is copied so Next's router still recognizes the entry.
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    if (!window.history.state?.[OVERLAY_KEY]) {
+      window.history.pushState({ ...window.history.state, [OVERLAY_KEY]: true }, "");
+    }
+    const onPop = () => onClose();
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, [onClose]);
 
-  return (
-    <div className="fixed inset-0 z-40" onClick={onClose}>
+  const requestClose = useCallback(() => {
+    if (window.history.state?.[OVERLAY_KEY]) window.history.back();
+    else onClose();
+  }, [onClose]);
+
+  // Capture phase + stopImmediatePropagation: Escape closes the overlay
+  // without also triggering TopBar's Escape-to-home scroll.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopImmediatePropagation();
+      requestClose();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [requestClose]);
+
+  // Portaled to document.body: inside JarvisHUD's transform-gpu, "fixed" is
+  // relative to the whole HUD, which on phones is several screens tall.
+  return createPortal(
+    <div className="fixed inset-0 z-[2147482000]" onClick={requestClose}>
       {/* Backdrop */}
       <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.65)" }} />
 
@@ -46,11 +73,23 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
           style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }}
         />
 
-        <div className="flex flex-col gap-5 p-6 min-h-full">
-          <ProjectDetails project={project} />
+        {/* Sticky close: stays reachable while the panel scrolls (44px tap target). */}
+        <div className="sticky top-0 z-10 flex justify-end h-0">
+          <button
+            type="button"
+            onClick={requestClose}
+            aria-label="Close project details"
+            className="min-w-[44px] min-h-[44px] px-3 mt-2 mr-2 font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[#00e5ff] bg-[#070d0d] hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+            style={{ border: "1px solid rgba(0,229,255,0.35)" }}
+          >
+            [&times;] CLOSE
+          </button>
+        </div>
 
-          {/* Spacer */}
-          <div className="flex-1" />
+        {/* Content flows naturally: no min height or spacer, so the links sit
+            right after the details instead of at the bottom of the screen. */}
+        <div className="flex flex-col gap-5 p-6 pt-16">
+          <ProjectDetails project={project} />
 
           {/* Links */}
           <div className="flex flex-col gap-2">
@@ -82,13 +121,14 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
 
           {/* Close hint */}
           <button
-            onClick={onClose}
-            className="font-mono text-[0.58rem] tracking-[0.2em] text-[#475569] uppercase hover:text-[#94a3b8] transition-colors duration-150 text-left"
+            onClick={requestClose}
+            className="min-h-[44px] font-mono text-[0.58rem] tracking-[0.2em] text-[#475569] uppercase hover:text-[#94a3b8] transition-colors duration-150 text-left"
           >
-            [ESC] CLOSE
+            <span className="[@media(hover:none)]:hidden">[ESC] </span>CLOSE
           </button>
         </div>
       </motion.div>
-    </div>
+    </div>,
+    document.body,
   );
 }
