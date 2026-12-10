@@ -13,18 +13,19 @@ function freePort() {
   }
 }
 
-export async function startServer(skipBuild: boolean): Promise<ChildProcess> {
-  if (!skipBuild) {
+// dev=true runs `next dev` instead (for the dev-only ?transition= prototypes).
+export async function startServer(skipBuild: boolean, dev = false): Promise<ChildProcess> {
+  if (!skipBuild && !dev) {
     console.log("[verify] npm run build ...");
     execSync("npm run build", { stdio: "inherit" });
   }
   freePort();
-  const proc = spawn("npx", ["next", "start", "-p", String(PORT)], {
+  const proc = spawn("npx", ["next", dev ? "dev" : "start", "-p", String(PORT)], {
     stdio: ["ignore", "pipe", "pipe"],
     detached: true,
   });
   proc.stderr?.on("data", (d) => process.stderr.write(`[next] ${d}`));
-  const deadline = Date.now() + 60_000;
+  const deadline = Date.now() + 180_000;
   while (Date.now() < deadline) {
     try {
       const r = await fetch(BASE);

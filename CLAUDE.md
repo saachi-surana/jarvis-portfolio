@@ -87,7 +87,9 @@ stay as-is unless Saachi asks.
 ---
 
 ## Current Step
-REVAMP — Chunk 2 DONE and committed on branch `revamp` (pushed to origin; step 8 resume still deferred). Next: Chunk 3 (step 13). Start by prototyping transition directions and asking Saachi which she likes.
+REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
+Step 0 iPhone fixes DONE. Chunk 3 DONE (dive default; ?transition=rings|charge dev-only).
+Next: Chunk 4 (steps 21–27). Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
 
@@ -121,14 +123,14 @@ measured HUD reactor, and `transform-gpu` on JarvisHUD to contain fixed
 overlays. It works but is fragile and still causes overlay/layering bugs.
 Target architecture (Option A): one route, ONE fixed canvas behind normal
 scrolling HTML, camera driven by scroll progress.
-- [ ] 13. One persistent canvas via `next/dynamic` with `ssr: false`, `aria-hidden`
-- [ ] 14. Name, headings, projects, experience stay server-rendered HTML outside the canvas component
-- [ ] 15. Static `<img>` poster of the reactor first (counts for LCP), then load Three.js once the hero is visible
-- [ ] 16. GSAP ScrollTrigger maps scroll 0→1 to the new transition (see direction below) and then to a drift/tint change per HUD section. Fully replaces runSequence + overlay crossfade + dual canvases
-- [ ] 17. Lenis on desktop only; sync with `lenis.on('scroll', ScrollTrigger.update)` + GSAP ticker; no scrollerProxy. (Caps at 60fps on Safari; lags with position:fixed on older macOS Safari)
-- [ ] 18. One page-wide scroll — no independently scrolling sidebars
-- [ ] 19. Fix layering bugs seen on the live site (Dec 9): ArcReactorLabels (drei Html: coords/ALT/SEC) render above panels and overlap the Experience card; Experience appears twice (FloatingCard over reactor + right column — verify the FloatingCard removal was actually deployed); footer text wrapping (// RESTART, operator line); duplicate footer clock
-- [ ] 20. One short pinned "panels power on" beat (< ~1 viewport). Pinning is jittery on mobile; `normalizeScroll` breaks long-press on links — keep it minimal
+- [DONE] 13. One persistent canvas via `next/dynamic` with `ssr: false`, `aria-hidden`
+- [DONE] 14. Name, headings, projects, experience stay server-rendered HTML outside the canvas component
+- [DONE] 15. Static `<img>` poster of the reactor first (counts for LCP), then load Three.js once the hero is visible
+- [DONE] 16. GSAP ScrollTrigger maps scroll 0→1 to the new transition (see direction below) and then to a drift/tint change per HUD section. Fully replaces runSequence + overlay crossfade + dual canvases
+- [DONE] 17. Lenis on desktop only; sync with `lenis.on('scroll', ScrollTrigger.update)` + GSAP ticker; no scrollerProxy. (Caps at 60fps on Safari; lags with position:fixed on older macOS Safari)
+- [DONE] 18. One page-wide scroll — no independently scrolling sidebars
+- [DONE] 19. Fix layering bugs seen on the live site (Dec 9): ArcReactorLabels (drei Html: coords/ALT/SEC) render above panels and overlap the Experience card; Experience appears twice (FloatingCard over reactor + right column — verify the FloatingCard removal was actually deployed); footer text wrapping (// RESTART, operator line); duplicate footer clock
+- [DONE] 20. One short pinned "panels power on" beat (< ~1 viewport). Pinning is jittery on mobile; `normalizeScroll` breaks long-press on links — keep it minimal
 - BRANCHES: Chunk 2 + 3 work happens on `revamp` (branched from main after Chunk 1). `dev` holds an older, UNMERGED fake-scroll / Lusion-style experiment (components/effects/FakeScroll.tsx, lib/scrollStore.ts; it also deletes FloatingCard, ChevronHints, mouseZoneStore). Look at it as reference for Chunk 3 (`git show dev:components/effects/FakeScroll.tsx`), but don't merge it and leave dev untouched.
 - DIRECTION FROM SAACHI: the current locked transition only exists because it was the version that didn't break. She does NOT want to keep it. She wants a new transition that's more interactive and even cooler. Not being skippable is not a requirement. Replace it fully; don't try to preserve or patch the old sequence.
 - Transition ideas to prototype and show her (ask which direction she likes before building it out fully):
@@ -192,7 +194,14 @@ scrolling HTML, camera driven by scroll progress.
 - Running `next build` while `next dev` is running overwrites .next and the dev page 404s its chunks — stop dev (or `rm -rf .next`) and restart.
 - Saachi disliked the mouse-zone FloatingCards — don't bring them back.
 
-## Key Architecture Notes (current state, pre-Chunk 3)
+## Key Architecture Notes (post-Chunk 3: some bullets below are historical)
+- CHUNK 3 ARCHITECTURE: app/page.tsx (server) = SceneLayer (one fixed canvas, components/scene/*,
+  poster img under it) + ScrollDriver (ScrollTrigger + Lenis desktop, writes lib/scrollProgress)
+  + SplashLayer (boot, card, cue, flash) + #transition-spacer (150svh) + HudStage(JarvisHUD).
+  Visuals = pose(p) from lib/transitionCurves.ts. Reactor placement: lib/reactorCamera.ts
+  (splashLayout / hudLayout / placementToWorld); HUD slot = [data-reactor-slot] in CenterPanel.
+  Keyboard scroll: lib/keyboardScroll.ts. drei Html must use useCanvasPortal (else lands in body).
+  SplashSection/runSequence/ArcReactor.tsx/SplashCameraFit were deleted.
 - State management: Zustand store at lib/store.ts (reactorMode, pingProjectId, highlightSection, pendingMessage, showAbout)
 - Panel highlight system: Panel.tsx accepts sectionId prop → reads highlightSection from Zustand → pulses glow
 - Ring→section map: outer 5 rings = PROJECTS/GITHUB/ABOUT/SKILLS/CONTACT; inner 5 = JARVIS/STUDYSYNC/NOTION-PLANNER/QUERY/SNIP

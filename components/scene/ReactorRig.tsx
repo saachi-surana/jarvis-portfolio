@@ -30,6 +30,7 @@ export default function ReactorRig({ variant, reduced, particleCount, bloomRef, 
   const size = useThree((s) => s.size);
   const mouse = useRef({ x: 0, y: 0 });
   const box = useRef<ScreenBox>({ cx: 0, cy: 0, r: 1 });
+  const cardRest = useRef<DOMRect | null>(null); // card rect before it starts flying
   const zone = useMouseZone();
   const [nav, setNav] = useState(false);
   const [labels, setLabels] = useState<Labels>("splash");
@@ -57,8 +58,12 @@ export default function ReactorRig({ variant, reduced, particleCount, bloomRef, 
     const h = size.height;
 
     if (!ps.swapped) {
-      const card = document.querySelector("[data-splash-card]")?.getBoundingClientRect();
-      box.current = splashLayout(w, h, card && card.width > 0 && w >= 640 ? card : undefined);
+      if (ps.card === 0 || !cardRest.current) {
+        const r = document.querySelector("[data-splash-card]")?.getBoundingClientRect();
+        if (r && r.width > 0 && ps.card === 0) cardRest.current = r;
+      }
+      const card = cardRest.current;
+      box.current = splashLayout(w, h, card && w >= 640 ? card : undefined);
       const pl = placementToWorld(box.current, w, h);
       g.position.set(pl.x, pl.y, 0);
       g.scale.setScalar(pl.scale);

@@ -54,7 +54,7 @@ function rings(p: number): Pose {
   const b = base(p);
   const spread = easeInOut(remap(p, 0.05, SWAP));
   return { ...b, dive: 0.15 * spread, ringSpread: p < SWAP ? spread : 0, spin: 1.5 * spread,
-    flash: 0.6 * bump(p, 0.5, SWAP, 0.7), hud: remap(p, 0.4, 0.95) };
+    flash: 0.6 * bump(p, 0.5, SWAP, 0.7), hud: remap(p, 0.4, 0.95), bloom: 1 - 0.6 * (p < SWAP ? spread : 0) };
 }
 
 // "Charge": scrolling charges the reactor (spin up, particles pulled in),

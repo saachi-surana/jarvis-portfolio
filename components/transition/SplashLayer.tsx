@@ -5,6 +5,7 @@ import BootSequence from "@/components/effects/BootSequence";
 import ScrollIndicator from "@/components/effects/ScrollIndicator";
 import SplashIdentity from "@/components/layout/SplashIdentity";
 import { useTransitionPose } from "@/lib/useTransitionPose";
+import { useHoldToCharge } from "@/lib/useHoldToCharge";
 
 // Fixed splash HTML over the canvas: boot overlay, OPERATOR_ID card, scroll
 // cue and the swap flash. The card flies into the HUD's OPERATOR_ID panel
@@ -14,6 +15,7 @@ export default function SplashLayer() {
   const cardRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
+  useHoldToCharge();
 
   const onBoot = useCallback(() => {
     setBooted(true);

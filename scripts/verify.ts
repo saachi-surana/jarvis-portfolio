@@ -1,5 +1,5 @@
 // End-to-end visual + behavior check against the production build.
-// Usage: npx tsx scripts/verify.ts <step> [--skip-build] [--only=chromium|webkit] [--query=?x=y]
+// Usage: npx tsx scripts/verify.ts <step> [--skip-build] [--dev] [--only=chromium|webkit] [--query=?x=y]
 import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, webkit, devices } from "@playwright/test";
 import { startServer, stopServer, BASE } from "./verify/server";
@@ -11,6 +11,7 @@ import { watchConsole, waitForBoot } from "./verify/helpers";
 const args = process.argv.slice(2);
 const stepName = args.find((a) => !a.startsWith("--")) ?? "manual";
 const skipBuild = args.includes("--skip-build");
+const dev = args.includes("--dev");
 const only = args.find((a) => a.startsWith("--only="))?.split("=")[1];
 const query = args.find((a) => a.startsWith("--query="))?.slice(8) ?? "";
 const dir = `screenshots/${stepName}`;
@@ -28,7 +29,7 @@ const IPHONE: Target = { name: "wk-iphone17", options: { ...devices["iPhone 17"]
 async function main() {
   const fails: string[] = [];
   const notes: string[] = [];
-  const server = await startServer(skipBuild);
+  const server = await startServer(skipBuild, dev);
   try {
     if (only !== "webkit") {
       const b = await chromium.launch({

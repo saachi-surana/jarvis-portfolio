@@ -68,3 +68,12 @@
   Chunk 4. On phones the reactor follows the HUD slot via rAF, so during fast momentum scroll it
   may trail the HTML by a frame (needs a real-device look). Swiftshader screenshots show a grey
   bloom haze that a real GPU shouldn't.
+- Alternates (dev only, `lib/transitionVariant.ts` via `devSearchParam`): `?transition=rings` —
+  rings expand outward past the screen while the HUD frames draw in early; `?transition=charge` —
+  scrolling (or press-and-hold on the splash, `lib/useHoldToCharge.ts`) spins the reactor up and
+  pulls particles in, then it bursts into the HUD. Both are pure functions of scroll, reversible,
+  and passed the wheel/keyboard scroll cycles (`screenshots/alt-rings`, `alt-charge`).
+  **To compare:** `npm run dev`, then open `http://localhost:3000/`,
+  `http://localhost:3000/?transition=rings`, `http://localhost:3000/?transition=charge`.
+  Production builds ignore the parameter (always the dive).
+- Fix: the splash reactor layout now uses the card's resting rect (it drifted while the card flew).
