@@ -6,8 +6,10 @@ import dynamic from "next/dynamic";
 const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false, loading: () => null });
 
 // Fixed background layer: a static poster of the reactor paints first (no
-// JS needed), then Three.js loads when the browser is idle and the live
-// canvas fades in over it. Decorative only, so hidden from assistive tech.
+// JS needed). Three.js loads once the boot overlay is done (it hides the
+// splash until then) or on the first scroll/pointer/key input, whichever is
+// first, and the live canvas fades in over the poster. Decorative only, so
+// hidden from assistive tech.
 export default function SceneLayer() {
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
@@ -16,8 +18,17 @@ export default function SceneLayer() {
     const w = window as unknown as {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
     };
-    if (w.requestIdleCallback) w.requestIdleCallback(() => setLoad(true), { timeout: 1200 });
-    else setTimeout(() => setLoad(true), 300);
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      if (w.requestIdleCallback) w.requestIdleCallback(() => setLoad(true), { timeout: 600 });
+      else setTimeout(() => setLoad(true), 100);
+    };
+    const events = ["jarvis:booted", "wheel", "touchstart", "pointerdown", "keydown", "scroll"];
+    events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+    if (document.documentElement.dataset.booted === "1" || window.scrollY > 0) go();
+    return () => events.forEach((e) => window.removeEventListener(e, go));
   }, []);
 
   return (

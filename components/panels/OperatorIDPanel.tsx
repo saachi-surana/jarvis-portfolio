@@ -10,9 +10,9 @@ interface OperatorIDPanelProps {
 export default function OperatorIDPanel({ target }: OperatorIDPanelProps) {
   return (
     <Panel corner="both" sectionId="operator-id" dataOperatorTarget={target}>
-      <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase mb-3">
+      <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase mb-3">
         // OPERATOR_ID
-      </p>
+      </h2>
       <p
         className="font-ui font-bold text-[1.4rem] tracking-[0.06em] text-white uppercase leading-none mb-1"
         style={{ textShadow: "0 0 12px rgba(255,255,255,0.1)" }}

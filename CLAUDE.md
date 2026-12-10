@@ -89,7 +89,7 @@ stay as-is unless Saachi asks.
 ## Current Step
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
 Step 0 iPhone fixes DONE. Chunk 3 DONE (dive default; ?transition=rings|charge dev-only).
-Next: Chunk 4 (steps 21–27). Verify every step with `npx tsx scripts/verify.ts <step>`.
+Chunk 4 DONE except 27 (real devices). Next: Chunk 6 (32, 34, 37, 38). Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
 
@@ -144,12 +144,12 @@ scrolling HTML, camera driven by scroll progress.
 - MUST scroll both ways: scrolling up must work at every point and play the transition in reverse, all the way back to the splash. The current version breaks on scroll-up because it's a one-way event (a trigger fires, the page jumps into the HUD, and the HUD wrapper is `md:h-screen md:overflow-hidden` with sidebars that scroll on their own, so wheel events get swallowed instead of scrolling the page). The fix is structural: the transition state is a pure function of scroll position (no triggers, no jumps, no preventDefault), and there's one page-wide scroll (step 18). Test: scroll down and back up repeatedly, fast and slow, with trackpad, mouse wheel, keyboard, and touch.
 
 ### Chunk 4 — Phones, performance, accessibility (build alongside Chunk 3)
-- [ ] 21. Responsive: single stacked column on small screens, `dvh` not `vh`, hide CustomCursor on `(pointer: coarse)`
-- [ ] 22. Selective bloom: threshold 1, glowing materials `toneMapped={false}` pushed above 1, `mipmapBlur`, `multisampling={0}`, short merged effect chain, no AO/DoF
-- [ ] 23. Adaptive quality: R3F `PerformanceMonitor` or drei `AdaptiveDpr`; DPR cap ~1.5 on phones; fewer particles on mobile
-- [ ] 24. Pause rendering when tab hidden or canvas off screen
-- [ ] 25. `prefers-reduced-motion`: scene resolves to final state + plain HUD (also the low-power fallback)
-- [ ] 26. Skip link, semantic headings, visible focus states, better contrast on dim teal labels
+- [DONE] 21. Responsive: single stacked column on small screens, `dvh` not `vh`, hide CustomCursor on `(pointer: coarse)`
+- [DONE] 22. Selective bloom: threshold 1, glowing materials `toneMapped={false}` pushed above 1, `mipmapBlur`, `multisampling={0}`, short merged effect chain, no AO/DoF
+- [DONE] 23. Adaptive quality: R3F `PerformanceMonitor` or drei `AdaptiveDpr`; DPR cap ~1.5 on phones; fewer particles on mobile
+- [DONE] 24. Pause rendering when tab hidden or canvas off screen
+- [DONE] 25. `prefers-reduced-motion`: scene resolves to final state + plain HUD (also the low-power fallback)
+- [DONE] 26. Skip link, semantic headings, visible focus states, better contrast on dim teal labels
 - [ ] 27. Test on real iPhone Safari + Android Chrome via Vercel preview URLs
 
 ### Chunk 5 — Visual upgrades

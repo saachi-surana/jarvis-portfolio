@@ -33,7 +33,8 @@ async function main() {
   try {
     if (only !== "webkit") {
       const b = await chromium.launch({
-        args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+        // Real GPU via Metal (Apple Silicon). Software GL would take the low-power path.
+        args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"],
       });
       for (const t of DESKTOP) await takeShots(b, t, dir, fails, notes, query);
       await reducedMotion(b, DESKTOP[0], dir, fails, notes);

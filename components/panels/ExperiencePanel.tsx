@@ -75,9 +75,9 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
 
   return (
     <Panel noPadding>
-      <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
+      <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
         // EXPERIENCE
-      </p>
+      </h2>
       <div className="pb-2">
         {ENTRIES.map((e) => {
           const isOpen = expanded.has(e.id);

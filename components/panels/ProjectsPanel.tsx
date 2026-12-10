@@ -62,9 +62,9 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
           style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }}
         />
 
-        <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
+        <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
           // ACTIVE_PROJECTS
-        </p>
+        </h2>
 
         <div className="pb-2">
           {PROJECTS.map((p) => (

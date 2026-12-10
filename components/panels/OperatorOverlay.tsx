@@ -38,9 +38,9 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
 
         <div className="px-6 pt-5 pb-6">
           <div className="flex items-center justify-between mb-5">
-            <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
+            <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
               // OPERATOR_PROFILE
-            </p>
+            </h2>
             <button onClick={onClose}
               className="font-mono text-[0.6rem] tracking-[0.15em] text-[#475569] hover:text-[#00e5ff] uppercase transition-colors duration-150">
               [ESC]

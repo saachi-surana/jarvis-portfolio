@@ -76,9 +76,9 @@ export default function Panel({
       {label && (
         <div className="flex items-center gap-[6px] mb-3">
           <span className="panel-status-dot" aria-hidden />
-          <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
+          <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
             {label}
-          </p>
+          </h2>
         </div>
       )}
       {children}

@@ -77,3 +77,27 @@
   `http://localhost:3000/?transition=rings`, `http://localhost:3000/?transition=charge`.
   Production builds ignore the parameter (always the dive).
 - Fix: the splash reactor layout now uses the card's resting rect (it drifted while the card flew).
+
+## Chunk 4 — phones, performance, accessibility (steps 21–26)
+- Lighthouse (mobile emulation, `scripts/lighthouse.sh <label>`, headless Chrome on the M4 GPU via
+  `--use-angle=metal`). **Before** (`revamp` branch, built in a worktree): perf 50, a11y 90,
+  best-practices 100, SEO 100 (LCP 4.9 s, TBT 5.1 s). With software GL it was 49/90.
+  **After Chunk 4:** perf 98, a11y 100, BP 100, SEO 100 (LCP 2.2 s, TBT 10 ms, CLS 0.071).
+- 22 Selective bloom: threshold 1 + mipmapBlur, multisampling 0; only toneMapped={false}
+  emissives above 1 (rings, core) glow. Phones/low-power: bloom only (no CA/vignette).
+- 23 Adaptive quality: drei PerformanceMonitor drops DPR to 1 on decline; DPR cap 1.5 on touch,
+  1 in low-power; particles 2400 desktop / 1200 phone / 700 low-power.
+- 24 Rendering stops when the HUD slot is off screen after the transition; rAF pauses in hidden tabs.
+- 25 Reduced motion + low-power (`components/scene/sceneConfig.ts`): software WebGL (SwiftShader,
+  llvmpipe) or prefers-reduced-motion → frameloop "demand" (draws on scroll/pointer, 4 fps idle
+  tick; none under reduced motion), no dive/flash/spin, shorter 70svh transition, no Lenis.
+- Biggest perf win: the live scene now loads after the boot overlay finishes (it hid the splash
+  anyway) or on first scroll/pointer/key, with the static poster underneath. Three.js init and
+  shader compile were the 0.5–0.7 s long tasks.
+- 26 Skip link ("Skip to the portfolio HUD" → #hud), panel labels are now <h2> (same styling),
+  CenterPanel is the <main id="main"> landmark with an sr-only heading, global :focus-visible
+  outline. 21: phones were already single column; vh → svh/lvh where it matters; cursor CSS is
+  fine-pointer only.
+- Checked: verify `chunk4-a` passes; screenshots reviewed (1440 t0/hud, iPhone t0).
+- Not done: 27 (real iPhone Safari / Android Chrome); needs you on the Vercel preview.
+- Note: WebKit headless still renders through software GL, so its shots look a bit hazier.

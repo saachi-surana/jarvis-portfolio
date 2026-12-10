@@ -18,9 +18,9 @@ export default function NetworkPanel(_props: NetworkPanelProps) {
         className="px-4 pt-4 pb-3"
         style={{ borderBottom: "1px solid rgba(0,229,255,0.08)" }}
       >
-        <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
+        <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
           // GLOBAL_UPLINK
-        </p>
+        </h2>
         <p className="font-mono text-[0.55rem] tracking-[0.18em] text-[#475569] uppercase mt-[3px]">
           SEATTLE WA &mdash; ONLINE
         </p>

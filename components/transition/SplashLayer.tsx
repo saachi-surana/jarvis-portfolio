@@ -20,6 +20,7 @@ export default function SplashLayer() {
   const onBoot = useCallback(() => {
     setBooted(true);
     document.documentElement.dataset.booted = "1";
+    window.dispatchEvent(new Event("jarvis:booted"));
   }, []);
 
   useTransitionPose((ps) => {

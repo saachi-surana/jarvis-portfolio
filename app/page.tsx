@@ -11,6 +11,7 @@ import JarvisHUD from "@/components/layout/JarvisHUD";
 export default function Page() {
   return (
     <>
+      <a href="#hud" className="skip-link">Skip to the portfolio HUD</a>
       <SceneLayer />
       <ScrollDriver />
       <SplashLayer />
