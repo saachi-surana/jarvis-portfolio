@@ -1,21 +1,41 @@
 # JARVIS Portfolio — Persistent Context
-# Saachi Surana // CS @ University of Washington
+# Saachi Surana // CS & Data Science @ University of Washington
 # Read this file at the start of every session before doing anything.
 
 ---
 ## Communication Style
-If anything is unclear — design decisions, content, preferences, or 
+If anything is unclear — design decisions, content, preferences, or
 anything about Saachi — ask before assuming. One question at a time.
 
+## Hard Rules (never break)
+- Never open, read, or print `.env` files or any other secrets files.
+- Never invent facts about Saachi's work. Every claim on the site must be
+  verified. If a detail isn't in this file or a project README
+  (github.com/saachi-surana), ask her.
+- Ask before committing or pushing.
+- Site copy is plain and recruiter-friendly: say what each thing is and does.
+  No STAR-story framing, no jargon dumps, no internal codenames.
+- Do NOT put the Waymo internship anywhere on the site yet.
+
+## Facts to Keep Exactly
+- Name: Saachi Surana (goes by Saachi).
+- Graduation stays **June 2028 / Class of 2028** everywhere, including the
+  JARVIS chat greeting. Intentional — do not "fix" it.
+- Degree: **B.S. Computer Science & Data Science, Minor in Entrepreneurship**.
+- GitHub handle shown on site: **saachi-surana** (github.com/saachi-surana).
+
+---
 
 ## Project Overview
 
 This is a personal portfolio for Saachi Surana built as a live JARVIS HUD interface.
 It is NOT a website dressed up as JARVIS. It IS the JARVIS operating system.
 Always read DESIGN.md before making any UI or styling decision.
+Audience: recruiters, research labs, peers. Most skim for 30–60 seconds, often
+on a phone — content must be findable fast and readable on mobile.
 
 ## Stack
-- Next.js 14 with App Router
+- Next.js 14 with App Router, deployed on Vercel
 - Tailwind CSS (tokens from DESIGN.md — never override with arbitrary values)
 - Framer Motion (panel animations, boot sequence, micro-interactions)
 - Three.js + @react-three/fiber + @react-three/drei (arc reactor)
@@ -23,6 +43,7 @@ Always read DESIGN.md before making any UI or styling decision.
 - Space Mono, Rajdhani, Orbitron (Google Fonts)
 - Zustand (global state: reactor mode, project ping, section highlight, pending chat messages)
 - NO Anthropic SDK. NO paid AI API. JARVIS chat = keyword matching only.
+- Planned for Chunk 3: GSAP ScrollTrigger (scroll → camera), Lenis (desktop only)
 
 ## Non-Negotiable Design Rules
 - No border-radius above 2px on any rectangle, ever
@@ -34,377 +55,216 @@ Always read DESIGN.md before making any UI or styling decision.
 - All section labels format: // LABEL_NAME in Space Mono uppercase
 - Panels use corner bracket ::before/::after accents
 
----
-
-## Build Order & Progress
-
-Update the status of each step as you go: [ ] → [IN PROGRESS] → [DONE]
-
-- [DONE] 1. Project scaffold — Next.js 14, Tailwind config, fonts, folder structure
-- [DONE] 2. Layout skeleton — three columns, top bar, bottom bar, correct proportions
-- [DONE] 3. Arc reactor — Three.js, 8+ rings, bloom, particles (do not rush this)
-- [DONE] 4. Boot sequence — black screen → J.A.R.V.I.S → staggered panel load
-- [DONE] 5. Left sidebar — clock, diagnostics, voice, atmospheric, location, operator
-- [DONE] 6. Right sidebar — operator ID, projects (all 8 + overlay), skills, vitals, network
-- [DONE] 7. JARVIS chat — keyword matching, typewriter effect, all response cases
-- [DONE] 8. Global effects — custom cursor, scan line, scanline texture overlay
-- [DONE] 9. Mobile — single column graceful degradation, arc reactor scales down
-- [DONE] 10. Lighthouse audit — target 85+ performance
-
-## Current Step
-COMPLETE — SINGLE-URL scroll experience. Splash and HUD are two stacked 100vh
-sections on "/". Scroll down = HUD, scroll up = splash. No routing.
-
-## Single-URL Scroll Session — DONE
-Replaced the two-page (/ splash → router.push → /hud) architecture with one URL.
-Built fresh from commit 120da28a (the last good state); all the prior
-"combine onto single route" commits were broken and were reverted.
-- ROOT CAUSE of earlier breakage: combine attempts had added `html { overflow: hidden }`
-  in globals.css (kills page scrolling) + an inline script in layout.tsx with a
-  capture/once `scroll` listener that force-reset scrollY to 0 (cancels the user's
-  first scroll). Both removed.
-- [DONE] components/layout/SplashSection.tsx (NEW): 100vh `<section>` in NORMAL flow
-  (relative, overflow-hidden), BootSequence + ArcReactor fullScreen (absolute inset-0,
-  NOT fixed → scrolls away) + ScrollIndicator (visible = booted && scrollY<=80). No
-  router, no exit/spin-up animation — scrolling is the transition.
-- [DONE] app/page.tsx: "use client"; useEffect sets history.scrollRestoration='manual'
-  + scrollTo(0,0); renders <SplashSection/> then HUD wrapper
-  `<div className="relative isolate md:h-screen md:overflow-hidden"><JarvisHUD skipBoot/></div>`.
-- [DONE] components/layout/JarvisHUD.tsx: root div gains `relative isolate transform-gpu`
-  → transform-gpu makes it the containing block for its position:fixed descendants
-  (ProjectOverlay, FloatingCard, etc.) so they resolve to the HUD section and get
-  clipped by the wrapper's md:overflow-hidden (no bleed into splash). Overlays stay
-  fixed/absolute as-is — do NOT change ProjectOverlay to absolute (it renders inside
-  the relative ProjectsPanel and would shrink to that box).
-- [DONE] app/hud/page.tsx: `redirect("/")` (server component) — /hud → / (307).
-- [DONE] app/layout.tsx: SAFE inline script — only sets scrollRestoration='manual' +
-  scrollTo(0,0) at parse time. NO scroll listener, NO overflow:hidden.
-- [DONE] TopBar: "// HOME" + Escape → window.scrollTo({top:0,behavior:'smooth'}) (no
-  router/fade). BottomBar: "// RESTART" → scroll-to-top button (was Link href="/").
-- Mobile: HUD wrapper height-constrained on md+ only; on mobile JarvisHUD flows
-  (min-h-screen single column) and scrolls naturally below the splash.
-- Build clean: / = 63.5kB/151kB, /hud = redirect, zero TS errors. Verified: / 200,
-  /hud 307, served CSS has no html{overflow:hidden}, scroll script present.
-- FIX (page landed on HUD): JarvisChat used bottomRef.scrollIntoView() on each new
-  message — scrollIntoView scrolls the WINDOW too, so the auto-greeting yanked the
-  page down into the HUD ~350ms after load. Now scrolls the chat list container
-  itself (listRef.scrollTop = scrollHeight). This was the real cause, not restoration.
-- SCROLL-PINNED HAND-OFF (current): the splash→HUD transition is now a LOCKED,
-  un-skippable sequence (scroll-progress/latch approaches were skippable at normal
-  scroll speed). SplashSection.runSequence(): on first downward wheel/key/touch
-  while scrollY<=5, preventDefault + set document.documentElement.style.overflow=
-  'hidden' to freeze the page, set exiting+spinningUp=true. The reactor (motion.div,
-  state-driven animate) spins up (accelerating rotation + core/bloom flare) while
-  scaling 1→0.34, drifting x -24vw / y -18vh, and fading opacity 1→0 over 1.3s.
-  At SEQUENCE_MS(1400ms): restore overflow + window.scrollTo({top: innerHeight,
-  behavior:'smooth'}) into the HUD. At +SETTLE_MS(900ms): reset exiting/spinningUp/
-  busyRef (reactor returns to full while off-screen) → re-arms. Listeners: wheel
-  (passive:false), keydown (ArrowDown/PageDown/Space), touchstart+touchmove
-  (passive:false). Guard: busyRef + scrollY<=5. Scroll back up to top = free,
-  re-arms the sequence. ScrollIndicator hidden during the sequence (!exiting).
-- PERF/POLISH fixes:
-  - LAG: two Three.js canvases (splash + HUD) were rendering at once. ArcReactor now
-    accepts paused?:boolean → Canvas frameloop={paused?"never":"always"}. Splash
-    reactor pauses when scrollY>innerHeight*0.95; HUD reactor (CenterPanel) pauses
-    when scrollY<innerHeight*0.5 → only one canvas renders at a time.
-  - "SHIFTED PAGE STATES": removed document.documentElement overflow:hidden lock
-    (it hid the scrollbar → horizontal layout shift). The sequence now holds the
-    page via preventDefault on wheel/keydown/touchmove while busyRef is true.
-  - EXPERIENCE FloatingCard stuck mid-HUD: CenterPanel computed the mouse-zone
-    reactor center once at mount, when the HUD was scrolled off-screen (center.y
-    ≈ innerHeight) → every mouse pos read as the UP/EXPERIENCE zone. Recompute
-    getBoundingClientRect on scroll (rAF-throttled) kept; BUT user disliked the
-    floating zone cards entirely, so <FloatingCard zone> removed from CenterPanel
-    (all that data lives in the sidebars). ChevronHints + useMouseZoneTracker kept.
-- DISAPPEAR ANIMATION = fixed-overlay crossfade (current). Phases idle→exit→merge
-  in SplashSection. runSequence: setPhase("exit") + window.scrollTo(0,innerHeight)
-  INSTANT in the same tick (reactor is position:fixed at scale 1 covering the HUD,
-  so the jump is never seen — no flash). exit: reactor shrinks scale 1→EXIT_SCALE
-  (0.3) over SHRINK_MS(1100) via PURE scale toward transformOrigin "50% originY"
-  (originY=(MINI_TOP - scale*h/2)/(1-scale)) so center lands on the mini reactor
-  with NO top/bottom truncation, revealing the HUD *behind* it (no black gap).
-  merge: opacity 1→0 over MERGE_MS(450) crossfading onto the HUD mini reactor.
-  Then phase→idle (position back to absolute, off-screen) + re-arm. section gets
-  zIndex:50 while overlay so the fixed reactor paints above the HUD section.
-  Tunables: EXIT_SCALE (match mini-reactor size), MINI_TOP (landing spot).
-  TRANSPARENT overlay: the overlay reactor was a black rectangle (canvas had an
-  opaque black bg) covering the HUD. ArcReactor now takes transparent?:boolean →
-  Canvas gl={{alpha:transparent}}, skips <color background>, drops Vignette (it
-  darkens edges → dark box). SplashSection passes transparent so only the rings/
-  glow overlay the HUD (HUD visible behind). Splash idle looks identical (black
-  body behind). EffectComposer rendered as two type-safe variants (with/without
-  Vignette) since it rejects a false child.
-  OVERLAY MATCH TUNING: the overlay was too big/bright vs the mini reactor. Now
-  (a) single "exit" phase shrinks scale 1→0.3 (SHRINK_EASE, fast early) AND
-  crossfades opacity [1,1,0] times[0,0.5,1] together over EXIT_MS(1000) so it
-  dissolves onto the mini reactor instead of lingering mismatched; (b) transparent
-  Bloom drops the spin-up boost (fullScreen?3.0:2.5); (c) the white core flare is
-  suppressed on the transparent overlay — ReactorScene takes transparent and
-  passes spinningUp={spinningUp && !transparent} to <Core>, so the rotation
-  spin-up is kept but the blown-out white core is not.
-  MEASURED ALIGNMENT (current): hardcoded MINI_TOP/EXIT_SCALE were wrong — on
-  desktop .reactor-section is flex:58 (~500px, NOT 280px) and centered ~y=302,
-  not 192. So the overlay now lands on the HUD reactor's REAL measured rect:
-  mouseZoneStore gains reactorHeight (set by CenterPanel alongside reactorCenter).
-  SplashSection.runSequence reads {reactorCenter, reactorHeight} via getState():
-  scale = (8.5/7.2)*(reactorHeight/vh) [Z_RATIO corrects camera-z size diff],
-  x = reactorCenter.x - vw/2, y = reactorCenter.y - 1.5*vh (reactorCenter is
-  measured viewport-relative at top where HUD sits 1 vh below, so its on-screen
-  center after the jump is reactorCenter.y - vh). Overlay animates scale+x+y to
-  land exactly on the HUD reactor then crossfades (opacity [1,1,0] times[0,0.6,1]).
-  transformOrigin center. Tunables: Z_RATIO fudge / EXIT_MS.
-  Fixes: truncation (pure scale, no translate), black gap (HUD revealed behind
-  shrinking reactor + instant jump), corner artifact on scroll-up (page stays
-  locked during the whole sequence so no partial state is ever scrolled into view).
-
-## Enhancement Session — DONE
-- [DONE] PART 1 — Authorship clarity (boot sequence, greeting, bottom bar, operator ID)
-- [DONE] PART 2 — Ring navigation: hover labels (// SECTION_NAME) + ring click sends JARVIS message + highlights right sidebar panel
-- [DONE] PART 3 — Reactor modes via chat: "red alert" / "stealth" / "overdrive" / "reset" → ArcReactor smoothly transitions color/speed
-- [DONE] PART 4 — Panel ping: JARVIS response mentioning a project flashes that row in ProjectsPanel
-- [DONE] PART 5 — GlitchEffect: J.A.R.V.I.S title in TopBar does RGB channel split every 15–20s
-- [DONE] PART 6 — Particle burst: clicking reactor core fires 100 particles outward + lerp back
-
-## Interactive Features Session — DONE
-- [DONE] PART 1 — Ring navigation re-mapped: outer 5 (largest→smallest) = PROJECTS, GITHUB, ABOUT, SKILLS, CONTACT; inner 5 = JARVIS, STUDYSYNC, NOTION-PLANNER, QUERY, SNIP
-  - Hover: ring brightens, floating HTML label appears in Space Mono
-  - Click PROJECTS/SKILLS → highlight matching sidebar panel
-  - Click GITHUB → window.open github.com/saachi-surana
-  - Click ABOUT → opens OperatorOverlay
-  - Click inner project rings → highlight Projects panel + ping that project row + JARVIS message
-- [DONE] PART 2 — Reactor modes via chat (red alert/stealth/overdrive/online/reset) wired to Zustand store in lib/store.ts; smooth color+speed transitions in ArcReactorRings.tsx + ArcReactorCore.tsx + ArcReactorParticles.tsx
-- [DONE] PART 3 — Panel ping: JarvisChat scans response text for project names via PROJECT_PING_MAP → pingProject(id) → ProjectsPanel flashes .pinged class for 700ms
-- [DONE] PART 4 — GlitchEffect: GlitchTitle in TopBar fires RGB channel split every 15–20s (80ms duration)
-- [DONE] PART 5 — Particle burst: clicking reactor core fires 100 BurstParticles outward (2.5–4 units), lerp back over 0.8s; core flashes max emissive for 120ms; burst color matches reactor mode
-- [DONE] responses.ts split: 272 lines → lib/projectRules.ts (88 lines) + components/chat/responses.ts (138 lines)
-
-## Content Update Session — DONE
-- [DONE] SkillsPanel: updated to Python 90%, TS/JS 80%, React/Next 80%, ML/AI 85%, Java 70%, Data 75%
-- [DONE] AboutPanel: new left sidebar panel with bio, degree/school/status/grad/email/LinkedIn data rows
-- [DONE] ExperiencePanel: new right sidebar panel (below ProjectsPanel) with 5 expandable entries
-- [DONE] lib/projects.ts: added BIN SENTINEL as project 09
-- [DONE] responses.ts: updated skills, about, resume, contact; added experience/work command + BIN SENTINEL rule
-
-## Modularity Refactor Session — DONE
-- [DONE] lib/constants.ts: all color tokens (C_CYAN, C_BG_PANEL, etc.), reactor mode maps, geometry constants, animation durations, BURST_COUNT
-- [DONE] lib/animations.ts: SPRING, EASE_REVEAL, fadeIn, slideUp, slideFromRight, slideFromBottom, scrim, stagger variants
-- [DONE] ArcReactor.tsx (737 lines) → 6 files: ArcReactor (122), ArcReactorRings (83), ArcReactorCore (85), ArcReactorParticles (125), ArcReactorSweep (129), ArcReactorLabels (39)
-- [DONE] BootSequence (181 lines) → useBootSequence.ts hook (61) + BootSequence.tsx (81)
-- [DONE] OrbitalDisplays (238 lines) → OrbitalDisplayItem.tsx (74) + OrbitalDisplays.tsx (57)
-- [DONE] OperatorOverlay (186 lines) → OperatorOverlayRows.tsx (49) + OperatorOverlay.tsx (74)
-- [DONE] ChatMessage imports slideUp from animations.ts; JarvisChat imports DUR_CHAT_CHAR from constants.ts; ProjectOverlay imports SPRING from animations.ts
-- [DONE] All refactored files verified ≤ 150 lines; build passes clean
-
-## Cinematic HUD Density Session — DONE
-- [DONE] PART 1 — ArcReactor: 48-segment static casing ring (charcoal + cyan emissive), 48 tick marks (every 4th longer), radar sweep shader (1 RPM, 90° cyan trail), floating HTML data labels (coords + ALT + SEC), 2000 particles (mixed orbital/drift, 0.008–0.025 size), bloom 2.5 / threshold 0.1, camera pullback to z=7.2
-- [DONE] PART 2 — OrbitalDisplays.tsx: three CSS/SVG animated HUD circles (NEURAL LINK cyan, QUANTUM CORE purple, STORAGE ARRAY dim cyan) with counter-rotating inner rings, pulsing center dots, glow overlays, corner brackets on container; wired into CenterPanel between reactor and chat
-- [DONE] PART 3 — globals.css: scanline opacity 0.03→0.055, panel inset-shadow 8→12px, statusDotPulse keyframe + .panel-status-dot class, topbar-scan keyframe; Panel.tsx: status dot before every label, brackets 12→16px; CenterPanel: dot grid background (rgba(0,229,255,0.015) every 40px)
-- [DONE] PART 4 — TopBar: subtitle "JUST A RATHER VERY INTELLIGENT SYSTEM" Space Mono 0.5rem rgba(0,229,255,0.4) letterSpacing 0.3em, height 40→52px, animated left-to-right scan line 10s loop rgba(0,229,255,0.15)
-
-## Readability & Visual Polish Session — DONE
-- [DONE] DESIGN.md: added official text hierarchy table (PRIMARY/BODY/LABEL/MUTED), updated bg-panel to #070d0d, border to 0.25 opacity
-- [DONE] globals.css: --color-bg-panel #070d0d, --color-cyan-border 0.25, --color-text-body #e2e8f0, --color-text-muted #64748b, panel inset glow
-- [DONE] DataRow.tsx: label #00b8cc 0.65rem, value #ffffff Rajdhani 0.9rem with text-shadow
-- [DONE] BarGauge.tsx: converted to Framer Motion with stagger delay via index prop, label now white Rajdhani 0.78rem
-- [DONE] SkillsPanel.tsx: passes index to BarGauge for staggered fill animation
-- [DONE] Panel.tsx: border 0.25 opacity, inset glow in animate base state, bg #070d0d
-- [DONE] ProjectsPanel.tsx: number #00b8cc, name #ffffff→hover #00e5ff, row separator cyan-tinted, inset glow
-- [DONE] ExperiencePanel.tsx: role #ffffff, company #00e5ff, date #64748b, desc #e2e8f0 0.9rem lh 1.6
-- [DONE] ChatMessage.tsx: JARVIS text #e2e8f0 Rajdhani 0.9rem lh 1.6, YOU label #64748b, entry fade+slide-up animation
-- [DONE] AboutPanel.tsx: bio #e2e8f0 Rajdhani 400 0.95rem lh 1.6
-- [DONE] OperatorIDPanel.tsx: name text-shadow, GitHub #ffffff→hover #00e5ff (corrected direction)
-- [DONE] ProjectOverlay.tsx: spring transition stiffness 300 damping 30, desc #e2e8f0 0.95rem lh 1.6, bg #070d0d
-
-## Mouse Zone Navigation Session — DONE (revised)
-- [DONE] PART 1 — lib/mouseZoneStore.ts: IDLE_RADIUS=200px, narrow 60° bands (RIGHT 330°–30°=PROJECTS, UP 60°–120°=EXPERIENCE, LEFT 150°–210°=IDENTITY, DOWN 240°–300°=CONTACT), NONE zone for gaps, 400ms debounce
-- [DONE] PART 2 — Sidebars fully reverted: no opacity dimming, no zone logic, always full brightness; zone-based dimming removed from LeftSidebar + RightSidebar
-- [DONE] PART 3 — FloatingCard.tsx: position:fixed overlay cards per zone (left/right/top/bottom of viewport), spring(200,25) entry animation from direction, AnimatePresence exit; IDENTITY=left 12px, PROJECTS=right 12px, EXPERIENCE=top 72px centered, CONTACT=bottom 56px centered; black bg 0.92 + backdrop-blur + cyan border
-- [DONE] PART 4 — FloatingCardContent.tsx: IdentityContent (name/role/school/degree/status/grad/bio), ProjectsContent (all 9 projects clickable→ProjectOverlay), ExperienceContent (5 work entries, scrollable), ContactContent (4 clickable contact links)
-- [DONE] PART 5 — ChevronHints.tsx: `< > ^ v` Space Mono chars at reactor edges (position:absolute), brighten + chevronPulse animation when zone matches
-- [DONE] CompassRose.tsx + DirectionalPopup.tsx deleted; globals.css: added @keyframes chevronPulse
-- [DONE] Reactor tilt enhancement stays: tiltMult 0.28→0.42 when zone≠IDLE; outermost ring shifts to #00ccaa (EXPERIENCE) or #20f0ff (PROJECTS)
-
-## Splash → HUD Routing Session — DONE
-- [DONE] PART 1 — /app/page.tsx: full-screen splash with reactor (80vh centered); BootSequence plays; after boot+1s, scroll hint appears (∨ // SCROLL OR CLICK TO INITIALIZE INTERFACE); scroll or click triggers exit animation (scale 0.32, move -28vw/-28vh, fade to black) → router.push('/hud') at 800ms
-- [DONE] PART 2 — /app/hud/page.tsx: renders JarvisHUD with skipBoot prop; no boot sequence; entrance animations play immediately (reactor scale 0.84→1, topbar y:-40→0, bottombar y:20→0)
-- [DONE] PART 3 — JarvisHUD: added skipBoot prop; when true, skips BootSequence and sets booted=true via useEffect; animation params differ per entry path
-- [DONE] PART 4 — BottomBar: added hidden-md // RESTART Link → / (splash); very muted color (text-[#2d3748]) hover to [#475569]
-- [DONE] PART 5 — Mobile: /app/page.tsx detects window.innerWidth<768 on mount → router.replace('/hud')
-- [DONE] PART 6 — Both routes independent: /hud works directly (entrance animation), / is splash-only entry; build: / = 2.43kB, /hud = 29.8kB, zero TS errors
-
-## Favicon Session — DONE
-- [DONE] /public/favicon.svg: arc reactor SVG (680×680 viewBox, black bg, concentric cyan rings, white core, cardinal tick marks + end-caps)
-- [DONE] app/layout.tsx: metadata icons → /favicon.svg for icon/shortcut/apple; title updated to "Saachi Surana"; description updated
-- [DONE] app/favicon.ico: deleted (SVG replaces it)
-
-## Splash Spin-Up Session — DONE
-- [DONE] PART 1 — ScrollIndicator.tsx: right-side vertical indicator (right:40px, vertically centered); 80px line at 60% cyan opacity; 8px dot slides y:[0→72] with drop-shadow glow on 1.5s loop; "SCROLL" label rotate(-90deg) left of line at 70% opacity
-- [DONE] PART 2 — Spin-up state machine in page.tsx: spinningUp / shaking / exiting states + triggeredRef; scroll or click → setSpinningUp → shake at 800ms → setExiting at 1000ms → router.push at 1400ms; old 800ms handleExit replaced
-- [DONE] PART 3 — ArcReactor spinningUp prop: ReactorScene ramps groupRef.rotation.z by (1 + ramp*3)*delta*2 over 1.2s using spinElapsed ref; Core flares emissiveIntensity → 25 when spinningUp; Bloom jumps to 3.5 (fullScreen) when spinningUp; screen shake via Framer Motion keyframes on reactor wrapper
-- [DONE] ArcReactorCore: spinningUp?: boolean prop; lerps emissive to #ffffff and intensity to 25 during spin-up
-
-## Splash/HUD Polish Session — DONE
-- [DONE] ISSUE 1 — Splash reactor is now full 100vw×100vh (removed 80vh centered box); motion.div is position:fixed inset:0; background bleeds to edges
-- [DONE] ISSUE 2 — ArcReactor accepts fullScreen?: boolean prop; when true: camera z=8.5 (vs 7.2), bloom 3.0 (vs 2.5), particles 3000 (vs 2000)
-- [DONE] ISSUE 3 — TopBar converted to client component; "// HOME" button far left (color #2d3748→#475569 hover); Escape key listener navigates to /; fade-to-black overlay (500ms) before router.push("/") at 600ms
-- [DONE] ISSUE 4 — ArcReactorRings: disableNav?: boolean prop; when true: hit-area torus not rendered (no pointer events), hover labels suppressed; fullScreen passes disableNav=true, isHovered=false to all rings
-
-## Polish Session — DONE
-- [DONE] BarGauge: added showPercent prop; SkillsPanel now shows relative bars only, no numbers
-- [DONE] SkillsPanel: 8 skills (Python/ML-AI/Java = strongest; React/TS/Data = strong; HTML/C++ = familiar)
-- [DONE] OperatorOverlay: HUD slide-up panel over center panel with full contact info + bio
-- [DONE] ArcReactor: "// OPERATOR" pulsing label below core — click opens OperatorOverlay
-- [DONE] JarvisChat: "about"/"who is saachi" keywords trigger OperatorOverlay + brief typewriter response
-- [DONE] store.ts: added showAbout / setShowAbout to Zustand store
-
 ## File Length Rule
 **Keep all files under 150 lines. Split if exceeded.**
 - Large components: extract sub-components or custom hooks
 - Shared config: add to lib/constants.ts (colors, durations, reactor config)
 - Shared animations: add to lib/animations.ts (Framer Motion variants)
 
-## Key Architecture Notes (for future sessions)
-- State management: Zustand store at lib/store.ts (reactorMode, pingProjectId, highlightSection, pendingMessage)
+---
+
+## Approved Copy
+
+**Software Engineering Intern, Production Engineering · CoreWeave** (June 2026 – Sept 2026)
+> Built an incident remediation coordinator, a tool that shows engineers which parts of the data center an incident affects, from single machines up to whole racks, and coordinates the fixes across them. Also prototyped an AI-SRE: a multi-agent system that pulls the right context from live infrastructure data to help triage incidents automatically.
+
+**Undergraduate Researcher · UW BioRobotics Lab** (Jan 2026 – present)
+> Studying how people control their movements in a mouse-tracking task, using control theory to model how they respond to what they see. Right now I'm working out what each person is actually optimizing for, like how they trade off accuracy against effort.
+
+Other experience entries (UW Hsu Lab, C2S Technologies, The Future is Female)
+stay as-is unless Saachi asks.
+
+## Project Facts (verified — confirm final wording with Saachi before publishing)
+- **Bin Sentinel**: AI recycling sorter. Computer vision classifies items; RAG over city-specific recycling rules decides the disposal category. Saachi owned the detection pipeline and the RAG pipeline (ChromaDB, LangChain, sentence-transformers). Claude Sonnet = backend detection, COCO-SSD = classification, TensorFlow.js = object tracking. Won Best Use of AI at the Anthropic Startup-a-thon and a track at an AI Collective hackathon. Hackathon demo. Team size UNCONFIRMED (3 vs 4) — ask.
+- **Query**: live full-stack Q&A platform (Next.js, TypeScript, PostgreSQL/Supabase, Gemini API). Saachi built AI question clustering, real-time subscriptions, the PostgreSQL schema, an analytics dashboard, and 78 Playwright E2E tests. Team size UNCONFIRMED — ask.
+- **StudySync**: fully local AI study assistant (Python, FastAPI, Ollama, ChromaDB, faster-Whisper with word-level timestamps). Transcribes lectures, generates notes and practice quizzes, no cloud APIs.
+- **FlexNet**: turns ECoG brain signals into finger movements. Built at the UW elementary particle experiment group.
+- **Stellar Classification**: 1D CNN in PyTorch, 97.16% validation accuracy classifying 100,000 SDSS observations as star, galaxy, or quasar (UW Hsu Lab).
+- **JARVIS, Notion-Planner, Snip, TrafficOp**: no verified details. Read the READMEs, then confirm with Saachi.
+- Never claim LLM fine-tuning.
+
+---
+
+## Current Step
+REVAMP — Chunk 1 DONE incl. follow-ups (QUARTER row, ?date= override, CoreWeave title split) (Dec 9, uncommitted). Next: Chunk 2, step 7 (splash name + subtitle).
+
+## Revamp Plan (Dec 2026)
+
+Update status as you go: [ ] → [IN PROGRESS] → [DONE]
+
+### Chunk 1 — Fix wrong content
+- [DONE] 1. ExperiencePanel: CoreWeave → title, dates, copy from Approved Copy (also check OperatorOverlay, FloatingCardContent, responses.ts for duplicates of experience text)
+- [DONE] 2. ExperiencePanel: BioRobotics copy from Approved Copy (same duplicate check)
+- [DONE] 3. LocationPanel: SEASON computed from current date, not hardcoded ("SPRING 2026")
+- [DONE] 4. OperatorIDPanel + any other GitHub references: show saachi-surana, link github.com/saachi-surana
+- [DONE] 5. OperatorPanel: MAJOR → Computer Science & Data Science
+- [DONE] 6. Add Entrepreneurship minor: MINOR row in AboutPanel and OperatorPanel; add to JARVIS greeting and "about" responses
+
+- Chunk 1 notes: Location panel row is QUARTER (not SEASON), from the UW registrar calendar hardcoded in lib/quarter.ts (2026–27 + 2027–28; quarter = instruction start → end of finals, breaks fill the gaps; outside the table falls back to meteorological season, named AUTUMN not FALL). Computed client-side after mount in Seattle time because "/" is statically prerendered. Dev-only `?date=YYYY-MM-DD` override (stripped from prod builds). Test: `npx tsx scripts/check-quarter.ts`. Add the 2028–29 calendar before Sep 2028. CoreWeave displays as SOFTWARE ENGINEERING INTERN // COREWEAVE // PRODUCTION ENGINEERING (chat reply: "CoreWeave, Production Engineering — Software Engineering Intern"). FloatingCardContent is dead code (FloatingCard not rendered) but kept in sync. Footer degree text is "CS & DATA SCIENCE @ UW". `npm run lint` has no ESLint config yet (prompts interactively).
+
+### Chunk 2 — Recruiter essentials
+- [ ] 7. Splash: "SAACHI SURANA" large and visible from the first frame (currently only small "BUILT BY" text after boot); brighten "JUST A RATHER VERY INTELLIGENT SYSTEM" subtitle (nearly invisible)
+- [ ] 8. TopBar: resume button (ask Saachi for the PDF); make contact easy to find
+- [ ] 9. Audit lib/projects.ts + ProjectOverlay content against Project Facts; fill in one-liner, stack, what she built, links, screenshot/GIF for each
+- [ ] 10. Make it obvious project rows are clickable (affordance/hover state)
+- [ ] 11. JarvisChat: suggestion chips (projects, resume, experience) so visitors know what to type
+- [ ] 12. SkillsPanel: replace bars with grouped tags
+
+### Chunk 3 — Rebuild the splash→HUD transition (one persistent scene)
+Context: the current single-URL version uses TWO canvases (splash + HUD,
+alternately paused), a scroll-locked runSequence (preventDefault on
+wheel/key/touch), a fixed transparent overlay reactor crossfaded onto the
+measured HUD reactor, and `transform-gpu` on JarvisHUD to contain fixed
+overlays. It works but is fragile and still causes overlay/layering bugs.
+Target architecture (Option A): one route, ONE fixed canvas behind normal
+scrolling HTML, camera driven by scroll progress.
+- [ ] 13. One persistent canvas via `next/dynamic` with `ssr: false`, `aria-hidden`
+- [ ] 14. Name, headings, projects, experience stay server-rendered HTML outside the canvas component
+- [ ] 15. Static `<img>` poster of the reactor first (counts for LCP), then load Three.js once the hero is visible
+- [ ] 16. GSAP ScrollTrigger maps scroll 0→1 to the new transition (see direction below) and then to a drift/tint change per HUD section. Fully replaces runSequence + overlay crossfade + dual canvases
+- [ ] 17. Lenis on desktop only; sync with `lenis.on('scroll', ScrollTrigger.update)` + GSAP ticker; no scrollerProxy. (Caps at 60fps on Safari; lags with position:fixed on older macOS Safari)
+- [ ] 18. One page-wide scroll — no independently scrolling sidebars
+- [ ] 19. Fix layering bugs seen on the live site (Dec 9): ArcReactorLabels (drei Html: coords/ALT/SEC) render above panels and overlap the Experience card; Experience appears twice (FloatingCard over reactor + right column — verify the FloatingCard removal was actually deployed); footer text wrapping (// RESTART, operator line); duplicate footer clock
+- [ ] 20. One short pinned "panels power on" beat (< ~1 viewport). Pinning is jittery on mobile; `normalizeScroll` breaks long-press on links — keep it minimal
+- DIRECTION FROM SAACHI: the current locked transition only exists because it was the version that didn't break. She does NOT want to keep it. She wants a new transition that's more interactive and even cooler. Not being skippable is not a requirement. Replace it fully; don't try to preserve or patch the old sequence.
+- Transition ideas to prototype and show her (ask which direction she likes before building it out fully):
+  - Scroll-scrubbed dive: scrolling flies the camera through the rings into the core, and the HUD powers on around you as you come out the other side. Scrolling back up reverses it.
+  - Rings become the HUD: as you scroll, the outer rings detach, flatten, and slide out to become the panel frames and borders.
+  - Hold to power up: press and hold (or keep scrolling) to charge the reactor (spin, glow, particles pulled inward), and on release it bursts and the HUD assembles. Scroll still works as a fallback so nobody gets stuck.
+  - Cursor-driven: particles and rings react to the cursor throughout the transition, so it feels alive instead of just playing back.
+  - Any of these can combine; the scroll-scrubbed dive is the safest base.
+- Whatever she picks must work on phones (touch scroll), respect prefers-reduced-motion, and never trap scroll.
+- MUST scroll both ways: scrolling up must work at every point and play the transition in reverse, all the way back to the splash. The current version breaks on scroll-up because it's a one-way event (a trigger fires, the page jumps into the HUD, and the HUD wrapper is `md:h-screen md:overflow-hidden` with sidebars that scroll on their own, so wheel events get swallowed instead of scrolling the page). The fix is structural: the transition state is a pure function of scroll position (no triggers, no jumps, no preventDefault), and there's one page-wide scroll (step 18). Test: scroll down and back up repeatedly, fast and slow, with trackpad, mouse wheel, keyboard, and touch.
+
+### Chunk 4 — Phones, performance, accessibility (build alongside Chunk 3)
+- [ ] 21. Responsive: single stacked column on small screens, `dvh` not `vh`, hide CustomCursor on `(pointer: coarse)`
+- [ ] 22. Selective bloom: threshold 1, glowing materials `toneMapped={false}` pushed above 1, `mipmapBlur`, `multisampling={0}`, short merged effect chain, no AO/DoF
+- [ ] 23. Adaptive quality: R3F `PerformanceMonitor` or drei `AdaptiveDpr`; DPR cap ~1.5 on phones; fewer particles on mobile
+- [ ] 24. Pause rendering when tab hidden or canvas off screen
+- [ ] 25. `prefers-reduced-motion`: scene resolves to final state + plain HUD (also the low-power fallback)
+- [ ] 26. Skip link, semantic headings, visible focus states, better contrast on dim teal labels
+- [ ] 27. Test on real iPhone Safari + Android Chrome via Vercel preview URLs
+
+### Chunk 5 — Visual upgrades
+- [ ] 28. Particle field flows toward the cursor
+- [ ] 29. Scroll velocity drives ring spin, bloom intensity, slight chromatic aberration
+- [ ] 30. Custom GLSL shader for the energy core
+- [ ] 31. Glitch/scanline reveals on panel edges; hover effects on project cards
+
+### Chunk 6 — Real data in HUD widgets (keep HUD names, add a small real label)
+- [ ] 32. Location + Atmospheric: live Seattle weather/pressure from Open-Meteo (no key)
+- [ ] 33. VoicePanel: Spotify now playing; waveform animates while playing
+- [ ] 34. DiagnosticsPanel: GitHub stats (commits this week, PRs, streak, repos)
+- [ ] 35. VitalsPanel: WakaTime coding hours or Lighthouse scores
+- [ ] 36. NetworkPanel: visitor's real ping to the API + city from Vercel request headers
+- [ ] 37. OrbitalDisplays (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY): become project category filters (ML, systems, full-stack)
+- [ ] 38. All fetching in cached server route handlers (revalidate) — keys never reach the client
+
+### Chunk 7 — Infrastructure (later)
+- [ ] 39. Vercel Analytics + Speed Insights
+- [ ] 40. PostHog events: resume clicks, project opens, chat messages
+- [ ] 41. `/resume` route that logs then redirects to the PDF; UTM-tagged links
+- [ ] 42. Sitemap, JSON-LD Person schema, OG image check on LinkedIn, themed 404
+- [ ] 43. Lighthouse in CI
+
+### Chunk 8 — Extras
+- [ ] 44. ⌘K command palette styled as the JARVIS terminal
+- [ ] 45. Optional sound, off by default
+- [ ] 46. Easter eggs
+- [ ] 47. Full project pages at `/projects/[slug]` (MDX)
+- [ ] 48. `/now` page
+
+---
+
+## Lessons Learned (do not reintroduce)
+- `html { overflow: hidden }` in globals.css kills page scrolling.
+- Scroll listeners that force-reset scrollY cancel the user's first scroll.
+- `scrollIntoView()` scrolls the WINDOW too — JarvisChat must scroll its own list container (`listRef.scrollTop = scrollHeight`), or the greeting yanks the page into the HUD.
+- Locking the page with `documentElement.style.overflow='hidden'` hides the scrollbar → horizontal layout shift.
+- Two Three.js canvases rendering at once = lag.
+- Opaque canvas backgrounds and Vignette create a black box when overlaid.
+- Measuring element rects once at mount (while off-screen) gives wrong values — recompute on scroll/resize.
+- Running `next build` while `next dev` is running overwrites .next and the dev page 404s its chunks — stop dev (or `rm -rf .next`) and restart.
+- Saachi disliked the mouse-zone FloatingCards — don't bring them back.
+
+## Key Architecture Notes (current state, pre-Chunk 3)
+- State management: Zustand store at lib/store.ts (reactorMode, pingProjectId, highlightSection, pendingMessage, showAbout)
 - Panel highlight system: Panel.tsx accepts sectionId prop → reads highlightSection from Zustand → pulses glow
 - Ring→section map: outer 5 rings = PROJECTS/GITHUB/ABOUT/SKILLS/CONTACT; inner 5 = JARVIS/STUDYSYNC/NOTION-PLANNER/QUERY/SNIP
-- Reactor mode keywords: "red alert"/"stealth"/"overdrive"/"reset" in chat → setReactorMode in store
+- Reactor mode keywords: "red alert"/"stealth"/"overdrive"/"online"/"reset" in chat → setReactorMode in store
 - Ring click → queueMessage(RING_MESSAGES[sectionId]) → JarvisChat watches pendingMessage → types it out
+- Panel ping: JarvisChat scans responses for project names via PROJECT_PING_MAP → pingProject(id) → ProjectsPanel flashes .pinged for 700ms
 - OperatorOverlay: slides up from bottom of CenterPanel; triggered by ArcReactor "// OPERATOR" button OR "about" keyword in chat; ESC/click-outside closes
-- store.ts also has showAbout / setShowAbout for the overlay
-- Projects: now 9 entries (01–09, BIN SENTINEL added)
+- Projects: 9 entries (01–09) in lib/projects.ts; rules in lib/projectRules.ts; responses in components/chat/responses.ts
 - Right sidebar order: OperatorID → Projects → Experience → Vitals → Network
 - Left sidebar order: Clock → About → Skills → Location → Operator → Diagnostics → Voice → Atmospheric
-- Saachi: CS & Data Science @ UW, Dean's List, Class 2028, CoreWeave intern, UW BioRobotics researcher
+- ROUTING: SINGLE URL. "/" = SplashSection (100vh) stacked above JarvisHUD (100vh, skipBoot). /hud redirects to "/" (307).
+- JarvisHUD root: `relative isolate transform-gpu` (containing block for fixed overlays). Do NOT change ProjectOverlay to absolute.
+- SplashSection.runSequence: scroll-locked exit sequence; overlay reactor lands on HUD reactor via measured reactorCenter/reactorHeight from mouseZoneStore; tunables Z_RATIO, EXIT_MS. (To be replaced in Chunk 3.)
+- ArcReactor props: fullScreen (camera z=8.5, bloom 3.0, 3000 particles, nav disabled), paused (frameloop never), transparent (alpha canvas, no Vignette), spinningUp
+- Zone-based tilt: tiltMult = zone!=="IDLE" ? 0.42 : 0.28; mouseZoneStore IDLE_RADIUS=200px, atan2 zones, 400ms debounce
+- TopBar "// HOME" + Escape → smooth scroll to top. BottomBar "// RESTART" (md+ only) → scroll to top.
 
-- Zone-based tilt in ArcReactor: tiltMult = zone!=="IDLE" ? 0.42 : 0.28; outermost ring gets zoneAccent color
-- mouseZoneStore.ts: IDLE_RADIUS=200px; zones by atan2; 400ms debounce; NONE zone for gaps
-- ROUTING: SINGLE URL. "/" = SplashSection (100vh, scrolls away) stacked above JarvisHUD (100vh, skipBoot). Scroll down → HUD, up → splash. /hud redirects to "/". No page transitions.
-- JarvisHUD accepts skipBoot prop: when true, skips BootSequence, sets booted=true via useEffect immediately, uses faster/different entrance animations. Root div has `relative isolate transform-gpu` to contain its fixed overlays within the HUD section.
-- BottomBar has hidden // RESTART button → scrolls to top (splash), visible on md+ only
-- TopBar (client component): "// HOME" button far left + Escape key → window.scrollTo top smooth (no router)
-- ArcReactor fullScreen prop: camera z=8.5, bloom 3.0, particles 3000, OPERATOR button hidden, ring disableNav=true (no hover/click/labels)
-
-(Update this line every time you finish a step so context can be restored if needed)
+(Update "Current Step" and the checklist every time you finish a step so context can be restored.)
 
 ---
 
 ## If Context Is Lost Mid-Session
-
-If you're resuming and unsure where things left off, do this:
 1. Read this file (CLAUDE.md)
 2. Read DESIGN.md
-3. Run `find . -name "*.tsx" -o -name "*.ts" | head -30` to see what exists
-4. Check "Current Step" above and continue from there
+3. Run `find . -name "*.tsx" -o -name "*.ts" | grep -v node_modules | head -60` to see what exists
+4. Check "Current Step" and the Revamp Plan checklist, and continue from there
 
 ---
 
-## Project File Structure (target)
+## History (completed sessions — reference only)
 
-```
-jarvis-portfolio/
-├── CLAUDE.md                  ← this file
-├── DESIGN.md                  ← design system, read before any UI work
-├── CLAUDE_CODE_PROMPT.md      ← original full prompt (reference only)
-├── app/
-│   ├── layout.tsx
-│   ├── page.tsx               ← root — renders <JarvisHUD />
-│   ├── globals.css            ← Tailwind, CSS variables from DESIGN.md, scanline
-│   └── fonts.ts               ← Google Fonts config
-├── components/
-│   ├── layout/
-│   │   ├── TopBar.tsx
-│   │   ├── LeftSidebar.tsx
-│   │   ├── CenterPanel.tsx
-│   │   ├── RightSidebar.tsx
-│   │   └── BottomBar.tsx
-│   ├── panels/
-│   │   ├── ClockPanel.tsx
-│   │   ├── DiagnosticsPanel.tsx
-│   │   ├── VoicePanel.tsx
-│   │   ├── AtmosphericPanel.tsx
-│   │   ├── LocationPanel.tsx
-│   │   ├── OperatorPanel.tsx
-│   │   ├── OperatorIDPanel.tsx
-│   │   ├── ProjectsPanel.tsx
-│   │   ├── ProjectOverlay.tsx
-│   │   ├── SkillsPanel.tsx
-│   │   ├── VitalsPanel.tsx
-│   │   └── NetworkPanel.tsx
-│   ├── reactor/
-│   │   └── ArcReactor.tsx     ← Three.js component
-│   ├── chat/
-│   │   ├── JarvisChat.tsx
-│   │   ├── ChatMessage.tsx
-│   │   └── responses.ts       ← keyword matching + all response strings
-│   ├── effects/
-│   │   ├── BootSequence.tsx
-│   │   ├── CustomCursor.tsx
-│   │   └── ScanLine.tsx
-│   └── ui/
-│       ├── CircularGauge.tsx  ← reusable SVG gauge
-│       ├── BarGauge.tsx       ← reusable horizontal bar gauge
-│       ├── Waveform.tsx       ← canvas waveform
-│       ├── Panel.tsx          ← base panel wrapper with corner accents
-│       ├── DataRow.tsx        ← label/value flex row
-│       └── RadarDisplay.tsx
-├── lib/
-│   └── jarvis-responses.ts   ← same as responses.ts, central response map
-├── public/
-└── tailwind.config.ts
-```
+### Original Build — DONE
+Scaffold, three-column layout, arc reactor (8+ rings, bloom, particles), boot
+sequence, left/right sidebars, JARVIS chat (keyword matching, typewriter),
+custom cursor + scanlines, mobile single-column degradation, Lighthouse 85+.
 
----
+### Single-URL Scroll Session — DONE
+Replaced the two-page (/ splash → router.push → /hud) architecture with one URL,
+built fresh from commit 120da28a after earlier "combine" commits broke scrolling.
+SplashSection.tsx (100vh, normal flow) + JarvisHUD wrapper (`relative isolate
+md:h-screen md:overflow-hidden`); /hud → redirect("/"); safe inline script in
+layout.tsx sets scrollRestoration='manual' + scrollTo(0,0) only. Added scroll-
+locked hand-off sequence, single-canvas-at-a-time pausing, transparent overlay
+reactor with measured landing (reactorCenter/reactorHeight, Z_RATIO), removed
+FloatingCards from CenterPanel. Build: / = 63.5kB/151kB, zero TS errors.
 
-## Session Breakdown (if you need to split across multiple sessions)
+### Enhancement + Interactive Features Sessions — DONE
+Authorship clarity; ring navigation (hover labels, click → JARVIS message +
+sidebar highlight, GITHUB opens profile, ABOUT opens OperatorOverlay); reactor
+modes via chat; panel ping; GlitchTitle RGB split every 15–20s; particle burst
+on core click (100 particles, color matches mode); responses.ts split.
 
-If Claude Code hits a context limit, use these as clean restart points.
-Paste the relevant session prompt to resume.
+### Content Update Session — DONE
+AboutPanel and ExperiencePanel added; BIN SENTINEL added as project 09; chat
+responses updated (skills, about, resume, contact, experience).
 
-### Session 1 — Foundation
-"Read CLAUDE.md and DESIGN.md. 
-Complete steps 1 and 2: project scaffold and layout skeleton.
-Set up Next.js 14, Tailwind with DESIGN.md tokens, Google Fonts, 
-and the three-column layout with top and bottom bars (no panel content yet).
-Update CLAUDE.md build order when done."
+### Modularity Refactor Session — DONE
+lib/constants.ts and lib/animations.ts; ArcReactor split into 6 files;
+BootSequence → useBootSequence hook; OrbitalDisplays and OperatorOverlay split.
+All files ≤ 150 lines.
 
-### Session 2 — Arc Reactor (most important)
-"Read CLAUDE.md and DESIGN.md.
-Step 3: Build the arc reactor in /components/reactor/ArcReactor.tsx.
-Requirements: Three.js via @react-three/fiber, minimum 8 rings at different 
-speeds/axes/colors, bloom + chromatic aberration + vignette postprocessing, 
-1000+ particle field, mouse parallax tilt, core flare on hover.
-Do not move on to anything else. Make this extraordinary.
-Update CLAUDE.md when done."
+### Cinematic HUD Density Session — DONE
+48-segment casing ring, tick marks, radar sweep shader, floating HTML data
+labels (coords/ALT/SEC), 2000 particles, bloom 2.5; OrbitalDisplays; scanline
+and panel glow tweaks; TopBar subtitle + scan line.
 
-### Session 3 — Boot Sequence + Left Sidebar
-"Read CLAUDE.md and DESIGN.md. Current step: 4 and 5.
-Build the boot sequence (BootSequence.tsx) and all left sidebar panels:
-ClockPanel, DiagnosticsPanel (4 SVG gauges), VoicePanel (canvas waveform),
-AtmosphericPanel, LocationPanel, OperatorPanel.
-Update CLAUDE.md when done."
+### Readability & Visual Polish Session — DONE
+DESIGN.md text hierarchy (PRIMARY/BODY/LABEL/MUTED); panel bg #070d0d, border
+0.25; DataRow, BarGauge, ProjectsPanel, ExperiencePanel, ChatMessage, AboutPanel,
+OperatorIDPanel, ProjectOverlay color/typography updates.
 
-### Session 4 — Right Sidebar
-"Read CLAUDE.md and DESIGN.md. Current step: 6.
-Build all right sidebar panels: OperatorIDPanel (with GitHub link),
-ProjectsPanel (all 8 projects, clickable rows, slide-in overlay with 
-full project details), SkillsPanel (horizontal bar gauges), 
-VitalsPanel (3 purple circular gauges), NetworkPanel (animated radar).
-Update CLAUDE.md when done."
+### Mouse Zone Navigation Session — DONE (FloatingCards later removed)
+mouseZoneStore, ChevronHints, reactor tilt by zone. FloatingCard/
+FloatingCardContent built, then removed from CenterPanel at Saachi's request.
 
-### Session 5 — JARVIS Chat
-"Read CLAUDE.md and DESIGN.md. Current step: 7.
-Build the JARVIS chat system in /components/chat/.
-Use the keyword matching response map from CLAUDE_CODE_PROMPT.md.
-Requirements: typewriter effect at 25ms/char, auto-greeting on load,
-[LINK: url] tokens render as clickable cyan links, terminal-style input 
-with > prefix and blinking cursor, Enter to submit.
-No external API calls whatsoever.
-Update CLAUDE.md when done."
-
-### Session 6 — Effects + Polish + Launch
-"Read CLAUDE.md and DESIGN.md. Current step: 8, 9, 10.
-Build: CustomCursor (12px crosshair + 24px lagging ring), 
-ScanLine (sweeping 1px line, 8s loop), scanline texture (CSS in globals.css).
-Then: mobile graceful degradation (single column, reactor scales).
-Finally: Lighthouse audit, fix any performance issues, target 85+.
-Update CLAUDE.md when done."
+### Splash → HUD Routing Session — SUPERSEDED by Single-URL
+### Favicon Session — DONE (arc reactor favicon.svg; title "Saachi Surana")
+### Splash Spin-Up Session — DONE (ScrollIndicator; spin-up/shake/exit states)
+### Splash/HUD Polish Session — DONE (fullScreen reactor props; TopBar // HOME)
+### Polish Session — DONE (relative skill bars; OperatorOverlay; // OPERATOR label)

@@ -38,7 +38,7 @@ export default function OperatorIDPanel(_props: OperatorIDPanelProps) {
           className="font-mono text-[0.62rem] tracking-[0.08em] text-white hover:text-[#00e5ff] transition-colors duration-150"
           style={{ textDecoration: "underline", textDecorationColor: "rgba(0,229,255,0.35)" }}
         >
-          saachisurana
+          saachi-surana
         </a>
       </div>
     </Panel>

@@ -237,7 +237,7 @@ J.A.R.V.I.S
 **Labels:** OPERATOR, STATUS, ACTIVE_PROJECTS, LAST_COMMIT, UPTIME, NEURAL_LINK
 **Never:** "About Me", "My Projects", "Get In Touch", "Welcome to my portfolio"
 **Saachi's role:** `STUDENT // DEVELOPER`
-**GitHub:** `saachisurana`
+**GitHub:** `saachi-surana`
 
 ---
 

@@ -50,7 +50,7 @@ export default function BottomBar() {
           // OPERATOR: SAACHI SURANA
         </span>
         <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] hidden sm:inline">
-          CS @ UNIVERSITY OF WASHINGTON
+          CS &amp; DATA SCIENCE @ UW
         </span>
       </div>
 

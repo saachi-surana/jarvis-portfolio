@@ -16,11 +16,11 @@ interface Entry {
 const ENTRIES: Entry[] = [
   {
     id: "01",
-    role: "PRODUCTION ENGINEERING INTERN",
-    company: "COREWEAVE",
-    date: "JUNE 2026 – AUG 2026",
+    role: "SOFTWARE ENGINEERING INTERN",
+    company: "COREWEAVE // PRODUCTION ENGINEERING",
+    date: "JUNE 2026 – SEPT 2026",
     location: "BELLEVUE, WA",
-    desc: "Self-healing infrastructure automation and observability across a GPU hyperscaler platform.",
+    desc: "Built an incident remediation coordinator, a tool that shows engineers which parts of the data center an incident affects, from single machines up to whole racks, and coordinates the fixes across them. Also prototyped an AI-SRE: a multi-agent system that pulls the right context from live infrastructure data to help triage incidents automatically.",
   },
   {
     id: "02",
@@ -28,7 +28,7 @@ const ENTRIES: Entry[] = [
     company: "UW BIOROBOTICS LAB",
     date: "JAN 2026 – PRESENT",
     location: "SEATTLE, WA",
-    desc: "Automated data processing pipelines and signal analysis for human motor control research.",
+    desc: "Studying how people control their movements in a mouse-tracking task, using control theory to model how they respond to what they see. Right now I'm working out what each person is actually optimizing for, like how they trade off accuracy against effort.",
   },
   {
     id: "03",

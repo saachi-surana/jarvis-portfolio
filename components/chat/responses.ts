@@ -2,7 +2,7 @@ import type { ReactorMode } from "@/lib/store";
 import { type Rule, PROJECT_RULES } from "@/lib/projectRules";
 
 export const GREETING =
-  `Online and fully operational. You've accessed the portfolio interface of Saachi Surana — Computer Science, University of Washington, Class of 2028. This interface was designed and built by Saachi Surana. I can brief you on active projects, pull her GitHub, or answer any questions about her work. How may I assist?`;
+  `Online and fully operational. You've accessed the portfolio interface of Saachi Surana — B.S. Computer Science & Data Science, Minor in Entrepreneurship, University of Washington, Class of 2028. This interface was designed and built by Saachi Surana. I can brief you on active projects, pull her GitHub, or answer any questions about her work. How may I assist?`;
 
 const FALLBACK =
   `I didn't quite catch that. Try: 'show projects', a project name like 'jarvis' or 'query', 'experience', 'skills', or 'about'.`;
@@ -51,15 +51,15 @@ const GENERAL_RULES: Rule[] = [
     keywords: ["experience", "work", "jobs", "internship", "employment", "career", "history", "coreweave", "biorobotics", "hsu lab", "c2s", "future is female"],
     response:
       `WORK HISTORY:\n` +
-      `CoreWeave — Production Engineering Intern (June 2026)\n` +
-      `UW BioRobotics Lab — Undergraduate Researcher (Jan 2026)\n` +
+      `CoreWeave, Production Engineering — Software Engineering Intern (June 2026 – Sept 2026)\n` +
+      `UW BioRobotics Lab — Undergraduate Researcher (Jan 2026 – present)\n` +
       `UW Hsu Lab — CS & Particle Physics Intern (Sep 2024)\n` +
       `C2S Technologies — Software Engineering Intern (July 2024)\n` +
       `The Future Is Female — Co-Founder & Co-President (Sep 2022)`,
   },
   {
     keywords: ["who is saachi", "about", "tell me about", "who are you", "bio", "saachi", "operator"],
-    response: `OPERATOR PROFILE — loading credentials. Display active.`,
+    response: `OPERATOR PROFILE — Saachi Surana. B.S. Computer Science & Data Science, Minor in Entrepreneurship, University of Washington, Class of 2028. Display active.`,
     showAbout: true,
   },
   {

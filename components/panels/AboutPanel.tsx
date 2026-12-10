@@ -16,6 +16,7 @@ export default function AboutPanel(_props: AboutPanelProps) {
       </p>
       <div className="flex flex-col gap-[2px]">
         <DataRow label="DEGREE" value="B.S. CS & DATA SCIENCE" valueColor="white" />
+        <DataRow label="MINOR"  value="ENTREPRENEURSHIP"       valueColor="white" />
         <DataRow label="SCHOOL" value="UNIV OF WASHINGTON"     valueColor="white" />
         <DataRow label="STATUS" value="DEAN'S LIST"            valueColor="cyan"  />
         <DataRow label="GRAD"   value="JUNE 2028"              valueColor="white" />

@@ -22,6 +22,7 @@ export function IdentityContent() {
         {[
           ["SCHOOL",  "UNIVERSITY OF WASHINGTON"],
           ["DEGREE",  "CS + DATA SCIENCE"],
+          ["MINOR",   "ENTREPRENEURSHIP"],
           ["STATUS",  "DEAN'S LIST"],
           ["GRAD",    "2028"],
         ].map(([label, val]) => (
@@ -68,7 +69,7 @@ export function ProjectsContent() {
 }
 
 const ENTRIES = [
-  { role: "PRODUCTION ENGINEERING INTERN", company: "COREWEAVE",          date: "JUNE 2026 – AUG 2026"   },
+  { role: "SOFTWARE ENGINEERING INTERN",   company: "COREWEAVE // PRODUCTION ENGINEERING", date: "JUNE 2026 – SEPT 2026" },
   { role: "UNDERGRADUATE RESEARCHER",      company: "UW BIOROBOTICS LAB", date: "JAN 2026 – PRESENT"     },
   { role: "CS & PARTICLE PHYSICS INTERN",  company: "UW HSU LAB",         date: "SEP 2024 – JUNE 2025"   },
   { role: "SOFTWARE ENGINEERING INTERN",   company: "C2S TECHNOLOGIES",   date: "JULY 2024 – SEP 2024"   },

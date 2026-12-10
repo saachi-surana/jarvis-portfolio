@@ -50,6 +50,7 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0 mb-5">
             <OverlayDataRow label="OPERATOR_ID" value="SAACHI SURANA"               valueColor="white" />
             <OverlayDataRow label="DEGREE"      value="B.S. CS & DATA SCIENCE"      valueColor="white" />
+            <OverlayDataRow label="MINOR"       value="ENTREPRENEURSHIP"            valueColor="white" />
             <OverlayDataRow label="SCHOOL"      value="UNIVERSITY OF WASHINGTON"    valueColor="white" />
             <OverlayDataRow label="STATUS"      value="DEAN'S LIST — CLASS OF 2028"  valueColor="cyan"  />
             <OverlayDataRow label="ROLE"        value="STUDENT // DEVELOPER"         valueColor="cyan"  />
