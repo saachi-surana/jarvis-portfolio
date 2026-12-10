@@ -9,6 +9,8 @@ interface CircularGaugeProps {
   color?: "cyan" | "purple";
   unit?: string;
   shouldAnimate?: boolean;
+  max?: number;         // value that fills the ring (default 100)
+  sublabel?: string;    // small real-data label under the HUD name
 }
 
 export default function CircularGauge({
@@ -18,6 +20,8 @@ export default function CircularGauge({
   color = "cyan",
   unit = "%",
   shouldAnimate = true,
+  max = 100,
+  sublabel,
 }: CircularGaugeProps) {
   const strokeColor = color === "cyan" ? "#00e5ff" : "#c084fc";
   const glowColor   = color === "cyan" ? "rgba(0,229,255,0.5)" : "rgba(192,132,252,0.5)";
@@ -55,7 +59,7 @@ export default function CircularGauge({
     };
   }, [shouldAnimate, value]);
 
-  const dashOffset = circ - (fill / 100) * circ;
+  const dashOffset = circ - (Math.min(fill, max) / max) * circ;
 
   // Tick marks on outer ring
   const TICKS = 32;
@@ -127,9 +131,14 @@ export default function CircularGauge({
         </text>
       </svg>
 
-      <span className="font-mono text-[0.52rem] tracking-[0.15em] text-[#475569] uppercase">
+      <span className="font-mono text-[0.52rem] tracking-[0.15em] text-[#64748b] uppercase">
         {label}
       </span>
+      {sublabel && (
+        <span className="font-mono text-[0.5rem] tracking-[0.12em] text-[#00b8cc] uppercase -mt-1">
+          {sublabel}
+        </span>
+      )}
     </div>
   );
 }

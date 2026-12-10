@@ -12,7 +12,7 @@ export interface OrbitalDisplay {
   centerOpacity: number;
 }
 
-export default function OrbitalDisplayItem({ d }: { d: OrbitalDisplay }) {
+export default function OrbitalDisplayItem({ d, sub, active = false }: { d: OrbitalDisplay; sub?: string; active?: boolean }) {
   const { size, ringColor, centerColor, glowColor, duration, centerPulse, centerOpacity, label } = d;
   const half  = size / 2;
   const rOuter = half - 2;
@@ -64,11 +64,20 @@ export default function OrbitalDisplayItem({ d }: { d: OrbitalDisplay }) {
 
       <span style={{
         fontFamily: "'Space Mono', monospace", fontSize: "0.55rem",
-        letterSpacing: "0.18em", color: "rgba(0,184,204,0.65)",
+        letterSpacing: "0.18em", color: active ? "#00e5ff" : "rgba(0,184,204,0.8)",
         textTransform: "uppercase", whiteSpace: "nowrap", userSelect: "none",
       }}>
         {label}
       </span>
+      {sub && (
+        <span style={{
+          fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", letterSpacing: "0.15em",
+          color: active ? "#ffffff" : "#64748b", textTransform: "uppercase", whiteSpace: "nowrap",
+          marginTop: -4, borderBottom: `1px solid ${active ? "#00e5ff" : "transparent"}`,
+        }}>
+          {sub}
+        </span>
+      )}
     </div>
   );
 }

@@ -2,6 +2,11 @@
 
 import OrbitalDisplayItem from "./OrbitalDisplayItem";
 import type { OrbitalDisplay } from "./OrbitalDisplayItem";
+import { useJarvisStore } from "@/lib/store";
+import { CATEGORY_LABELS, type ProjectCategory } from "@/lib/projects";
+
+// The three dials double as project category filters for // ACTIVE_PROJECTS.
+const CATEGORY: Record<string, ProjectCategory> = { neural: "ml", quantum: "systems", storage: "fullstack" };
 
 const DISPLAYS: OrbitalDisplay[] = [
   {
@@ -22,6 +27,8 @@ const DISPLAYS: OrbitalDisplay[] = [
 ];
 
 export default function OrbitalDisplays() {
+  const filter = useJarvisStore((s) => s.projectFilter);
+  const toggle = useJarvisStore((s) => s.toggleProjectFilter);
   return (
     <>
       <style>{`
@@ -50,7 +57,23 @@ export default function OrbitalDisplays() {
           borderBottom: "2px solid #00e5ff", borderRight: "2px solid #00e5ff", pointerEvents: "none",
         }} />
 
-        {DISPLAYS.map((d) => <OrbitalDisplayItem key={d.id} d={d} />)}
+        {DISPLAYS.map((d) => {
+          const cat = CATEGORY[d.id];
+          const on = filter === cat;
+          return (
+            <button
+              key={d.id}
+              type="button"
+              onClick={() => toggle(cat)}
+              aria-pressed={on}
+              aria-label={`Filter projects: ${CATEGORY_LABELS[cat]}`}
+              className="orbital-filter bg-transparent border-0 p-1"
+              style={{ opacity: filter && !on ? 0.45 : 1 }}
+            >
+              <OrbitalDisplayItem d={d} sub={CATEGORY_LABELS[cat]} active={on} />
+            </button>
+          );
+        })}
       </div>
     </>
   );

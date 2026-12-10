@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { PROJECTS } from "@/lib/projects";
+import { PROJECTS, CATEGORY_LABELS } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import ProjectOverlay from "./ProjectOverlay";
 import { useJarvisStore } from "@/lib/store";
@@ -17,7 +17,8 @@ interface ProjectsPanelProps {
 export default function ProjectsPanel(_props: ProjectsPanelProps) {
   const [selected, setSelected] = useState<Project | null>(null);
 
-  const { pingProjectId, pingProject, highlightSection, setHighlightSection } = useJarvisStore();
+  const { pingProjectId, pingProject, highlightSection, setHighlightSection, projectFilter, toggleProjectFilter } = useJarvisStore();
+  const shown = projectFilter ? PROJECTS.filter((p) => p.category === projectFilter) : PROJECTS;
   const rowRefs  = useRef<Record<string, HTMLButtonElement | null>>({});
   const pinging  = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const isHighlighted = highlightSection === SECTION_ID;
@@ -62,12 +63,24 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
           style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }}
         />
 
-        <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
+        <div className="flex items-center justify-between pr-3">
+          <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
           // ACTIVE_PROJECTS
         </h2>
+          {projectFilter && (
+            <button
+              type="button"
+              onClick={() => toggleProjectFilter(projectFilter)}
+              className="font-mono text-[0.58rem] tracking-[0.15em] uppercase text-[#00e5ff] mt-1 px-1 min-h-[28px] hover:bg-[rgba(0,229,255,0.08)]"
+              aria-label="Clear project filter"
+            >
+              {CATEGORY_LABELS[projectFilter]} [&times;]
+            </button>
+          )}
+        </div>
 
         <div className="pb-2">
-          {PROJECTS.map((p) => (
+          {shown.map((p) => (
             <button
               key={p.id}
               ref={(el) => { rowRefs.current[p.id] = el; }}

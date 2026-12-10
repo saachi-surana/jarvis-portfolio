@@ -89,7 +89,7 @@ stay as-is unless Saachi asks.
 ## Current Step
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
 Step 0 iPhone fixes DONE. Chunk 3 DONE (dive default; ?transition=rings|charge dev-only).
-Chunk 4 DONE except 27 (real devices). Next: Chunk 6 (32, 34, 37, 38). Verify every step with `npx tsx scripts/verify.ts <step>`.
+Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Next: Chunk 5 (28–31). Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
 
@@ -159,13 +159,13 @@ scrolling HTML, camera driven by scroll progress.
 - [ ] 31. Glitch/scanline reveals on panel edges; hover effects on project cards
 
 ### Chunk 6 — Real data in HUD widgets (keep HUD names, add a small real label)
-- [ ] 32. Location + Atmospheric: live Seattle weather/pressure from Open-Meteo (no key)
+- [DONE] 32. Location + Atmospheric: live Seattle weather/pressure from Open-Meteo (no key)
 - [ ] 33. VoicePanel: Spotify now playing; waveform animates while playing
-- [ ] 34. DiagnosticsPanel: GitHub stats (commits this week, PRs, streak, repos)
+- [DONE] 34. DiagnosticsPanel: GitHub stats (commits this week, PRs, streak, repos)
 - [ ] 35. VitalsPanel: WakaTime coding hours or Lighthouse scores
 - [ ] 36. NetworkPanel: visitor's real ping to the API + city from Vercel request headers
-- [ ] 37. OrbitalDisplays (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY): become project category filters (ML, systems, full-stack)
-- [ ] 38. All fetching in cached server route handlers (revalidate) — keys never reach the client
+- [DONE] 37. OrbitalDisplays (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY): become project category filters (ML, systems, full-stack)
+- [DONE] 38. All fetching in cached server route handlers (revalidate) — keys never reach the client
 
 ### Chunk 7 — Infrastructure (later)
 - [ ] 39. Vercel Analytics + Speed Insights

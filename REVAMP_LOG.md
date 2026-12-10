@@ -101,3 +101,17 @@
 - Checked: verify `chunk4-a` passes; screenshots reviewed (1440 t0/hud, iPhone t0).
 - Not done: 27 (real iPhone Safari / Android Chrome); needs you on the Vercel preview.
 - Note: WebKit headless still renders through software GL, so its shots look a bit hazier.
+
+## Chunk 6 — keyless widgets (32, 34, 37, 38)
+- `app/api/weather` (Open-Meteo, revalidate 900 s) and `app/api/github` (public REST, no token,
+  revalidate 3600 s). Both are ISR route handlers: visitors hit our cached JSON, never the upstream.
+  On error/rate limit they return `{ ok: false }` and the panels keep their original HUD readout.
+- Location: WEATHER row = live condition + °F (e.g. "OVERCAST 51°F") + "LIVE // OPEN-METEO".
+  Atmospheric: live sea-level pressure (inHg) on the BARO gauge + "LIVE // SEATTLE // OPEN-METEO".
+- Diagnostics: HUD names kept, small real labels added: POWER = commits in the last 7 days,
+  GRID = PRs opened in 7 days, SHIELD = activity streak (days), COMMS = public repos.
+  "LIVE // GITHUB.COM/SAACHI-SURANA" footer. (Build-time values: 16 repos, 7 commits/7d.)
+- Dials → filters: NEURAL LINK = ML / AI, QUANTUM CORE = SYSTEMS, STORAGE ARRAY = FULL-STACK.
+  Click toggles (aria-pressed); ACTIVE_PROJECTS shows the filtered list with a "[×]" clear button.
+  Categories added to lib/projects.ts (see QUESTIONS.md for the mapping).
+- Checked: verify `chunk6-b` (new widgetTest: routes 200, ML filter narrows 9 → 5 and clears).

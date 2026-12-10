@@ -14,32 +14,38 @@ export interface Project {
   githubLabel?: string;
   live?: string;
   image?: string;        // screenshot/GIF path under /public; omitted = no slot shown
+  category: ProjectCategory; // HUD dial filter (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY)
 }
+
+export type ProjectCategory = "ml" | "systems" | "fullstack";
+export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  ml: "ML / AI", systems: "SYSTEMS", fullstack: "FULL-STACK",
+};
 
 export const PROJECTS: Project[] = [
   {
-    id: "01", name: "JARVIS",
+    id: "01", name: "JARVIS", category: "ml",
     summary: "Iron Man-style voice AI assistant that runs locally on macOS.",
     description: "Say the wake word \"Jarvis\" or press the mic button in its HUD, and it answers using a local LLM (Llama 3.2 through Ollama). It speaks through ElevenLabs, falling back to Piper TTS and then macOS say. It connects to my calendar, tasks, Spotify, StudySync, search, and system info (time and Seattle weather), and exposes those skills as MCP tools so Claude Desktop can use them too.",
     stack: ["Python", "Ollama", "Llama 3.2", "ElevenLabs", "Piper TTS", "MCP"],
     github: "https://github.com/saachi-surana/Jarvis",
   },
   {
-    id: "02", name: "STUDYSYNC",
+    id: "02", name: "STUDYSYNC", category: "ml",
     summary: "Study assistant that runs fully on your laptop, with no cloud APIs.",
     description: "Upload a lecture recording and it transcribes it locally with faster-Whisper (word-level timestamps), then a local Llama 3.2 model writes structured notes, a cheatsheet cross-referenced with past exams, and practice quizzes with feedback.",
     stack: ["Python", "FastAPI", "faster-Whisper", "Ollama", "Llama 3.2", "ChromaDB", "SQLite", "React", "Docker"],
     github: "https://github.com/saachi-surana/studysync",
   },
   {
-    id: "03", name: "NOTION-PLANNER",
+    id: "03", name: "NOTION-PLANNER", category: "fullstack",
     summary: "Mac menu bar app that puts my calendar, tasks, assignments, and music in one panel.",
     description: "An Electron app with four tabs: today's Google Calendar events, tasks stored in SQLite and synced to Notion, upcoming Canvas assignments color-coded by due date, and Spotify playback controls. Quick Add saves a note to Notion from any tab.",
     stack: ["Electron", "React", "Node.js", "SQLite", "Notion API", "Google Calendar API", "Spotify API", "Canvas LMS API"],
     github: "https://github.com/saachi-surana/notion-planner",
   },
   {
-    id: "04", name: "QUERY",
+    id: "04", name: "QUERY", category: "fullstack",
     summary: "Live Q&A platform where AI groups audience questions by topic as they come in.",
     description: "Attendees join with a code or QR, ask and upvote questions, and the host sees them clustered into topics in real time. Also supports polls, word clouds, moderation, and post-session reports with PDF export. Built during DubHacks NEXT, a startup incubator.",
     built: [
@@ -55,21 +61,21 @@ export const PROJECTS: Project[] = [
     live: "https://query-dubhacks-next.vercel.app",
   },
   {
-    id: "05", name: "SNIP",
+    id: "05", name: "SNIP", category: "systems",
     summary: "URL shortener with click analytics.",
     description: "A Go backend that serves redirects from a Redis cache, logs every click (country, referrer) in the background, and generates QR codes. Includes JWT and API key auth, per-IP rate limiting, link preview scraping, and a React dashboard for the analytics.",
     stack: ["Go", "Chi", "PostgreSQL", "Redis", "React", "Docker"],
     github: "https://github.com/saachi-surana/snip",
   },
   {
-    id: "06", name: "TRAFFICOP",
+    id: "06", name: "TRAFFICOP", category: "systems",
     summary: "HTTP load balancer written in Go.",
     description: "Spreads incoming requests across backend servers in turn, health-checks them, and stops routing to a failing server (circuit breaker) until it recovers, retrying on another one. Exposes Prometheus metrics with a ready-made Grafana dashboard, plus a live admin API.",
     stack: ["Go", "Prometheus", "Grafana", "Docker"],
     github: "https://github.com/saachi-surana/trafficop",
   },
   {
-    id: "07", name: "STELLAR CLASSIFICATION",
+    id: "07", name: "STELLAR CLASSIFICATION", category: "ml",
     summary: "Neural network that sorts sky objects into stars, galaxies, and quasars.",
     description: "A 1D convolutional neural network in PyTorch, trained on 100,000 Sloan Digital Sky Survey (SDSS) observations. It reached 97.16% validation accuracy. Built at the UW Hsu Lab.",
     stack: ["Python", "PyTorch", "scikit-learn"],
@@ -77,14 +83,14 @@ export const PROJECTS: Project[] = [
     githubLabel: "VIEW NOTEBOOK ON GITHUB",
   },
   {
-    id: "08", name: "FLEXNET",
+    id: "08", name: "FLEXNET", category: "ml",
     summary: "Neural network that predicts finger movements from brain signals.",
     description: "A CNN (a ShallowConvNet variant) that reads ECoG recordings, electrical signals measured on the surface of the brain, and predicts how each finger is moving. Trained on the BCI Competition IV dataset 4, with uses in brain-computer interfaces and rehabilitation research. Built as part of my research at the UW elementary particle experiment group (Hsu Lab), as the final project of the lab's ML training on the UW PHYS417 curriculum.",
     stack: ["Python", "PyTorch", "braindecode"],
     github: "https://github.com/saachi-surana/FlexNet",
   },
   {
-    id: "09", name: "BIN SENTINEL",
+    id: "09", name: "BIN SENTINEL", category: "ml",
     summary: "AI recycling sorter that tells you which bin an item goes in, using your city's rules.",
     description: "Hold an item up to the camera: computer vision identifies it, then a retrieval (RAG) pipeline looks up your city's recycling rules to decide the disposal category. Hackathon demo.",
     built: [
