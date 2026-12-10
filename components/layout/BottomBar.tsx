@@ -1,74 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+"use client";
 
+import { useEffect, useState } from "react";
+import { scrollToTop } from "@/lib/scrollProgress";
+
+// Footer. The live clock lives in the Clock panel, so the footer shows only
+// the date (it used to duplicate the clock). Every label is nowrap and the
+// lower-priority ones drop out on narrow screens instead of wrapping.
 export default function BottomBar() {
-  const [time, setTime] = useState("");
   const [date, setDate] = useState("");
 
   useEffect(() => {
-    const tick = () => {
-      const now = new Date();
-      setTime(
-        now.toLocaleTimeString("en-US", {
-          hour12: false,
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-        })
-      );
-      setDate(
-        now
-          .toLocaleDateString("en-US", {
-            year: "numeric",
-            month: "short",
-            day: "2-digit",
-          })
-          .toUpperCase()
-      );
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
+    setDate(
+      new Date()
+        .toLocaleDateString("en-US", { year: "numeric", month: "short", day: "2-digit" })
+        .toUpperCase(),
+    );
   }, []);
 
+  const label = "font-mono text-[0.65rem] text-[#64748b] tracking-[0.2em] uppercase whitespace-nowrap";
   return (
     <footer
-      style={{ borderTop: "1px solid rgba(0,229,255,0.18)" }}
-      className="flex items-center px-6 h-8 bg-[#050a0a] shrink-0"
+      style={{ borderTop: "1px solid rgba(0,229,255,0.18)", paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="flex items-center gap-6 px-4 sm:px-6 min-h-8 py-2 bg-[#050a0a] shrink-0 overflow-hidden"
     >
-      {/* Left */}
-      <div className="flex items-center gap-6 flex-1">
+      <div className="flex items-center gap-6 min-w-0 flex-1">
         <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="font-mono text-[0.55rem] text-[#2d3748] tracking-[0.2em] uppercase hover:text-[#475569] transition-colors duration-300 hidden md:inline"
-          style={{ background: "transparent", border: "none", cursor: "pointer", padding: 0 }}
+          onClick={scrollToTop}
+          className="font-mono text-[0.6rem] text-[#64748b] tracking-[0.2em] uppercase whitespace-nowrap hover:text-[#00e5ff] transition-colors duration-200 hidden md:inline"
+          style={{ background: "transparent", border: "none", padding: 0 }}
         >
           // RESTART
         </button>
-        <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase">
-          // OPERATOR: SAACHI SURANA
-        </span>
-        <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] hidden sm:inline">
-          CS &amp; DATA SCIENCE @ UW
-        </span>
+        <span className={label}>// OPERATOR: SAACHI SURANA</span>
+        <span className={`${label} hidden xl:inline`}>CS &amp; DATA SCIENCE @ UW</span>
       </div>
 
-      {/* Center — attribution */}
-      <div className="flex items-center justify-center flex-1">
-        <span className="font-mono text-[0.55rem] tracking-[0.2em] text-[#475569] uppercase">
-          DESIGNED &amp; BUILT BY SAACHI SURANA
-        </span>
-      </div>
+      <span className="font-mono text-[0.6rem] tracking-[0.2em] text-[#64748b] uppercase whitespace-nowrap hidden lg:inline">
+        DESIGNED &amp; BUILT BY SAACHI SURANA
+      </span>
 
-      {/* Right */}
-      <div className="flex items-center gap-6 justify-end flex-1">
-        <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] hidden sm:inline">
-          {date}
-        </span>
-        <span className="font-mono text-[0.65rem] text-[#00e5ff] tracking-[0.2em]">
-          {time}
-        </span>
+      <div className="flex items-center justify-end flex-1">
+        <span className={`${label} hidden sm:inline`}>{date}</span>
       </div>
     </footer>
   );

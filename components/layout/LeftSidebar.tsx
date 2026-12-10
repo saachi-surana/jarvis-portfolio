@@ -30,7 +30,7 @@ const PANELS = [
 export default function LeftSidebar({ booted }: LeftSidebarProps) {
   return (
     <aside
-      className="sidebar-border-r w-full md:w-[280px] md:shrink-0 bg-[#050a0a] md:overflow-y-auto flex flex-col gap-2 p-3"
+      className="sidebar-border-r w-full bg-[#050a0a] md:min-h-full flex flex-col gap-2 p-3"
     >
       {PANELS.map(({ id, Component }, i) => (
         <motion.div

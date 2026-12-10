@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
+import { useCanvasPortal } from "./useCanvasPortal";
 import * as THREE from "three";
 import type { ReactorMode } from "@/lib/store";
 import { MODE_COLORS, MODE_INTENSITY_MULT, MODE_SPEED_MULT, CYAN_BORDER } from "@/lib/constants";
@@ -41,6 +42,7 @@ export function Ring({
   disableNav = false,
 }: RingProps) {
   const meshRef  = useRef<THREE.Mesh>(null!);
+  const portal   = useCanvasPortal();
   const rotAxis  = useRef(new THREE.Vector3(...axis).normalize());
   const curColor = useRef(new THREE.Color(color));
   const curEI    = useRef(intensity);
@@ -73,7 +75,7 @@ export function Ring({
         </mesh>
       )}
       {isHovered && (
-        <Html position={[radius + 0.2, 0, 0]} style={{ pointerEvents: "none", whiteSpace: "nowrap" }}>
+        <Html position={[radius + 0.2, 0, 0]} portal={portal} zIndexRange={[5, 0]} style={{ pointerEvents: "none", whiteSpace: "nowrap" }}>
           <span style={{
             fontFamily: "'Space Mono', monospace", fontSize: "0.6rem",
             letterSpacing: "0.18em", color: "#00b8cc", textTransform: "uppercase",

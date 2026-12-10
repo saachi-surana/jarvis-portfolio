@@ -13,6 +13,7 @@ interface PanelProps {
   noPadding?: boolean;
   style?: React.CSSProperties;
   sectionId?: string;
+  dataOperatorTarget?: boolean;
 }
 
 export default function Panel({
@@ -23,6 +24,7 @@ export default function Panel({
   noPadding = false,
   style,
   sectionId,
+  dataOperatorTarget,
 }: PanelProps) {
   const { highlightSection, setHighlightSection } = useJarvisStore();
   const isHighlighted = !!sectionId && highlightSection === sectionId;
@@ -40,6 +42,7 @@ export default function Panel({
         : { boxShadow: "inset 0 0 12px rgba(0,229,255,0.04)" }
       }
       transition={{ duration: 0.8 }}
+      data-operator-target={dataOperatorTarget || undefined}
       style={{
         border: `1px solid ${isHighlighted ? "#00e5ff" : "rgba(0,229,255,0.25)"}`,
         ...style,

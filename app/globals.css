@@ -73,6 +73,12 @@ html {
   height: 100%;
 }
 
+/* Lenis (desktop smooth scroll) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
 /* Native crosshair cursor (moves at system speed, no JS). Mouse/trackpad
    only; touch devices keep the browser default. Hotspot = SVG center. */
 @media (hover: hover) and (pointer: fine) {
@@ -277,9 +283,40 @@ body::after {
 @supports (height: 100lvh) {
   :root { --toolbar-gap: calc(100lvh - 100svh); }
 }
-.splash-stage {
-  height: 100vh;
-  height: calc(100lvh + env(safe-area-inset-bottom));
+/* One persistent canvas behind everything. lvh so it also fills the area
+   behind Safari's retracting toolbars. */
+.scene-layer { height: 100vh; height: 100lvh; overflow: clip; }
+.scene-poster {
+  position: absolute; left: 50%; top: 50%;
+  width: min(85vh, 84vw); height: auto; aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 71%);
+  mask-image: radial-gradient(circle, #000 58%, transparent 71%);
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+/* Scroll distance of the splash → HUD transition (svh: stable on iOS). */
+.transition-spacer { height: 150vh; height: 150svh; }
+@media (prefers-reduced-motion: reduce) {
+  .transition-spacer { height: 70vh; height: 70svh; }
+}
+
+.splash-flash {
+  background: radial-gradient(circle at 50% 50%, rgba(230,252,255,0.95) 0%, rgba(0,229,255,0.55) 35%, rgba(0,0,0,0.85) 75%);
+  pointer-events: none;
+}
+
+/* HUD power-on: each block fades/settles in as --hud-on (set on #hud) passes
+   its --hud-delay. 1 when no transition is running. */
+.hud-power {
+  --on: clamp(0, calc((var(--hud-on, 1) - var(--hud-delay, 0)) / 0.5), 1);
+  opacity: var(--on);
+  transform: translate3d(0, calc((1 - var(--on)) * 14px), 0);
+}
+#hud[data-on="1"] .hud-power { transform: none; }
+@media (min-width: 768px) {
+  .hud-center { position: sticky; top: 52px; height: calc(100svh - 52px); }
 }
 
 /* Boot overlay: fills the visible (small) viewport. On phones the group is

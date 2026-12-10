@@ -24,16 +24,17 @@ const PANELS = [
 export default function RightSidebar({ booted = false }: RightSidebarProps) {
   return (
     <aside
-      className="sidebar-border-l w-full md:w-[300px] md:shrink-0 bg-[#050a0a] md:overflow-y-auto flex flex-col gap-2 p-3"
+      className="sidebar-border-l w-full bg-[#050a0a] md:min-h-full flex flex-col gap-2 p-3"
     >
       {PANELS.map(({ id, Component }, i) => (
         <motion.div
           key={id}
+          className={id === "operator-id" ? "hidden md:block" : undefined}
           initial={{ opacity: 0, x: 10 }}
           animate={booted ? { opacity: 1, x: 0 } : { opacity: 0, x: 10 }}
           transition={{ duration: 0.6, delay: booted ? 0.3 + i * 0.08 : 0, ease: EASE }}
         >
-          <Component shouldAnimate={booted} />
+          {id === "operator-id" ? <OperatorIDPanel target /> : <Component shouldAnimate={booted} />}
         </motion.div>
       ))}
     </aside>

@@ -4,11 +4,12 @@ import Panel from "@/components/ui/Panel";
 
 interface OperatorIDPanelProps {
   shouldAnimate?: boolean;
+  target?: boolean; // landing spot for the splash card during the transition
 }
 
-export default function OperatorIDPanel(_props: OperatorIDPanelProps) {
+export default function OperatorIDPanel({ target }: OperatorIDPanelProps) {
   return (
-    <Panel corner="both" sectionId="operator-id">
+    <Panel corner="both" sectionId="operator-id" dataOperatorTarget={target}>
       <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase mb-3">
         // OPERATOR_ID
       </p>

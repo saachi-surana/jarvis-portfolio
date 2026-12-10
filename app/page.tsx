@@ -1,32 +1,25 @@
-"use client";
-
-import { useEffect } from "react";
-import SplashSection from "@/components/layout/SplashSection";
+import SceneLayer from "@/components/scene/SceneLayer";
+import ScrollDriver from "@/components/transition/ScrollDriver";
+import SplashLayer from "@/components/transition/SplashLayer";
+import HudStage from "@/components/transition/HudStage";
 import JarvisHUD from "@/components/layout/JarvisHUD";
 
-// Single URL: the splash and the HUD are two stacked 100vh sections in normal
-// document flow. Scroll down from the splash to reveal the HUD; scroll back up
-// to return to the splash. No routing.
+// One route, one persistent canvas (SceneLayer, fixed behind everything) and
+// one page-wide scroll. The first ~1.5 screens of scroll (#transition-spacer)
+// drive the splash → HUD transition; after that the HUD scrolls normally.
+// All HUD content is server-rendered HTML.
 export default function Page() {
-  useEffect(() => {
-    // Stop the browser from restoring a stored scroll position into the HUD.
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
-  }, []);
-
   return (
-    <main>
-      {/* Splash — scrolls away to reveal the HUD */}
-      <SplashSection />
-
-      {/* HUD — contained so its fixed overlays cannot bleed into the splash.
-          JarvisHUD's root has transform-gpu, making it the containing block for
-          its position:fixed descendants (ProjectOverlay, FloatingCard, etc.);
-          the overflow-hidden here clips them to this 100vh section on desktop.
-          On mobile the HUD flows naturally (single column, scrollable). */}
-      <div className="relative isolate md:h-screen md:overflow-hidden">
-        <JarvisHUD skipBoot />
+    <>
+      <SceneLayer />
+      <ScrollDriver />
+      <SplashLayer />
+      <div>
+        <div id="transition-spacer" className="transition-spacer" aria-hidden />
+        <HudStage>
+          <JarvisHUD />
+        </HudStage>
       </div>
-    </main>
+    </>
   );
 }

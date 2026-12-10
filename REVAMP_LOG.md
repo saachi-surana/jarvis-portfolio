@@ -30,3 +30,41 @@
 - Checked: verify run `step0`: everything passes except the touch scroll trap, which is the old
   locked transition (replaced in Chunk 3). Looked at boot / t0 / overlay shots in WebKit.
 - Unsure: real iOS 26 toolbar behavior can't be emulated; the lvh/svh approach is the standard fix.
+
+## Chunk 3 — new transition (steps 13–19)
+- Architecture: `app/page.tsx` (server component) = SceneLayer (ONE fixed canvas, `next/dynamic`
+  ssr:false, aria-hidden, loaded on idle with a static `/reactor-poster.jpg` underneath) +
+  ScrollDriver (GSAP ScrollTrigger maps the 150svh `#transition-spacer` to p 0→1; Lenis on
+  fine-pointer desktops only, synced via `lenis.on('scroll', ScrollTrigger.update)` + gsap ticker)
+  + SplashLayer (fixed boot overlay, OPERATOR_ID card, scroll cue, flash) + HudStage(JarvisHUD).
+- State is a pure function of scroll: `lib/scrollProgress.ts` (store), `lib/transitionCurves.ts`
+  (pose(p) per variant), `lib/reactorCamera.ts` (splashLayout / hudLayout / placementToWorld).
+  No triggers, no jumps, no preventDefault on wheel/touch. HUD is held at the viewport top during
+  the transition (translateY(scrollY − d)), then scrolls normally.
+- Dive (default): camera flies through the rings into the core (p 0→0.6), a flash hides the swap,
+  then the reactor re-forms in the HUD slot and the HUD powers on block by block (`.hud-power`,
+  `--hud-on`). The splash OPERATOR_ID card flies to the HUD OPERATOR_ID panel and crossfades.
+  Phones: a copy of the OPERATOR_ID panel now sits at the top of the HUD (name first; the card
+  lands there). The right-sidebar copy shows on md+.
+- One page-wide scroll: sidebars no longer scroll on their own; desktop center column (reactor +
+  chat) is sticky; top bar sticky on md+.
+- Reactor slot: CenterPanel has a transparent `[data-reactor-slot]`; the canvas places the reactor
+  there every frame (same size as the old slot canvas). Ring clicks work through
+  `eventSource=document.body`. Rendering stops when p=1 and the slot is off screen.
+- Tablet splash: `splashLayout` puts the reactor beside the card (≥48px clearance) or below it on
+  tall screens; 1440×900 unchanged (this also covers the Chunk 4 tablet fix).
+- Step 19 bugs: drei `<Html>` labels were portaled to <body> → now portaled into the canvas
+  wrapper (`useCanvasPortal`) with zIndexRange [5,0], so they sit under panels and can't overflow
+  the page. FloatingCard confirmed not rendered anywhere. Footer: every label nowrap, low-priority
+  labels drop out on narrow screens. Duplicate clock: footer clock removed (Clock panel keeps it).
+  Coordinate side labels hide below 1024px.
+- Keyboard: Chromium's native key scrolling stalled after the first press on this layout, so
+  `lib/keyboardScroll.ts` handles arrows/Page/Space/Home/End (skips inputs, buttons, modifiers).
+- Old code deleted: SplashSection (runSequence, overlay crossfade), ArcReactor.tsx (dual canvas),
+  SplashCameraFit, mouseZoneStore.reactorHeight.
+- Checked: verify `chunk3-d` passes (all sizes, wheel fast/slow, keyboard, WebKit touch ×2,
+  overlay close + history back, reduced motion). Reviewed t0–t100 + HUD shots at 1440/768/iPhone.
+- Unsure: First Load JS for / went 66 → ~118 kB (GSAP + Lenis + scene code split). Lighthouse in
+  Chunk 4. On phones the reactor follows the HUD slot via rAF, so during fast momentum scroll it
+  may trail the HTML by a frame (needs a real-device look). Swiftshader screenshots show a grey
+  bloom haze that a real GPU shouldn't.

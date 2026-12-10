@@ -1,6 +1,7 @@
 "use client";
 
 import { Html } from "@react-three/drei";
+import { useCanvasPortal } from "./useCanvasPortal";
 import { C_CYAN_DIM } from "@/lib/constants";
 
 const LABEL_STYLE: React.CSSProperties = {
@@ -29,12 +30,13 @@ void C_CYAN_DIM;
 // full-screen splash the top/bottom coordinates hide too, so they don't clip
 // at the screen edge or collide with the name block.
 export function DataLabels({ hideAllOnMobile = false }: { hideAllOnMobile?: boolean }) {
+  const portal = useCanvasPortal();
   return (
     <>
       {LABELS.map((l) => (
-        <Html key={l.text} position={l.pos} style={{ pointerEvents: "none" }}>
+        <Html key={l.text} position={l.pos} portal={portal} zIndexRange={[5, 0]} style={{ pointerEvents: "none" }}>
           <span
-            className={"side" in l || hideAllOnMobile ? "hidden sm:block" : "block"}
+            className={"side" in l ? "hidden lg:block" : hideAllOnMobile ? "hidden sm:block" : "block"}
             style={{ ...LABEL_STYLE, textAlign: l.anchor as "center" | "left" | "right" }}
           >
             {l.text}

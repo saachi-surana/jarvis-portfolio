@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { forwardRef } from "react";
 
 // Operator name block on the splash. Plain text with no fade-in, so it reads
 // from the very first frame (z-[60] sits above BootSequence's z-50).
@@ -12,30 +12,14 @@ import { useEffect, useState } from "react";
 // Position lives in globals.css (.splash-id).
 const BRACKET = "hidden sm:block absolute w-3 h-3";
 
-// On phones the splash section is 100vh (iOS's tall viewport) but the hand-off
-// scrolls by innerHeight, so a strip of the splash can stay above the HUD.
-// Hide the card once the page is past the splash.
-function usePastSplash(): boolean {
-  const [past, setPast] = useState(false);
-  useEffect(() => {
-    const check = () => setPast(window.scrollY > window.innerHeight * 0.5);
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    return () => {
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-    };
-  }, []);
-  return past;
-}
-
-export default function SplashIdentity() {
-  const past = usePastSplash();
+// Fixed in SplashLayer; SplashLayer flies it into the HUD's OPERATOR_ID panel.
+const SplashIdentity = forwardRef<HTMLDivElement>(function SplashIdentity(_props, ref) {
   return (
     <div
-      aria-hidden={past || undefined}
-      className={`splash-id absolute z-[60] pointer-events-none select-none transition-opacity duration-200 ${past ? "opacity-0 invisible" : "opacity-100"}`}
+      ref={ref}
+      data-splash-card
+      className="splash-id absolute z-[60] pointer-events-none select-none"
+      style={{ transformOrigin: "top left", willChange: "transform, opacity" }}
     >
       <div
         data-identity-text
@@ -64,4 +48,6 @@ export default function SplashIdentity() {
       </div>
     </div>
   );
-}
+});
+
+export default SplashIdentity;
