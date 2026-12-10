@@ -3,6 +3,7 @@ import ScrollDriver from "@/components/transition/ScrollDriver";
 import SplashLayer from "@/components/transition/SplashLayer";
 import HudStage from "@/components/transition/HudStage";
 import JarvisHUD from "@/components/layout/JarvisHUD";
+import PersonJsonLd from "@/components/seo/PersonJsonLd";
 
 // One route, one persistent canvas (SceneLayer, fixed behind everything) and
 // one page-wide scroll. The first ~1.5 screens of scroll (#transition-spacer)
@@ -11,6 +12,7 @@ import JarvisHUD from "@/components/layout/JarvisHUD";
 export default function Page() {
   return (
     <>
+      <PersonJsonLd />
       <a href="#hud" className="skip-link">Skip to the portfolio HUD</a>
       <SceneLayer />
       <ScrollDriver />

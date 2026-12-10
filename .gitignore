@@ -5,3 +5,5 @@ node_modules/
 screenshots/
 lighthouse/
 scripts/verify/_*.ts
+.lighthouseci/
+.lighthouseci-reports/

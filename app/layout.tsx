@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Mono, Rajdhani, Orbitron } from "next/font/google";
 import "./globals.css";
 import ScanLine from "@/components/effects/ScanLine";
+import { SITE_URL } from "@/lib/site";
 
 const spaceMono = Space_Mono({
   weight: ["400", "700"],
@@ -26,7 +27,8 @@ const orbitron = Orbitron({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saachi.dev"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Saachi Surana",
   description:
     "JARVIS Portfolio Interface — Saachi Surana, CS & Data Science @ University of Washington",

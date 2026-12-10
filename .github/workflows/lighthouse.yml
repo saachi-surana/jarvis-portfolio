@@ -1,0 +1,28 @@
+name: Lighthouse
+
+# Mobile Lighthouse on every push/PR. Accessibility (>= 95) and SEO (>= 90)
+# fail the check; performance is a warning only, because CI runners render
+# WebGL in software (much slower than a real phone GPU).
+on:
+  push:
+    branches: [main, revamp, revamp-auto]
+  pull_request:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx --yes @lhci/cli@0.14.x autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci-reports

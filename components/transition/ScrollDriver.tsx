@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { captureUtm } from "@/lib/utm";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -13,6 +14,7 @@ import { installKeyboardScroll } from "@/lib/keyboardScroll";
 // scrolling; the page always scrolls both ways.
 export default function ScrollDriver() {
   useEffect(() => {
+    captureUtm();
     gsap.registerPlugin(ScrollTrigger);
     const html = document.documentElement;
     const spacer = document.getElementById("transition-spacer");

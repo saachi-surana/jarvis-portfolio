@@ -131,3 +131,20 @@
 - BurstParticles moved to `ArcReactorBurst.tsx` (file length).
 - Checked: verify `chunk5-b` passes. Lighthouse mobile: perf 98, a11y 100, BP 100, SEO 100
   (TBT 30 ms).
+
+## Chunk 7 — infrastructure (41 partial, 42, 43; 39/40 skipped)
+- 41 UTM: `lib/utm.ts` → `utmLink("linkedin")` builds e.g.
+  `https://saachi.dev/?utm_source=linkedin&utm_medium=referral&utm_campaign=portfolio`
+  (sources: linkedin, resume, github, email, handshake). First-touch utm_* tags are kept in
+  sessionStorage (`jarvis:utm`) for whichever analytics gets enabled. No /resume route (no PDF yet).
+  Checked: verify passes with `?utm_source=linkedin&utm_medium=referral`.
+- 42 `app/sitemap.ts`, `app/robots.ts` (disallows /api/), canonical "/", JSON-LD Person
+  (`components/seo/PersonJsonLd.tsx`: name, url, email, GitHub, LinkedIn, UW, degree; facts from
+  `lib/site.ts`), themed 404 (`app/not-found.tsx`, "// ERROR_404 SIGNAL LOST", returns 404).
+  OG check: /opengraph-image renders 1200×630, og:image is an absolute https://saachi.dev URL with
+  width/height, twitter summary_large_image. Couldn't run LinkedIn's Post Inspector (needs your
+  login and the real domain); do that once saachi.dev points at this deploy.
+- 43 `.github/workflows/lighthouse.yml` + `lighthouserc.json`: mobile Lighthouse CI on pushes to
+  main/revamp/revamp-auto and PRs. Fails on a11y < 95 or SEO < 90; perf < 85 is a warning (CI
+  runners render WebGL in software). Reports are uploaded as a workflow artifact (not public storage).
+- Checked: verify `chunk7-a` (one WebKit "no WebGL context" note; re-run `chunk7-wk` clean).

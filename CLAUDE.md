@@ -89,7 +89,7 @@ stay as-is unless Saachi asks.
 ## Current Step
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
 Step 0 iPhone fixes DONE. Chunk 3 DONE (dive default; ?transition=rings|charge dev-only).
-Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Next: Chunk 7 (41 UTM links, 42, 43). Verify every step with `npx tsx scripts/verify.ts <step>`.
+Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Chunk 7 DONE (39/40 skipped, need accounts). Next: Chunk 8 (44, 46, 47). Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
 
@@ -170,9 +170,9 @@ scrolling HTML, camera driven by scroll progress.
 ### Chunk 7 — Infrastructure (later)
 - [ ] 39. Vercel Analytics + Speed Insights
 - [ ] 40. PostHog events: resume clicks, project opens, chat messages
-- [ ] 41. `/resume` route that logs then redirects to the PDF; UTM-tagged links
-- [ ] 42. Sitemap, JSON-LD Person schema, OG image check on LinkedIn, themed 404
-- [ ] 43. Lighthouse in CI
+- [PARTIAL] 41. `/resume` route that logs then redirects to the PDF; UTM-tagged links (UTM helper DONE; /resume deferred until there's a PDF)
+- [DONE] 42. Sitemap, JSON-LD Person schema, OG image check on LinkedIn, themed 404
+- [DONE] 43. Lighthouse in CI
 
 ### Chunk 8 — Extras
 - [ ] 44. ⌘K command palette styled as the JARVIS terminal

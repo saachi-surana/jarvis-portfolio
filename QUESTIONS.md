@@ -12,3 +12,7 @@
    can undercount very busy weeks. OK, or prefer different stats?
 4. **Vercel Analytics, Speed Insights, PostHog (step 39/40)** — skipped: they need your
    accounts/project settings. Default: leave out until you enable them.
+5. **OG image font** — `app/opengraph-image.tsx` (from your earlier OG commit) renders with the
+   default sans-serif, not Space Mono/Orbitron. Default: left as-is. Want it re-done in the HUD fonts?
+6. **/resume route (step 41)** — needs a resume PDF in /public. Default: skipped; chat still says
+   "available on request".
