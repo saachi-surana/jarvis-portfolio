@@ -115,3 +115,19 @@
   Click toggles (aria-pressed); ACTIVE_PROJECTS shows the filtered list with a "[×]" clear button.
   Categories added to lib/projects.ts (see QUESTIONS.md for the mapping).
 - Checked: verify `chunk6-b` (new widgetTest: routes 200, ML filter narrows 9 → 5 and clears).
+
+## Chunk 5 — visual upgrades (28–31)
+- 28 Particles drift toward the cursor (ray → z=0 plane, transformed into the particle field's
+  local space; strength fades ~1.5 s after the pointer stops). Mouse/trackpad only.
+- 29 Scroll velocity (ScrollTrigger getVelocity, decays when scrolling stops) speeds up ring spin,
+  raises bloom up to +50% and widens chromatic aberration (0.0008 → 0.003).
+- 30 Core sphere uses a custom GLSL plasma shader (`components/reactor/coreShader.ts`: fbm
+  noise filaments + fresnel rim, output > 1 feeds the bloom). Mode/hover/click logic unchanged
+  (maps onto uColor/uIntensity). At its on-screen size (~20 px) it mostly reads as a flickering
+  hot core; hover (1.45×) shows more.
+- 31 Panels get a one-pass scan line when the HUD powers on (replays on re-entry); project rows
+  get a 0.3 s RGB-split glitch on hover/focus. All of it is off under reduced motion; 28/29 are off
+  in low-power mode.
+- BurstParticles moved to `ArcReactorBurst.tsx` (file length).
+- Checked: verify `chunk5-b` passes. Lighthouse mobile: perf 98, a11y 100, BP 100, SEO 100
+  (TBT 30 ms).

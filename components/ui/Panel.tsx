@@ -47,7 +47,7 @@ export default function Panel({
         border: `1px solid ${isHighlighted ? "#00e5ff" : "rgba(0,229,255,0.25)"}`,
         ...style,
       }}
-      className={`relative bg-[#070d0d] ${noPadding ? "" : "p-4"} ${className}`}
+      className={`panel-scan relative bg-[#070d0d] ${noPadding ? "" : "p-4"} ${className}`}
     >
       {/* Top-left bracket — 16px */}
       {(corner === "tl" || corner === "both") && (

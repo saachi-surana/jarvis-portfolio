@@ -13,6 +13,8 @@ import ReactorModel, { type ModelRefs } from "./ReactorModel";
 interface Props {
   variant: TransitionVariant;
   reduced: boolean;
+  fx: boolean; // Chunk 5 extras (cursor particles, scroll-velocity response); off in low-power
+  caRef: React.MutableRefObject<THREE.Vector2>;
   particleCount: number;
   bloomRef: React.MutableRefObject<{ intensity: number } | null>;
   baseBloom: number;
@@ -23,9 +25,17 @@ type Labels = "none" | "splash" | "hud";
 // Applies the transition pose every frame: where the reactor sits (splash
 // framing or the HUD slot), the camera dive, ring spin/spread, particle
 // pull/burst, bloom, and cursor tilt. Reads scroll progress only.
-export default function ReactorRig({ variant, reduced, particleCount, bloomRef, baseBloom }: Props) {
+const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+
+export default function ReactorRig({ variant, reduced, fx, caRef, particleCount, bloomRef, baseBloom }: Props) {
   const root = useRef<THREE.Group>(null);
-  const refs: ModelRefs = { tilt: useRef(null), rings: useRef([]), particles: useRef(null) };
+  const refs: ModelRefs = {
+    tilt: useRef(null), rings: useRef([]), particles: useRef(null),
+    attract: useRef({ point: new THREE.Vector3(), strength: 0 }),
+  };
+  const pointer = useRef({ x: 0, y: 0, t: -1e9 }); // client px + last move time
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
   const mouse = useRef({ x: 0, y: 0 });
@@ -39,6 +49,7 @@ export default function ReactorRig({ variant, reduced, particleCount, bloomRef, 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
+      pointer.current = { x: e.clientX, y: e.clientY, t: performance.now() };
       const b = box.current;
       const span = Math.max(b.r * 2.2, 200);
       mouse.current.x = Math.max(-1, Math.min(1, (e.clientX - b.cx) / span));
@@ -52,7 +63,8 @@ export default function ReactorRig({ variant, reduced, particleCount, bloomRef, 
     const g = root.current;
     if (!g) return;
     const delta = Math.min(dt, 0.05);
-    const { p, hud } = scrollStore.getState();
+    const { p, hud, vel } = scrollStore.getState();
+    const speed = fx ? Math.min(1, Math.abs(vel) / 40) : 0; // scroll velocity 0..1
     const ps = reduced ? reducedPose(p) : pose(variant, p);
     const w = size.width;
     const h = size.height;
@@ -80,7 +92,7 @@ export default function ReactorRig({ variant, reduced, particleCount, bloomRef, 
 
     refs.rings.current.forEach((r, i) => {
       if (!r) return;
-      r.rotation.z += RINGS[i].speed * ps.spin * delta * 3;
+      r.rotation.z += RINGS[i].speed * (ps.spin + speed * 2.5) * delta * 3;
       r.scale.setScalar(1 + ps.ringSpread * (1.6 + i * 0.35));
     });
     const part = refs.particles.current;
@@ -95,7 +107,18 @@ export default function ReactorRig({ variant, reduced, particleCount, bloomRef, 
       t.rotation.x += (-mouse.current.y * m - t.rotation.x) * 3 * delta;
       t.rotation.y += (mouse.current.x * m - t.rotation.y) * 3 * delta;
     }
-    if (bloomRef.current) bloomRef.current.intensity = baseBloom * ps.bloom;
+    if (bloomRef.current) bloomRef.current.intensity = baseBloom * ps.bloom * (1 + 0.5 * speed);
+    caRef.current.setScalar(0.0008 + 0.0022 * speed);
+
+    // Particles drift toward the cursor while it moves (fades out after ~1.5s idle).
+    const at = refs.attract.current;
+    const live = fx && performance.now() - pointer.current.t < 1500;
+    at.strength += ((live ? 1 : 0) - at.strength) * Math.min(1, 4 * delta);
+    if (at.strength > 0.001) {
+      ndc.set((pointer.current.x / w) * 2 - 1, -(pointer.current.y / h) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      ray.ray.intersectPlane(plane, at.point);
+    }
 
     const wantNav = p >= 0.98;
     if (wantNav !== nav) setNav(wantNav);

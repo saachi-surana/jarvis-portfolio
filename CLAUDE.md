@@ -89,7 +89,7 @@ stay as-is unless Saachi asks.
 ## Current Step
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
 Step 0 iPhone fixes DONE. Chunk 3 DONE (dive default; ?transition=rings|charge dev-only).
-Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Next: Chunk 5 (28–31). Verify every step with `npx tsx scripts/verify.ts <step>`.
+Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Next: Chunk 7 (41 UTM links, 42, 43). Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
 
@@ -153,10 +153,10 @@ scrolling HTML, camera driven by scroll progress.
 - [ ] 27. Test on real iPhone Safari + Android Chrome via Vercel preview URLs
 
 ### Chunk 5 — Visual upgrades
-- [ ] 28. Particle field flows toward the cursor
-- [ ] 29. Scroll velocity drives ring spin, bloom intensity, slight chromatic aberration
-- [ ] 30. Custom GLSL shader for the energy core
-- [ ] 31. Glitch/scanline reveals on panel edges; hover effects on project cards
+- [DONE] 28. Particle field flows toward the cursor
+- [DONE] 29. Scroll velocity drives ring spin, bloom intensity, slight chromatic aberration
+- [DONE] 30. Custom GLSL shader for the energy core
+- [DONE] 31. Glitch/scanline reveals on panel edges; hover effects on project cards
 
 ### Chunk 6 — Real data in HUD widgets (keep HUD names, add a small real label)
 - [DONE] 32. Location + Atmospheric: live Seattle weather/pressure from Open-Meteo (no key)

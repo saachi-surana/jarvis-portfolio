@@ -356,3 +356,31 @@ body::after {
 }
 .skip-link:focus { transform: none; }
 :focus-visible { outline: 1px solid #00e5ff; outline-offset: 2px; }
+
+/* Chunk 5: panels power on with a one-pass scan line when the HUD switches
+   on (replays if you scroll back to the splash and down again). */
+.panel-scan::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(to bottom, transparent 46%, rgba(0,229,255,0.22) 50%, transparent 54%);
+  background-size: 100% 220%;
+}
+#hud[data-on="1"] .panel-scan::after { animation: panel-scan 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes panel-scan {
+  0%   { opacity: 1; background-position: 0 100%; }
+  100% { opacity: 0; background-position: 0 0%; }
+}
+
+/* Project rows: a short RGB-split glitch on the name when hovered/focused. */
+.glitch-hover:hover .glitch-text,
+.glitch-hover:focus-visible .glitch-text { animation: glitch-split 0.32s steps(3, end) 1; }
+@keyframes glitch-split {
+  0%   { text-shadow: 2px 0 rgba(255,0,80,0.7), -2px 0 rgba(0,229,255,0.8); transform: translateX(1px); }
+  50%  { text-shadow: -2px 0 rgba(255,0,80,0.7), 2px 0 rgba(0,229,255,0.8); transform: translateX(-1px); }
+  100% { text-shadow: 0 0 8px rgba(255,255,255,0.08); transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hud[data-on="1"] .panel-scan::after,
+  .glitch-hover:hover .glitch-text,
+  .glitch-hover:focus-visible .glitch-text { animation: none; }
+}

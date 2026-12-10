@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useCallback } from "react";
+import { useRef, useCallback, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ReactorMode } from "@/lib/store";
 import { MODE_COLORS } from "@/lib/constants";
+import { createCoreMaterial } from "./coreShader";
 
 interface CoreProps {
   hovered:      boolean;
@@ -20,6 +21,14 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
   const coronaScale = useRef(0);
   const lightRef    = useRef<THREE.PointLight>(null!);
   const clickFlash  = useRef(0);
+  // Custom GLSL plasma core; `emissive` / `emissiveIntensity` below map onto
+  // its uColor / uIntensity uniforms so the mode logic stays the same.
+  const coreMat     = useMemo(createCoreMaterial, []);
+  const coreLink    = useMemo(() => ({
+    get emissive() { return coreMat.uniforms.uColor.value as THREE.Color; },
+    get emissiveIntensity() { return coreMat.uniforms.uIntensity.value as number; },
+    set emissiveIntensity(v: number) { coreMat.uniforms.uIntensity.value = v; },
+  }), [coreMat]);
 
   useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
@@ -29,7 +38,8 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
     const curSc    = sphereRef.current.scale.x;
     sphereRef.current.scale.setScalar(curSc + (targetSc - curSc) * 8 * delta);
 
-    const mat = sphereRef.current.material as THREE.MeshStandardMaterial;
+    coreMat.uniforms.uTime.value = t;
+    const mat = coreLink;
     if (clickFlash.current > 0) {
       clickFlash.current -= delta;
       mat.emissiveIntensity = 25;
@@ -78,9 +88,8 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
           transparent opacity={0} side={THREE.BackSide} toneMapped={false} depthWrite={false} />
       </mesh>
 
-      <mesh ref={sphereRef}>
-        <sphereGeometry args={[0.16, 32, 32]} />
-        <meshStandardMaterial color="#ffffff" emissive="#e0f8ff" emissiveIntensity={8} toneMapped={false} />
+      <mesh ref={sphereRef} material={coreMat}>
+        <sphereGeometry args={[0.16, 48, 48]} />
       </mesh>
 
       <pointLight ref={lightRef} color="#00e5ff" intensity={3} distance={4} />

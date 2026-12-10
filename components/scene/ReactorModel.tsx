@@ -6,7 +6,8 @@ import { useJarvisStore } from "@/lib/store";
 import { RING_MESSAGES } from "@/components/chat/responses";
 import { Ring, RINGS } from "@/components/reactor/ArcReactorRings";
 import { Core } from "@/components/reactor/ArcReactorCore";
-import { Particles, BurstParticles } from "@/components/reactor/ArcReactorParticles";
+import { Particles, type Attract } from "@/components/reactor/ArcReactorParticles";
+import { BurstParticles } from "@/components/reactor/ArcReactorBurst";
 import { CasingRing, TickMarks, RadarSweep } from "@/components/reactor/ArcReactorSweep";
 import { DataLabels } from "@/components/reactor/ArcReactorLabels";
 import { useMouseZone } from "@/lib/mouseZoneStore";
@@ -24,6 +25,7 @@ export interface ModelRefs {
   tilt: React.MutableRefObject<THREE.Group | null>;
   rings: React.MutableRefObject<(THREE.Group | null)[]>;
   particles: React.MutableRefObject<THREE.Group | null>;
+  attract: React.MutableRefObject<Attract>;
 }
 
 interface Props {
@@ -78,7 +80,7 @@ const ReactorModel = forwardRef<THREE.Group, Props>(function ReactorModel(
         <Core hovered={hovered} onHover={setHovered} mode={mode}
           onCoreClick={() => setBurstTick((t) => t + 1)} spinningUp={spinUp} />
         <group ref={refs.particles}>
-          <Particles count={particleCount} mode={mode} />
+          <Particles count={particleCount} mode={mode} attract={refs.attract} />
         </group>
         <BurstParticles burstTick={burstTick} mode={mode} />
       </group>

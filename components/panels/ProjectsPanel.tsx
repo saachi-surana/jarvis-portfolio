@@ -49,7 +49,7 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
   return (
     <>
       <motion.div
-        className="relative bg-[#050a0a]"
+        className="panel-scan relative bg-[#050a0a]"
         animate={isHighlighted
           ? { boxShadow: ["inset 0 0 8px rgba(0,229,255,0.05)", "0 0 20px rgba(0,229,255,0.5)", "inset 0 0 8px rgba(0,229,255,0.05)"] }
           : { boxShadow: "inset 0 0 8px rgba(0,229,255,0.05)" }
@@ -86,14 +86,14 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               ref={(el) => { rowRefs.current[p.id] = el; }}
               onClick={() => setSelected(p)}
               aria-label={`Open ${p.name} project details`}
-              className="w-full flex items-center gap-3 px-4 py-[6px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.07)] focus-visible:bg-[rgba(0,229,255,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] focus-visible:-outline-offset-1"
+              className="glitch-hover w-full flex items-center gap-3 px-4 py-[6px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.07)] focus-visible:bg-[rgba(0,229,255,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] focus-visible:-outline-offset-1"
               style={{ borderTop: "1px solid rgba(0,229,255,0.08)" }}
             >
               <span className="font-mono text-[0.58rem] tracking-[0.1em] text-[#00b8cc] shrink-0 w-4 tabular-nums">
                 {p.id}
               </span>
               <span
-                className="font-ui font-semibold text-[0.88rem] tracking-[0.05em] text-white group-hover:text-[#00e5ff] uppercase transition-colors duration-150 leading-tight"
+                className="glitch-text font-ui font-semibold text-[0.88rem] tracking-[0.05em] text-white group-hover:text-[#00e5ff] uppercase transition-colors duration-150 leading-tight"
                 style={{ textShadow: "0 0 8px rgba(255,255,255,0.08)" }}
               >
                 {p.name}
