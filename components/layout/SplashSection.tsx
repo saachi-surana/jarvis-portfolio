@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import BootSequence from "@/components/effects/BootSequence";
 import ScrollIndicator from "@/components/effects/ScrollIndicator";
+import SplashIdentity from "@/components/layout/SplashIdentity";
+import { splashCameraZ, HUD_Z } from "@/lib/reactorCamera";
 import { useMouseZoneStore } from "@/lib/mouseZoneStore";
 
 const ArcReactor = dynamic(() => import("@/components/reactor/ArcReactor"), {
@@ -15,17 +17,12 @@ const ArcReactor = dynamic(() => import("@/components/reactor/ArcReactor"), {
 const EXIT_EASE = [0.4, 0, 0.2, 1] as const;
 const SHRINK_EASE = [0.16, 1, 0.3, 1] as const; // fast early → leaves the big state quickly
 const EXIT_MS = 1000; // align + crossfade onto the HUD reactor (one motion)
-// Camera-z ratio (splash z=8.5 / HUD z=7.2): the reactor renders larger per
-// canvas pixel in the HUD, so correct the scale by this factor.
-const Z_RATIO = 8.5 / 7.2;
 
 type Phase = "idle" | "exit";
 
-// Full-screen splash. The first downward scroll runs a locked, un-skippable
-// hand-off: we jump to the HUD but keep the reactor as a fixed, transparent
-// overlay on top, then move + scale it to land exactly on the HUD's reactor
-// (using its measured position/size) and crossfade onto it. Scroll back up to
-// re-arm.
+// Full-screen splash. First downward scroll runs a locked hand-off: jump to the
+// HUD, keep the reactor as a fixed transparent overlay, land it on the HUD
+// reactor (measured position/size) and crossfade. Scroll up to re-arm.
 export default function SplashSection() {
   const [booted, setBooted] = useState(false);
   const [atTop, setAtTop] = useState(true);
@@ -45,15 +42,13 @@ export default function SplashSection() {
     busyRef.current = true;
     setPaused(false);
 
-    // Measure where the HUD reactor will sit and size it to match. reactorCenter
-    // is measured viewport-relative at the top (scrollY≈0), where the HUD section
-    // sits one viewport below — so after we jump down by innerHeight its on-screen
-    // center is (reactorCenter.y - innerHeight). The splash reactor's own center
-    // is the viewport center, so the drift to land on it is the difference.
+    // reactorCenter is measured at scrollY≈0 with the HUD one viewport below, so
+    // after jumping by innerHeight its center is reactorCenter.y - innerHeight.
     const { reactorCenter, reactorHeight } = useMouseZoneStore.getState();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const scale = reactorHeight > 0 ? Math.min(1, Z_RATIO * (reactorHeight / vh)) : 0.55;
+    const zRatio = splashCameraZ(vw, vh) / HUD_Z; // splash vs HUD camera distance
+    const scale = reactorHeight > 0 ? Math.min(1, zRatio * (reactorHeight / vh)) : 0.55;
     const x = Math.round(reactorCenter.x - vw / 2);
     const y = Math.round(reactorCenter.y - 1.5 * vh);
     setExitT({ scale, x, y });
@@ -114,8 +109,7 @@ export default function SplashSection() {
   const overlay = phase !== "idle";
 
   return (
-    // z-index lifts the fixed reactor overlay above the HUD section during the
-    // hand-off so it can crossfade onto the HUD reactor.
+    // z-index lifts the fixed overlay above the HUD during the hand-off.
     <section
       className="relative h-screen w-full overflow-hidden bg-black"
       style={{ zIndex: overlay ? 50 : "auto" }}
@@ -128,8 +122,7 @@ export default function SplashSection() {
           scale: phase === "exit" ? exitT.scale : 1,
           x: phase === "exit" ? exitT.x : 0,
           y: phase === "exit" ? exitT.y : 0,
-          // Stay visible while it moves/scales to land on the HUD reactor, then
-          // crossfade out onto it so they coincide before it disappears.
+          // Stay visible while landing on the HUD reactor, then crossfade out.
           opacity: phase === "exit" ? [1, 1, 0] : 1,
         }}
         transition={
@@ -146,6 +139,8 @@ export default function SplashSection() {
       >
         <ArcReactor fullScreen spinningUp={overlay} paused={paused} transparent />
       </motion.div>
+
+      <SplashIdentity />
 
       {/* Scroll cue — only after boot, parked at the top, and not mid-sequence */}
       <ScrollIndicator visible={booted && atTop && phase === "idle"} />

@@ -71,13 +71,27 @@
 
 html {
   height: 100%;
-  /* Hide OS cursor — CustomCursor component provides the replacement */
-  cursor: none;
 }
 
-/* Also hide cursor on interactive elements so browser doesn't restore it */
-a, button, input, textarea, select, [role="button"] {
-  cursor: none;
+/* Native crosshair cursor (moves at system speed, no JS). Mouse/trackpad
+   only; touch devices keep the browser default. Hotspot = SVG center. */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("/cursor-crosshair.svg") 12 12, crosshair;
+  }
+  /* "Target lock" reticle on clickable elements; 2x asset for retina.
+     Browsers without image-set support keep the first declaration. */
+  a, button, [role="button"], label[for], select, summary {
+    cursor: url("/cursor-target.svg") 12 12, pointer;
+    cursor: -webkit-image-set(url("/cursor-target.svg") 1x, url("/cursor-target-2x.svg") 2x) 12 12, pointer;
+    cursor: image-set(url("/cursor-target.svg") 1x, url("/cursor-target-2x.svg") 2x) 12 12, pointer;
+  }
+  input, textarea {
+    cursor: text;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 body {
@@ -88,12 +102,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* On touch/pointer-none devices, restore default cursor */
-@media (hover: none) {
-  html, a, button, input, textarea, select, [role="button"] {
-    cursor: auto;
-  }
-}
 
 /* Scanline texture — fixed overlay */
 body::after {
@@ -238,9 +246,21 @@ body::after {
 }
 
 /* Project row ping flash */
+/* Project row ping (JARVIS mentions a project): bright cyan flash with an
+   inset edge glow, pulses twice and fades over 1.2s. Duration must match
+   PING_MS in ProjectsPanel.tsx. */
+@keyframes project-ping {
+  0%   { background: rgba(0, 229, 255, 0.38); box-shadow: inset 3px 0 0 #00e5ff, inset 0 0 18px rgba(0, 229, 255, 0.55); }
+  30%  { background: rgba(0, 229, 255, 0.14); box-shadow: inset 3px 0 0 #00e5ff, inset 0 0 8px rgba(0, 229, 255, 0.25); }
+  50%  { background: rgba(0, 229, 255, 0.32); box-shadow: inset 3px 0 0 #00e5ff, inset 0 0 16px rgba(0, 229, 255, 0.5); }
+  100% { background: rgba(0, 229, 255, 0); box-shadow: inset 3px 0 0 rgba(0, 229, 255, 0), inset 0 0 0 rgba(0, 229, 255, 0); }
+}
 .pinged {
-  background: rgba(0, 229, 255, 0.12) !important;
-  transition: background 0.1s ease;
+  animation: project-ping 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.pinged span { color: #00e5ff; }
+@media (prefers-reduced-motion: reduce) {
+  .pinged { animation: none; background: rgba(0, 229, 255, 0.25); box-shadow: inset 3px 0 0 #00e5ff; }
 }
 
 /* Scrollbar */
@@ -252,4 +272,17 @@ body::after {
 }
 ::-webkit-scrollbar-thumb {
   background: var(--color-cyan-border);
+}
+
+/* Splash name block (components/layout/SplashIdentity.tsx). Phones: compact
+   readout at the bottom (reactor is scaled down to clear it), 20px side padding.
+   ≥640px: OPERATOR_ID card aligned with the HUD left sidebar's first panel
+   (12px from the left, 64px from the top = TopBar 52px + sidebar padding 12px). */
+.splash-id {
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: max(1.75rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+}
+@media (min-width: 640px) {
+  .splash-id { left: 12px; right: auto; top: 64px; bottom: auto; }
 }

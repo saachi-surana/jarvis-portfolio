@@ -11,6 +11,9 @@ import { Core } from "./ArcReactorCore";
 import { Particles, BurstParticles } from "./ArcReactorParticles";
 import { CasingRing, TickMarks, RadarSweep } from "./ArcReactorSweep";
 import { DataLabels } from "./ArcReactorLabels";
+import ArcReactorOperatorButton from "./ArcReactorOperatorButton";
+import SplashCameraFit from "./SplashCameraFit";
+import { SPLASH_Z, HUD_Z } from "@/lib/reactorCamera";
 import type { ReactorMode } from "@/lib/store";
 import { useMouseZone } from "@/lib/mouseZoneStore";
 
@@ -57,7 +60,7 @@ function ReactorScene({
       <CasingRing />
       <TickMarks />
       <RadarSweep />
-      <DataLabels />
+      <DataLabels hideAllOnMobile={fullScreen} />
       {RINGS.map((spec, i) => (
         <Ring key={i} {...spec} mode={mode}
           isHovered={!fullScreen && hoveredRing === spec.sectionId}
@@ -113,23 +116,10 @@ export default function ArcReactor({ fullScreen = false, spinningUp = false, pau
       onMouseMove={handleMouseMove}
       onMouseLeave={() => { mouseRef.current.x = 0; mouseRef.current.y = 0; }}
     >
-      {!fullScreen && (
-        <button
-          onClick={() => setShowAbout(true)}
-          className="absolute left-1/2 z-10 flex flex-col items-center gap-[3px] group"
-          style={{ top: "58%", transform: "translateX(-50%)", background: "transparent", border: "none", padding: "4px 10px" }}
-          aria-label="View operator profile"
-        >
-          <span className="font-mono text-[0.55rem] tracking-[0.22em] uppercase select-none transition-colors duration-200 group-hover:text-[#00e5ff]"
-            style={{ color: "rgba(0,229,255,0.35)", animation: "operatorPulse 3s ease-in-out infinite" }}>
-            // OPERATOR
-          </span>
-          <span className="block w-3 h-px transition-colors duration-200 group-hover:bg-[#00e5ff]"
-            style={{ background: "rgba(0,229,255,0.25)" }} />
-        </button>
-      )}
-      <Canvas frameloop={paused ? "never" : "always"} camera={{ position: [0, 0, fullScreen ? 8.5 : 7.2], fov: 50 }} dpr={[1, 2]} gl={{ antialias: true, alpha: transparent }}>
+      {!fullScreen && <ArcReactorOperatorButton onOpen={() => setShowAbout(true)} />}
+      <Canvas frameloop={paused ? "never" : "always"} camera={{ position: [0, 0, fullScreen ? SPLASH_Z : HUD_Z], fov: 50 }} dpr={[1, 2]} gl={{ antialias: true, alpha: transparent }}>
         {!transparent && <color attach="background" args={["#000000"]} />}
+        {fullScreen && <SplashCameraFit />}
         <ambientLight intensity={0.04} />
         <Suspense fallback={null}>
           <ReactorScene
@@ -142,8 +132,7 @@ export default function ArcReactor({ fullScreen = false, spinningUp = false, pau
         </Suspense>
         {transparent ? (
           <EffectComposer>
-            {/* No spin-up bloom boost here — keep the overlay glow close to the
-                HUD mini reactor's so the hand-off doesn't blow out white. */}
+            {/* No spin-up bloom boost: keeps the hand-off from blowing out white. */}
             <Bloom intensity={fullScreen ? 3.0 : 2.5} luminanceThreshold={0.1} luminanceSmoothing={0.85} />
             <ChromaticAberration offset={caOffset.current} radialModulation={false} modulationOffset={0} />
           </EffectComposer>

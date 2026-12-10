@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import type { Project } from "@/lib/projects";
 import { SPRING } from "@/lib/animations";
+import ProjectDetails from "./ProjectDetails";
 
 interface ProjectOverlayProps {
   project: Project;
@@ -30,7 +31,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={SPRING}
-        className="absolute top-0 right-0 h-full w-[380px] overflow-y-auto"
+        className="absolute top-0 right-0 h-full w-full sm:w-[400px] overflow-y-auto"
         style={{
           background: "#070d0d",
           borderLeft: "1px solid rgba(0,229,255,0.4)",
@@ -45,49 +46,8 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
           style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }}
         />
 
-        <div className="flex flex-col gap-5 p-6 h-full">
-          {/* Project header */}
-          <div>
-            <p className="font-mono text-[0.62rem] tracking-[0.22em] text-[#00b8cc] uppercase mb-2">
-              // PROJECT_{project.id}
-            </p>
-            <h2
-              className="font-ui font-bold text-[1.5rem] tracking-[0.06em] text-white uppercase leading-none"
-              style={{ textShadow: "0 0 12px rgba(255,255,255,0.1)" }}
-            >
-              {project.name}
-            </h2>
-          </div>
-
-          {/* Description */}
-          <div>
-            <p className="font-mono text-[0.58rem] tracking-[0.18em] text-[#00b8cc] uppercase mb-2">
-              // SYNOPSIS
-            </p>
-            <p className="font-ui font-normal text-[0.95rem] leading-[1.6] text-[#e2e8f0]">
-              {project.description}
-            </p>
-          </div>
-
-          {/* Stack tags */}
-          {project.stack.length > 0 && (
-            <div>
-              <p className="font-mono text-[0.58rem] tracking-[0.18em] text-[#475569] uppercase mb-2">
-                // TECH_STACK
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="font-mono text-[0.55rem] tracking-[0.1em] text-[#00e5ff] uppercase px-2 py-[3px]"
-                    style={{ border: "1px solid rgba(0,229,255,0.22)" }}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
+        <div className="flex flex-col gap-5 p-6 min-h-full">
+          <ProjectDetails project={project} />
 
           {/* Spacer */}
           <div className="flex-1" />
@@ -102,7 +62,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
               style={{ border: "1px solid rgba(0,229,255,0.32)" }}
               onClick={(e) => e.stopPropagation()}
             >
-              <span>VIEW ON GITHUB</span>
+              <span>{project.githubLabel ?? "VIEW ON GITHUB"}</span>
               <span className="font-mono text-[0.75rem]">&rarr;</span>
             </a>
             {project.live && (

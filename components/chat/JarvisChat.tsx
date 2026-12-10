@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import ChatMessage from "./ChatMessage";
+import ChatSuggestions from "./ChatSuggestions";
 import type { Message } from "./ChatMessage";
 import { getResponse, GREETING, PROJECT_PING_MAP } from "./responses";
 import { useJarvisStore } from "@/lib/store";
@@ -80,8 +81,9 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
     };
   }, []);
 
-  const submit = useCallback(() => {
-    const trimmed = input.trim();
+  // Typed input and suggestion chips both go through here.
+  const submit = useCallback((text: string) => {
+    const trimmed = text.trim();
     if (!trimmed || isTyping) return;
 
     setMessages((prev) => [
@@ -102,10 +104,10 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
 
     const responseDelay = setTimeout(() => typeMessage(response), 280);
     timerRef.current = responseDelay;
-  }, [input, isTyping, typeMessage, setReactorMode, pingProject, setShowAbout]);
+  }, [isTyping, typeMessage, setReactorMode, pingProject, setShowAbout]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") submit();
+    if (e.key === "Enter") submit(input);
   };
 
   return (
@@ -115,6 +117,8 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
           <ChatMessage key={msg.id} message={msg} />
         ))}
       </div>
+
+      <ChatSuggestions onSelect={submit} disabled={isTyping} />
 
       <div
         className="flex items-center gap-2 px-4 py-3 shrink-0"

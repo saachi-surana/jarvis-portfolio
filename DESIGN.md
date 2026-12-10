@@ -244,8 +244,8 @@ J.A.R.V.I.S
 ## Projects Reference (for JARVIS chat responses)
 
 ### 01 — JARVIS
-Iron Man-style voice AI assistant running locally on macOS. Wake word activation, ElevenLabs TTS (with Piper + macOS fallback), connects to Google Calendar, Notion tasks, Spotify, Canvas LMS, and StudySync. Built in Python, exposed as an MCP server so Claude Desktop can call its skills directly. HUD rendered in a local browser window.
-**Stack:** Python, Flask, Ollama (Llama 3.2), ElevenLabs, MCP
+Iron Man-style voice AI assistant running locally on macOS. Wake word "Jarvis" or a mic button in its HUD. Runs on a local LLM (Ollama, Llama 3.2); voice through ElevenLabs, falling back to Piper TTS, then macOS say. Connects to calendar, tasks, Spotify, StudySync, search, and system info (time, Seattle weather), and exposes those skills as MCP tools for Claude Desktop. (Do not mention Notion, Canvas, or Flask.)
+**Stack:** Python, Ollama (Llama 3.2), ElevenLabs, Piper TTS, MCP
 **GitHub:** https://github.com/saachi-surana/Jarvis
 
 ### 02 — STUDYSYNC
@@ -275,12 +275,12 @@ HTTP load balancer in pure Go. Round-robin routing via lock-free atomic counter,
 **GitHub:** https://github.com/saachi-surana/trafficop
 
 ### 07 — STELLAR CLASSIFICATION
-[No README yet — placeholder: ML model for classifying stellar objects]
-**GitHub:** https://github.com/saachi-surana/stellar-classification
+1D CNN in PyTorch, 97.16% validation accuracy classifying 100,000 SDSS observations as star, galaxy, or quasar (UW Hsu Lab).
+**GitHub:** https://github.com/saachi-surana/UW-PHYS417/blob/main/Lab9_(Stellar_Classification).ipynb
 
 ### 08 — FLEXNET
-[No README yet — placeholder]
-**GitHub:** https://github.com/saachi-surana/flexnet
+CNN (ShallowConvNet variant) that predicts finger movements from ECoG brain signals (BCI Competition IV dataset 4). Lab research at the UW elementary particle experiment group (Hsu Lab), built as the final project of the lab's ML training on the UW PHYS417 curriculum.
+**GitHub:** https://github.com/saachi-surana/FlexNet
 
 ---
 

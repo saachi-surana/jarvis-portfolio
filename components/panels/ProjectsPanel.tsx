@@ -8,6 +8,7 @@ import ProjectOverlay from "./ProjectOverlay";
 import { useJarvisStore } from "@/lib/store";
 
 const SECTION_ID = "projects";
+const PING_MS = 1200; // matches the project-ping animation in globals.css
 
 interface ProjectsPanelProps {
   shouldAnimate?: boolean;
@@ -27,12 +28,14 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
     const el = rowRefs.current[pingProjectId];
     if (!el) return;
 
+    el.classList.remove("pinged");
+    void el.offsetWidth; // restart the animation if pinged again mid-flash
     el.classList.add("pinged");
     if (pinging.current[pingProjectId]) clearTimeout(pinging.current[pingProjectId]);
     pinging.current[pingProjectId] = setTimeout(() => {
       el.classList.remove("pinged");
       pingProject(null);
-    }, 700);
+    }, PING_MS);
   }, [pingProjectId, pingProject]);
 
   // Clear highlight after 2s
@@ -69,7 +72,8 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               key={p.id}
               ref={(el) => { rowRefs.current[p.id] = el; }}
               onClick={() => setSelected(p)}
-              className="w-full flex items-center gap-3 px-4 py-[6px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.07)]"
+              aria-label={`Open ${p.name} project details`}
+              className="w-full flex items-center gap-3 px-4 py-[6px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.07)] focus-visible:bg-[rgba(0,229,255,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] focus-visible:-outline-offset-1"
               style={{ borderTop: "1px solid rgba(0,229,255,0.08)" }}
             >
               <span className="font-mono text-[0.58rem] tracking-[0.1em] text-[#00b8cc] shrink-0 w-4 tabular-nums">
@@ -81,8 +85,13 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               >
                 {p.name}
               </span>
-              <span className="ml-auto font-mono text-[0.6rem] text-[#00e5ff] opacity-0 group-hover:opacity-100 transition-opacity duration-150 shrink-0">
-                &rarr;
+              <span className="ml-auto flex items-center gap-2 shrink-0 font-mono text-[0.6rem] tracking-[0.15em] uppercase">
+                <span className="text-[#00e5ff] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150">
+                  OPEN
+                </span>
+                <span className="text-[#00b8cc] group-hover:text-[#00e5ff] group-hover:translate-x-[2px] transition-all duration-150">
+                  &rarr;
+                </span>
               </span>
             </button>
           ))}

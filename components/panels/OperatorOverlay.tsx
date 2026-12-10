@@ -57,9 +57,7 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
           </div>
 
           <div className="flex flex-col gap-0 mb-5" style={{ borderTop: "1px solid rgba(0,229,255,0.1)" }}>
-            <OverlayLinkRow label="EMAIL (PERSONAL)" display="saachisurana@outlook.com"      href="mailto:saachisurana@outlook.com" />
-            <OverlayLinkRow label="EMAIL (UW)"       display="saachi7@uw.edu"                href="mailto:saachi7@uw.edu" />
-            <OverlayLinkRow label="EMAIL (CS)"       display="saachi7@cs.washington.edu"     href="mailto:saachi7@cs.washington.edu" />
+            <OverlayLinkRow label="EMAIL"            display="saachisurana@outlook.com"      href="mailto:saachisurana@outlook.com" />
             <OverlayLinkRow label="LINKEDIN"         display="saachi-surana"                 href="https://linkedin.com/in/saachi-surana" external />
             <OverlayLinkRow label="GITHUB"           display="saachi-surana"                 href="https://github.com/saachi-surana" external />
           </div>

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { DUR_BOOT_CHAR } from "@/lib/constants";
 
 const LINE1 = "INITIALIZING SYSTEMS...";
-const LINE2 = "OPERATOR PORTFOLIO SYSTEM — BUILT BY SAACHI SURANA";
+const LINE2 = "OPERATOR PORTFOLIO SYSTEM";
 
 type Phase = "title" | "typing1" | "typing2" | "fade";
 

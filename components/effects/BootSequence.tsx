@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useBootSequence } from "./useBootSequence";
+import { BOOT_TITLE_CLASS } from "./bootTitle";
 
 interface BootSequenceProps {
   onComplete: () => void;
@@ -14,7 +15,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black select-none"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black select-none px-5"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.85, ease: "easeOut" }}
         >
@@ -34,7 +35,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
                   ],
                 }}
                 transition={{ duration: 0.75, times: [0, 0.12, 0.3, 0.52, 0.72, 1], ease: "linear" }}
-                className="font-display text-[clamp(2.8rem,7vw,6rem)] tracking-[0.35em] text-[#00e5ff] uppercase"
+                className={`${BOOT_TITLE_CLASS} text-[#00e5ff]`}
               >
                 J.A.R.V.I.S
               </motion.div>
@@ -42,8 +43,8 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
           </AnimatePresence>
 
           {showTitle && (
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 0.35 }} transition={{ delay: 0.5, duration: 0.6 }}
-              className="font-mono text-[0.6rem] tracking-[0.28em] text-[#475569] uppercase mt-3">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 0.9 }} transition={{ delay: 0.5, duration: 0.6 }}
+              className="font-mono text-[0.65rem] tracking-[0.28em] text-[#00b8cc] uppercase mt-3 px-4 text-center">
               JUST A RATHER VERY INTELLIGENT SYSTEM
             </motion.p>
           )}
@@ -55,7 +56,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
               style={{ width: "min(320px, 60vw)", height: "1px", background: "#00e5ff" }} />
           )}
 
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-2 text-center">
             <div className="h-5 flex items-center">
               {(phase === "typing1" || phase === "typing2" || phase === "fade") && (
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: phase === "typing1" ? 1 : 0.4 }}

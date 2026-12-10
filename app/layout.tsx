@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Mono, Rajdhani, Orbitron } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/effects/CustomCursor";
 import ScanLine from "@/components/effects/ScanLine";
 
 const spaceMono = Space_Mono({
@@ -76,7 +75,6 @@ export default function RootLayout({
               "if(history.scrollRestoration){history.scrollRestoration='manual';}window.scrollTo(0,0);",
           }}
         />
-        <CustomCursor />
         <ScanLine />
         {children}
       </body>

@@ -1,0 +1,125 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
+
+export const CONTACT_EMAIL = "saachisurana@outlook.com";
+const TOAST_MS = 5000;
+
+function legacyCopy(text: string): boolean {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;opacity:0;pointer-events:none";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+// TopBar "// CONTACT": copies the email and shows a HUD toast with a mailto
+// link. The toast is a polite live region; it stays open while hovered or
+// focused, and Escape closes it.
+export default function ContactButton() {
+  const [toast, setToast] = useState<"copied" | "failed" | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hold = useRef(false);
+
+  const close = useCallback(() => setToast(null), []);
+  const schedule = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => { if (!hold.current) setToast(null); }, TOAST_MS);
+  }, []);
+
+  const copy = useCallback(async () => {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      ok = true;
+    } catch {
+      ok = legacyCopy(CONTACT_EMAIL); // older browsers / blocked clipboard API
+    }
+    setToast(ok ? "copied" : "failed");
+    schedule();
+  }, [schedule]);
+
+  useEffect(() => {
+    if (!toast) return;
+    // Capture phase + stopImmediatePropagation: Escape closes the toast
+    // without also triggering TopBar's Escape-to-home scroll.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopImmediatePropagation();
+      close();
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [toast, close]);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+
+  // Portal target: document.body, so the toast escapes JarvisHUD's
+  // transform-gpu stacking context and sits above panels and overlays.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const holdOn = () => { hold.current = true; };
+  const holdOff = () => { hold.current = false; schedule(); };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={`Copy email address ${CONTACT_EMAIL}`}
+        className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-[#00e5ff] px-2 py-1 transition-colors duration-150 hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+        style={{ border: "1px solid rgba(0,229,255,0.35)", background: "transparent" }}
+      >
+        // CONTACT
+      </button>
+
+      {mounted && createPortal(
+      <div aria-live="polite" role="status" className="fixed right-4 top-[60px] z-[2147483000] pointer-events-none">
+        <AnimatePresence>
+          {toast && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              onMouseEnter={holdOn} onMouseLeave={holdOff} onFocus={holdOn} onBlur={holdOff}
+              className="relative pointer-events-auto px-4 py-3 bg-[#070d0d] min-w-[230px]"
+              style={{ border: "1px solid rgba(0,229,255,0.45)", boxShadow: "0 0 12px rgba(0,229,255,0.25)" }}
+            >
+              <span aria-hidden className="absolute top-[-1px] left-[-1px] w-3 h-3" style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }} />
+              <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00e5ff] uppercase">
+                {toast === "copied" ? "// EMAIL COPIED" : "// COPY UNAVAILABLE"}
+              </p>
+              <p className="font-ui font-semibold text-[0.95rem] text-white mt-1 select-all">{CONTACT_EMAIL}</p>
+              <div className="flex items-center justify-between gap-4 mt-2">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-[#00b8cc] hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+                  style={{ textDecoration: "underline", textDecorationColor: "rgba(0,229,255,0.35)" }}
+                >
+                  OPEN MAIL APP
+                </a>
+                <button
+                  type="button"
+                  onClick={close}
+                  aria-label="Dismiss"
+                  className="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-[#64748b] hover:text-[#00e5ff] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+                >
+                  [ESC]
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>,
+      document.body)}
+    </>
+  );
+}

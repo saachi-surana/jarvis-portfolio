@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect } from "react";
 import { GlitchTitle } from "@/components/effects/GlitchEffect";
+import ContactButton from "./ContactButton";
 
 export default function TopBar() {
   // Single-page architecture: the splash and HUD are stacked sections on the
@@ -18,7 +19,7 @@ export default function TopBar() {
 
   return (
     <header
-      className="flex items-center justify-between px-6 bg-[#070d0d] shrink-0 overflow-hidden relative"
+      className="flex items-center justify-between gap-3 px-4 sm:px-6 bg-[#070d0d] shrink-0 overflow-hidden relative"
       style={{ borderBottom: "1px solid rgba(0,229,255,0.25)", height: 52 }}
     >
         {/* Horizontal scan line sweeping left to right */}
@@ -28,7 +29,7 @@ export default function TopBar() {
           style={{ position: "absolute", top: 0, left: "-4px", width: 4, height: "100%", background: "rgba(0,229,255,0.15)", pointerEvents: "none", zIndex: 10 }}
         />
 
-        <div className="flex items-center gap-6 relative z-0">
+        <div className="flex items-center gap-4 sm:gap-6 relative z-0 min-w-0">
           {/* HOME — far left, very muted */}
           <button
             onClick={goHome}
@@ -44,19 +45,20 @@ export default function TopBar() {
               className="font-display text-xs tracking-[0.2em] text-[#00e5ff] uppercase leading-none"
             />
             <span
-              className="font-mono uppercase"
+              className="font-mono uppercase hidden md:block whitespace-nowrap"
               style={{ fontSize: "0.5rem", letterSpacing: "0.3em", color: "rgba(0,229,255,0.4)", lineHeight: 1 }}
             >
               JUST A RATHER VERY INTELLIGENT SYSTEM
             </span>
           </div>
-          <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase">
+          <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase hidden lg:inline whitespace-nowrap">
             // INTERFACE v7.3.1
           </span>
         </div>
 
-        <div className="flex items-center gap-4 relative z-0">
-          <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase">
+        <div className="flex items-center gap-4 relative z-0 shrink-0">
+          <ContactButton />
+          <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase hidden lg:inline">
             // SYSTEM ONLINE
           </span>
           <span className="inline-flex items-center gap-1.5">

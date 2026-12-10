@@ -1,40 +1,42 @@
 "use client";
 
 import Panel from "@/components/ui/Panel";
-import BarGauge from "@/components/ui/BarGauge";
 
 interface SkillsPanelProps {
   shouldAnimate?: boolean;
 }
 
-// Values are relative only — no percentages displayed.
-// STRONGEST: Python, ML/AI, Java
-// STRONG:    React/Next.js, TypeScript/JS, Data
-// FAMILIAR:  HTML/CSS, C/C++
-const SKILLS = [
-  { label: "PYTHON",       value: 93 },
-  { label: "ML/AI",        value: 90 },
-  { label: "JAVA",         value: 88 },
-  { label: "REACT/NEXT.JS",value: 80 },
-  { label: "TYPESCRIPT/JS",value: 79 },
-  { label: "DATA",         value: 78 },
-  { label: "HTML/CSS",     value: 65 },
-  { label: "C/C++",        value: 62 },
+// Grouped tags, no proficiency bars. Mirrors the "skills" chat reply in
+// components/chat/responses.ts; keep the two in sync.
+const GROUPS: { label: string; items: string[] }[] = [
+  { label: "LANGUAGES", items: ["Python", "Java", "TypeScript", "JavaScript", "C/C++"] },
+  { label: "ML / AI",   items: ["PyTorch", "TensorFlow.js", "Whisper", "Ollama", "ChromaDB", "LangChain", "RAG", "CNNs"] },
+  { label: "BACKEND",   items: ["FastAPI", "Node.js", "PostgreSQL", "Supabase", "Docker", "REST APIs"] },
+  { label: "FRONTEND",  items: ["React", "Next.js", "Tailwind CSS", "HTML/CSS"] },
+  { label: "DATA",      items: ["Pandas", "NumPy", "SciPy", "HDF5", "Prometheus", "Grafana"] },
 ];
 
-export default function SkillsPanel({ shouldAnimate }: SkillsPanelProps) {
+export default function SkillsPanel(_props: SkillsPanelProps) {
   return (
     <Panel label="// SKILLS_MATRIX" sectionId="skills">
       <div className="flex flex-col gap-3">
-        {SKILLS.map((s, i) => (
-          <BarGauge
-            key={s.label}
-            label={s.label}
-            value={s.value}
-            shouldAnimate={shouldAnimate}
-            showPercent={false}
-            index={i}
-          />
+        {GROUPS.map((g) => (
+          <div key={g.label}>
+            <p className="font-mono text-[0.65rem] tracking-[0.18em] text-[#00b8cc] uppercase mb-[6px]">
+              {g.label}
+            </p>
+            <ul className="flex flex-wrap gap-1.5">
+              {g.items.map((item) => (
+                <li
+                  key={item}
+                  className="font-ui font-medium text-[0.85rem] leading-none tracking-[0.03em] text-[#e2e8f0] px-2 py-[5px]"
+                  style={{ border: "1px solid rgba(0,229,255,0.22)", background: "rgba(0,229,255,0.03)" }}
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
     </Panel>

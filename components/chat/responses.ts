@@ -1,5 +1,11 @@
 import type { ReactorMode } from "@/lib/store";
 import { type Rule, PROJECT_RULES } from "@/lib/projectRules";
+import { PROJECTS } from "@/lib/projects";
+
+const ringLine = (id: string) => {
+  const p = PROJECTS.find((x) => x.id === id);
+  return p ? `${p.name} — ${p.summary} Type "${p.name.toLowerCase()}" for a full briefing.` : "";
+};
 
 export const GREETING =
   `Online and fully operational. You've accessed the portfolio interface of Saachi Surana — B.S. Computer Science & Data Science, Minor in Entrepreneurship, University of Washington, Class of 2028. This interface was designed and built by Saachi Surana. I can brief you on active projects, pull her GitHub, or answer any questions about her work. How may I assist?`;
@@ -11,13 +17,13 @@ export const RING_MESSAGES: Record<string, string> = {
   "projects":       "Displaying active project registry. Nine entries on file. Type any project name for a full briefing.",
   "github":         "Navigating to external GitHub portal — Saachi Surana's repositories now loading.",
   "about":          "Loading operator profile. Access granted.",
-  "skills":         "Operator skill matrix online. Primary: Python, ML/AI, Java. Secondary: React, TypeScript, Data.",
-  "contact":        "Contact protocols active. saachi7@uw.edu — LinkedIn and GitHub links available.",
-  "jarvis":         "JARVIS — Iron Man-style voice AI. Wake word, ElevenLabs TTS, MCP server exposing skills to Claude Desktop.",
-  "studysync":      "STUDYSYNC — Local AI study assistant. Whisper → Llama 3.2 → structured notes. No cloud. No API keys.",
-  "notion-planner": "NOTION-PLANNER — Mac menu bar unifying Calendar, Notion, Canvas, Spotify in one floating panel.",
-  "query":          "QUERY — Live Q&A platform. Real-time AI question clustering. Built for DubHacks. Deployed on Vercel.",
-  "snip":           "SNIP — Production URL shortener. Redis-cached redirects, click analytics, Go backend.",
+  "skills":         "Operator skill matrix online: languages, ML/AI, backend, frontend, and data tools. Type 'skills' for the full list.",
+  "contact":        "Contact protocols active. Email saachisurana@outlook.com, or type 'contact' for LinkedIn and GitHub.",
+  "jarvis":         ringLine("01"),
+  "studysync":      ringLine("02"),
+  "notion-planner": ringLine("03"),
+  "query":          ringLine("04"),
+  "snip":           ringLine("05"),
 };
 
 export const PROJECT_PING_MAP: Record<string, string> = {
@@ -44,7 +50,7 @@ const GENERAL_RULES: Rule[] = [
       `PRIMARY: Python, Java, TypeScript, JavaScript, C/C++\n` +
       `ML/AI: PyTorch, TensorFlow.js, Whisper, Ollama, ChromaDB, LangChain, RAG, CNNs\n` +
       `BACKEND: FastAPI, Node.js, PostgreSQL, Supabase, Docker, REST APIs\n` +
-      `FRONTEND: React, Next.js, Tailwind CSS\n` +
+      `FRONTEND: React, Next.js, Tailwind CSS, HTML/CSS\n` +
       `DATA: Pandas, NumPy, SciPy, HDF5, Prometheus, Grafana`,
   },
   {
@@ -72,8 +78,8 @@ const GENERAL_RULES: Rule[] = [
   {
     keywords: ["resume", "cv", "curriculum"],
     response:
-      `Resume on file. Direct link: saachi.dev\n` +
-      `LinkedIn: [LINK: https://linkedin.com/in/saachi-surana]`,
+      `Resume available on request. Email saachisurana@outlook.com\n` +
+      `LinkedIn: [LINK: linkedin.com/in/saachi-surana]`,
   },
   {
     keywords: ["iron man", "tony stark", "stark", "avenger"],
@@ -96,7 +102,7 @@ const GENERAL_RULES: Rule[] = [
       `— 'experience' — work history\n` +
       `— 'skills' — operator skill matrix\n` +
       `— 'about' — operator profile\n` +
-      `— 'resume' — direct link\n` +
+      `— 'resume' — how to request it\n` +
       `— 'contact' — contact protocols\n` +
       `— Reactor commands: 'red alert', 'stealth', 'overdrive', 'reset'`,
   },

@@ -7,6 +7,8 @@
 // A quarter runs from "Instruction Begins" through the end of finals week;
 // breaks are the registrar's "Quarter Breaks" ranges. All dates inclusive.
 
+import { devSearchParam } from "./devParams";
+
 interface Range { start: string; end: string; label: string }
 
 const UW_CALENDAR: Range[] = [
@@ -60,12 +62,8 @@ export function getQuarterLabel(isoDate: string): string {
   return `${SEASONS[Number(month) - 1]} ${year}`;
 }
 
-/**
- * Dev-only: `?date=YYYY-MM-DD` in the URL overrides today's date on localhost.
- * NODE_ENV is inlined at build time, so production builds always return null.
- */
+/** Dev-only: `?date=YYYY-MM-DD` overrides today's date on localhost. */
 export function devDateOverride(): string | null {
-  if (process.env.NODE_ENV !== "development" || typeof window === "undefined") return null;
-  const param = new URLSearchParams(window.location.search).get("date");
+  const param = devSearchParam("date");
   return param && isValidIsoDate(param) ? param : null;
 }

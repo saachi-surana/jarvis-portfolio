@@ -8,6 +8,7 @@ interface Entry {
   id: string;
   role: string;
   company: string;
+  team?: string; // muted line under the title, e.g. CoreWeave's org
   date: string;
   location: string;
   desc: string;
@@ -17,7 +18,8 @@ const ENTRIES: Entry[] = [
   {
     id: "01",
     role: "SOFTWARE ENGINEERING INTERN",
-    company: "COREWEAVE // PRODUCTION ENGINEERING",
+    company: "COREWEAVE",
+    team: "PRODUCTION ENGINEERING",
     date: "JUNE 2026 – SEPT 2026",
     location: "BELLEVUE, WA",
     desc: "Built an incident remediation coordinator, a tool that shows engineers which parts of the data center an incident affects, from single machines up to whole racks, and coordinates the fixes across them. Also prototyped an AI-SRE: a multi-agent system that pulls the right context from live infrastructure data to help triage incidents automatically.",
@@ -100,6 +102,9 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
                     <span className="text-[#475569] mx-1">//</span>
                     <span className="text-[#00e5ff]">{e.company}</span>
                   </span>
+                  {e.team && (
+                    <span className="font-mono text-[0.58rem] tracking-[0.12em] text-[#94a3b8] uppercase block mt-[3px]">{e.team}</span>
+                  )}
                   <span className="font-mono text-[0.58rem] tracking-[0.1em] text-[#64748b] uppercase block mt-[2px]">
                     {e.date}
                   </span>
