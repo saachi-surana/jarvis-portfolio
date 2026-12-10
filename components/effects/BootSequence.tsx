@@ -15,7 +15,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black select-none px-5"
+          className="boot-overlay fixed inset-x-0 top-0 z-50 flex flex-col items-center justify-center bg-black select-none px-5"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.85, ease: "easeOut" }}
         >

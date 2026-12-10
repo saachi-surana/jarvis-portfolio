@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import type { Project } from "@/lib/projects";
 import { SPRING } from "@/lib/animations";
 import ProjectDetails from "./ProjectDetails";
+import { useVisualViewportBox } from "@/lib/useVisualViewportBox";
 
 interface ProjectOverlayProps {
   project: Project;
@@ -15,6 +16,7 @@ interface ProjectOverlayProps {
 const OVERLAY_KEY = "projectOverlay";
 
 export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
+  const vv = useVisualViewportBox();
   // Opening pushes a history entry, so the phone back gesture / back button
   // closes the overlay instead of leaving the site. Every other close path
   // goes through history.back(), and popstate does the actual close. The
@@ -48,7 +50,11 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
   // Portaled to document.body: inside JarvisHUD's transform-gpu, "fixed" is
   // relative to the whole HUD, which on phones is several screens tall.
   return createPortal(
-    <div className="fixed inset-0 z-[2147482000]" onClick={requestClose}>
+    <div
+      className="fixed inset-x-0 z-[2147482000]"
+      style={{ top: vv.top, height: vv.height }}
+      onClick={requestClose}
+    >
       {/* Backdrop */}
       <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.65)" }} />
 
@@ -73,13 +79,17 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
           style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }}
         />
 
-        {/* Sticky close: stays reachable while the panel scrolls (44px tap target). */}
-        <div className="sticky top-0 z-10 flex justify-end h-0">
+        {/* Sticky close bar: stays reachable while the panel scrolls (44px tap
+            target). A real bar (not a zero-height box) so WebKit keeps it in view. */}
+        <div
+          className="sticky top-0 z-10 flex justify-end px-2 pb-2"
+          style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))", background: "linear-gradient(#070d0d 70%, rgba(7,13,13,0))" }}
+        >
           <button
             type="button"
             onClick={requestClose}
             aria-label="Close project details"
-            className="min-w-[44px] min-h-[44px] px-3 mt-2 mr-2 font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[#00e5ff] bg-[#070d0d] hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+            className="min-w-[44px] min-h-[44px] px-3 font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[#00e5ff] bg-[#070d0d] hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
             style={{ border: "1px solid rgba(0,229,255,0.35)" }}
           >
             [&times;] CLOSE
@@ -88,7 +98,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
 
         {/* Content flows naturally: no min height or spacer, so the links sit
             right after the details instead of at the bottom of the screen. */}
-        <div className="flex flex-col gap-5 p-6 pt-16">
+        <div className="flex flex-col gap-5 px-6 pb-6 pt-2">
           <ProjectDetails project={project} />
 
           {/* Links */}

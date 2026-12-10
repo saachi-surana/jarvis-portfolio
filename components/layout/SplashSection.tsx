@@ -111,7 +111,7 @@ export default function SplashSection() {
   return (
     // z-index lifts the fixed overlay above the HUD during the hand-off.
     <section
-      className="relative h-screen w-full overflow-hidden bg-black"
+      className="splash-stage relative w-full overflow-hidden bg-black"
       style={{ zIndex: overlay ? 50 : "auto" }}
     >
       <BootSequence onComplete={() => setBooted(true)} />

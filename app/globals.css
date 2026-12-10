@@ -263,15 +263,36 @@ body::after {
   .pinged { animation: none; background: rgba(0, 229, 255, 0.25); box-shadow: inset 3px 0 0 #00e5ff; }
 }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 4px;
+/* Scrollbar (mouse/trackpad only; touch devices keep overlay scrollbars) */
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-cyan-border); }
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+/* Full-screen splash. lvh = the viewport with Safari's toolbars retracted, so
+   the HUD below never peeks out behind the toolbar; content that must stay
+   visible is placed inside the small viewport (svh) via --toolbar-gap. */
+:root { --toolbar-gap: 0px; }
+@supports (height: 100lvh) {
+  :root { --toolbar-gap: calc(100lvh - 100svh); }
 }
-::-webkit-scrollbar-thumb {
-  background: var(--color-cyan-border);
+.splash-stage {
+  height: 100vh;
+  height: calc(100lvh + env(safe-area-inset-bottom));
+}
+
+/* Boot overlay: fills the visible (small) viewport. On phones the group is
+   centered in the space above the name card, so it doesn't sit low with a
+   gap above it. */
+.boot-overlay {
+  height: 100vh;
+  height: 100lvh;
+  padding-bottom: calc(var(--toolbar-gap) + env(safe-area-inset-bottom));
+  padding-top: env(safe-area-inset-top);
+}
+@media (max-width: 639px) {
+  .boot-overlay { padding-bottom: calc(var(--toolbar-gap) + env(safe-area-inset-bottom) + 11rem); }
 }
 
 /* Splash name block (components/layout/SplashIdentity.tsx). Phones: compact
@@ -281,7 +302,8 @@ body::after {
 .splash-id {
   left: 1.25rem;
   right: 1.25rem;
-  bottom: max(1.75rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+  /* Sits above Safari's toolbar and the home indicator. */
+  bottom: calc(var(--toolbar-gap) + max(1.75rem, calc(env(safe-area-inset-bottom) + 1.25rem)));
 }
 @media (min-width: 640px) {
   .splash-id { left: 12px; right: auto; top: 64px; bottom: auto; }

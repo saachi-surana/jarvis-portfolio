@@ -8,12 +8,13 @@ export default function ScrollIndicator({ visible }: { visible: boolean }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: visible ? 1 : 0 }}
       transition={{ duration: 0.6 }}
+      // Phones: no room beside the reactor (it spans ~84% of the width), so hidden.
+      className="hidden sm:flex"
       style={{
         position: "fixed",
         right: 40,
         top: "50%",
         transform: "translateY(-50%)",
-        display: "flex",
         flexDirection: "row",
         alignItems: "center",
         gap: 12,
