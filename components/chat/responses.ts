@@ -8,7 +8,7 @@ const ringLine = (id: string) => {
 };
 
 export const GREETING =
-  `Online and fully operational. You've accessed the portfolio interface of Saachi Surana — B.S. Computer Science & Data Science, Minor in Entrepreneurship, University of Washington, Class of 2028. This interface was designed and built by Saachi Surana. I can brief you on active projects, pull her GitHub, or answer any questions about her work. How may I assist?`;
+  `Online and fully operational. You've accessed the portfolio interface of Saachi Surana — B.S. Computer Science & Data Science, Minor in Entrepreneurship, University of Washington. This interface was designed and built by Saachi Surana. I can brief you on active projects, pull her GitHub, or answer any questions about her work. How may I assist?`;
 
 const FALLBACK =
   `I didn't quite catch that. Try: 'show projects', a project name like 'jarvis' or 'query', 'experience', 'skills', or 'about'.`;
@@ -65,7 +65,7 @@ const GENERAL_RULES: Rule[] = [
   },
   {
     keywords: ["who is saachi", "about", "tell me about", "who are you", "bio", "saachi", "operator"],
-    response: `OPERATOR PROFILE — Saachi Surana. B.S. Computer Science & Data Science, Minor in Entrepreneurship, University of Washington, Class of 2028. Display active.`,
+    response: `OPERATOR PROFILE — Saachi Surana. B.S. Computer Science & Data Science, Minor in Entrepreneurship, University of Washington. Display active.`,
     showAbout: true,
   },
   {

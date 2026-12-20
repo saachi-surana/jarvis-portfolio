@@ -52,7 +52,7 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
             <OverlayDataRow label="DEGREE"      value="B.S. CS & DATA SCIENCE"      valueColor="white" />
             <OverlayDataRow label="MINOR"       value="ENTREPRENEURSHIP"            valueColor="white" />
             <OverlayDataRow label="SCHOOL"      value="UNIVERSITY OF WASHINGTON"    valueColor="white" />
-            <OverlayDataRow label="STATUS"      value="DEAN'S LIST — CLASS OF 2028"  valueColor="cyan"  />
+            <OverlayDataRow label="STATUS"      value="DEAN'S LIST"  valueColor="cyan"  />
             <OverlayDataRow label="ROLE"        value="STUDENT // DEVELOPER"         valueColor="cyan"  />
           </div>
 

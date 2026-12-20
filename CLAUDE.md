@@ -19,8 +19,8 @@ anything about Saachi — ask before assuming. One question at a time.
 
 ## Facts to Keep Exactly
 - Name: Saachi Surana (goes by Saachi).
-- Graduation stays **June 2028 / Class of 2028** everywhere, including the
-  JARVIS chat greeting. Intentional — do not "fix" it.
+- **No graduation date or class year anywhere on the site** (JARVIS chat, splash
+  card and metadata included). Saachi asked for it to be removed; don't add it back.
 - Degree: **B.S. Computer Science & Data Science, Minor in Entrepreneurship**.
 - GitHub handle shown on site: **saachi-surana** (github.com/saachi-surana).
 

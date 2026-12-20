@@ -24,7 +24,6 @@ export function IdentityContent() {
           ["DEGREE",  "CS + DATA SCIENCE"],
           ["MINOR",   "ENTREPRENEURSHIP"],
           ["STATUS",  "DEAN'S LIST"],
-          ["GRAD",    "2028"],
         ].map(([label, val]) => (
           <div key={label}>
             <div style={LABEL}>{label}</div>

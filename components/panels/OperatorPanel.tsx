@@ -8,7 +8,6 @@ const ROWS = [
   { label: "INSTITUTION", value: "UNIV OF WASHINGTON",   color: "white" as const },
   { label: "MAJOR",       value: "COMPUTER SCIENCE & DATA SCIENCE", color: "white" as const },
   { label: "MINOR",       value: "ENTREPRENEURSHIP",     color: "white" as const },
-  { label: "CLASS",       value: "2028",                 color: "white" as const },
 ];
 
 interface OperatorPanelProps {
