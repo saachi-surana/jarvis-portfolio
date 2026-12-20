@@ -42,8 +42,8 @@ const SplashIdentity = forwardRef<HTMLDivElement>(function SplashIdentity(_props
           <span className="hidden sm:inline">CS &amp; Data Science</span>
         </p>
         <p className="font-mono text-[0.65rem] sm:text-[0.7rem] tracking-[0.16em] text-[#94a3b8] uppercase mt-1">
-          <span className="sm:hidden">Class of 2028 // Seattle, WA</span>
-          <span className="hidden sm:inline">UW // Class of 2028</span>
+          <span className="sm:hidden">Seattle, WA</span>
+          <span className="hidden sm:inline">UW // Seattle, WA</span>
         </p>
       </div>
     </div>

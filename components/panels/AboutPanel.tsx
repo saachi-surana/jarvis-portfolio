@@ -19,7 +19,6 @@ export default function AboutPanel(_props: AboutPanelProps) {
         <DataRow label="MINOR"  value="ENTREPRENEURSHIP"       valueColor="white" />
         <DataRow label="SCHOOL" value="UNIV OF WASHINGTON"     valueColor="white" />
         <DataRow label="STATUS" value="DEAN'S LIST"            valueColor="cyan"  />
-        <DataRow label="GRAD"   value="JUNE 2028"              valueColor="white" />
 
         {/* Email — custom link row */}
         <div className="flex justify-between items-baseline gap-3 py-[3px]">
