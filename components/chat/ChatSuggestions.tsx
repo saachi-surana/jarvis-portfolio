@@ -17,7 +17,7 @@ interface ChatSuggestionsProps {
 export default function ChatSuggestions({ onSelect, disabled }: ChatSuggestionsProps) {
   return (
     <div className="flex flex-wrap items-center gap-1.5 px-4 pt-2 shrink-0" role="group" aria-label="Suggested commands">
-      <span className="font-mono text-[0.58rem] tracking-[0.18em] text-[#64748b] uppercase mr-1">
+      <span className="font-mono text-[0.8rem] tracking-[0.18em] text-[#94a3b8] uppercase mr-1 hidden 2xl:inline">
         TRY:
       </span>
       {SUGGESTIONS.map((s) => (
@@ -26,7 +26,7 @@ export default function ChatSuggestions({ onSelect, disabled }: ChatSuggestionsP
           type="button"
           disabled={disabled}
           onClick={() => onSelect(s.command)}
-          className="font-mono text-[0.62rem] tracking-[0.15em] uppercase text-[#00e5ff] px-2 py-[5px] transition-colors duration-150 hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] disabled:opacity-40 disabled:cursor-not-allowed"
+          className="font-mono text-[0.8rem] tracking-[0.04em] uppercase text-[#00e5ff] px-[7px] py-[7px] transition-colors duration-150 hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] disabled:opacity-70 disabled:cursor-not-allowed"
           style={{ border: "1px solid rgba(0,229,255,0.3)" }}
         >
           {s.label}

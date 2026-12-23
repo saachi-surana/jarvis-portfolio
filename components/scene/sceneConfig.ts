@@ -1,8 +1,4 @@
-import { getTransitionVariant } from "@/lib/transitionVariant";
-import type { TransitionVariant } from "@/lib/transitionCurves";
-
 export interface SceneConfig {
-  variant: TransitionVariant;
   reduced: boolean;
   lowPower: boolean; // render on demand (scroll/pointer) instead of every frame
   particles: number;
@@ -33,7 +29,6 @@ export function sceneConfig(): SceneConfig {
   const soft = softwareGL();
   const lowPower = reduced || soft;
   return {
-    variant: getTransitionVariant(),
     reduced,
     lowPower,
     particles: lowPower ? 700 : phone ? 1200 : 2400,

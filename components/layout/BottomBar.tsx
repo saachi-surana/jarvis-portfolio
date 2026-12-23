@@ -19,7 +19,7 @@ export default function BottomBar() {
     );
   }, []);
 
-  const label = "font-mono text-[0.65rem] text-[#64748b] tracking-[0.2em] uppercase whitespace-nowrap";
+  const label = "font-mono text-[0.85rem] text-[#94a3b8] tracking-[0.2em] uppercase whitespace-nowrap";
   return (
     <footer
       style={{ borderTop: "1px solid rgba(0,229,255,0.18)", paddingBottom: "env(safe-area-inset-bottom)" }}
@@ -28,16 +28,16 @@ export default function BottomBar() {
       <div className="flex items-center gap-6 min-w-0 flex-1">
         <button
           onClick={scrollToTop}
-          className="font-mono text-[0.6rem] text-[#64748b] tracking-[0.2em] uppercase whitespace-nowrap hover:text-[#00e5ff] transition-colors duration-200 hidden md:inline"
+          className="font-mono text-[0.8rem] text-[#94a3b8] tracking-[0.2em] uppercase whitespace-nowrap hover:text-[#00e5ff] transition-colors duration-200 hidden md:inline"
           style={{ background: "transparent", border: "none", padding: 0 }}
         >
           // RESTART
         </button>
         <span className={label}>// OPERATOR: SAACHI SURANA</span>
-        <span className={`${label} hidden xl:inline`}>CS &amp; DATA SCIENCE @ UW</span>
+        <span className={`${label} hidden 2xl:inline`}>CS &amp; DATA SCIENCE @ UW</span>
       </div>
 
-      <span className="font-mono text-[0.6rem] tracking-[0.2em] text-[#64748b] uppercase whitespace-nowrap hidden lg:inline">
+      <span className="font-mono text-[0.8rem] tracking-[0.2em] text-[#94a3b8] uppercase whitespace-nowrap hidden xl:inline">
         DESIGNED &amp; BUILT BY SAACHI SURANA
       </span>
 

@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { scrollStore } from "@/lib/scrollProgress";
-import { pose, reducedPose, type TransitionVariant } from "@/lib/transitionCurves";
+import { pose, reducedPose } from "@/lib/transitionCurves";
 import { splashLayout, hudLayout, placementToWorld, SCENE_Z, type ScreenBox } from "@/lib/reactorCamera";
 import { RINGS } from "@/components/reactor/ArcReactorRings";
 import { useMouseZone } from "@/lib/mouseZoneStore";
 import ReactorModel, { type ModelRefs } from "./ReactorModel";
 
 interface Props {
-  variant: TransitionVariant;
   reduced: boolean;
   fx: boolean; // Chunk 5 extras (cursor particles, scroll-velocity response); off in low-power
   caRef: React.MutableRefObject<THREE.Vector2>;
@@ -23,13 +22,12 @@ interface Props {
 type Labels = "none" | "splash" | "hud";
 
 // Applies the transition pose every frame: where the reactor sits (splash
-// framing or the HUD slot), the camera dive, ring spin/spread, particle
-// pull/burst, bloom, and cursor tilt. Reads scroll progress only.
+// framing or the HUD slot), the camera dive, ring spin, bloom, and cursor tilt. Reads scroll progress only.
 const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 
-export default function ReactorRig({ variant, reduced, fx, caRef, particleCount, bloomRef, baseBloom }: Props) {
+export default function ReactorRig({ reduced, fx, caRef, particleCount, bloomRef, baseBloom }: Props) {
   const root = useRef<THREE.Group>(null);
   const refs: ModelRefs = {
     tilt: useRef(null), rings: useRef([]), particles: useRef(null),
@@ -65,7 +63,7 @@ export default function ReactorRig({ variant, reduced, fx, caRef, particleCount,
     const delta = Math.min(dt, 0.05);
     const { p, hud, vel } = scrollStore.getState();
     const speed = fx ? Math.min(1, Math.abs(vel) / 40) : 0; // scroll velocity 0..1
-    const ps = reduced ? reducedPose(p) : pose(variant, p);
+    const ps = reduced ? reducedPose(p) : pose(p);
     const w = size.width;
     const h = size.height;
 
@@ -93,13 +91,9 @@ export default function ReactorRig({ variant, reduced, fx, caRef, particleCount,
     refs.rings.current.forEach((r, i) => {
       if (!r) return;
       r.rotation.z += RINGS[i].speed * (ps.spin + speed * 2.5) * delta * 3;
-      r.scale.setScalar(1 + ps.ringSpread * (1.6 + i * 0.35));
     });
     const part = refs.particles.current;
-    if (part) {
-      part.scale.setScalar((1 - 0.75 * ps.pull) * (1 + 4 * ps.burst));
-      part.rotation.z = hud * 0.8; // slow drift as the HUD scrolls by
-    }
+    if (part) part.rotation.z = hud * 0.8; // slow drift as the HUD scrolls by
 
     const t = refs.tilt.current;
     if (t && !reduced) {

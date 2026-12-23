@@ -5,31 +5,30 @@ import type { Project } from "@/lib/projects";
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-mono text-[0.62rem] tracking-[0.18em] text-[#00b8cc] uppercase mb-2">
+    <p className="font-mono text-[0.8rem] tracking-[0.18em] text-[#00b8cc] uppercase mb-2">
       {children}
     </p>
   );
 }
 
-export default function ProjectDetails({ project, headingLevel = "h2" }: { project: Project; headingLevel?: "h1" | "h2" }) {
-  const Heading = headingLevel;
+export default function ProjectDetails({ project }: { project: Project }) {
   return (
     <>
       <div>
-        <p className="font-mono text-[0.62rem] tracking-[0.22em] text-[#00b8cc] uppercase mb-2">
+        <p className="font-mono text-[0.8rem] tracking-[0.22em] text-[#00b8cc] uppercase mb-2">
           // PROJECT_{project.id}
         </p>
-        <Heading
-          className="font-ui font-bold text-[1.5rem] tracking-[0.06em] text-white uppercase leading-none"
+        <h2
+          className="font-ui font-bold text-[2rem] tracking-[0.06em] text-white uppercase leading-none"
           style={{ textShadow: "0 0 12px rgba(255,255,255,0.1)" }}
         >
           {project.name}
-        </Heading>
-        <p className="font-ui font-medium text-[1rem] leading-[1.45] text-[#00e5ff] mt-2">
+        </h2>
+        <p className="font-ui font-medium text-[1.25rem] leading-[1.45] text-[#00e5ff] mt-2">
           {project.summary}
         </p>
         {project.team && (
-          <p className="font-mono text-[0.62rem] tracking-[0.15em] text-[#94a3b8] uppercase mt-2">
+          <p className="font-mono text-[0.8rem] tracking-[0.15em] text-[#94a3b8] uppercase mt-2">
             {project.team}
           </p>
         )}
@@ -48,7 +47,7 @@ export default function ProjectDetails({ project, headingLevel = "h2" }: { proje
 
       <div>
         <SectionLabel>// SYNOPSIS</SectionLabel>
-        <p className="font-ui font-normal text-[0.95rem] leading-[1.6] text-[#e2e8f0]">
+        <p className="font-ui font-normal text-[1.2rem] leading-[1.6] text-[#e2e8f0]">
           {project.description}
         </p>
       </div>
@@ -58,7 +57,7 @@ export default function ProjectDetails({ project, headingLevel = "h2" }: { proje
           <SectionLabel>// WHAT_I_BUILT</SectionLabel>
           <ul className="flex flex-col gap-1.5">
             {project.built.map((item) => (
-              <li key={item} className="flex gap-2 font-ui text-[0.92rem] leading-[1.5] text-[#e2e8f0]">
+              <li key={item} className="flex gap-2 font-ui text-[1.2rem] leading-[1.5] text-[#e2e8f0]">
                 <span className="font-mono text-[#00b8cc] shrink-0" aria-hidden>&gt;</span>
                 <span>{item}</span>
               </li>
@@ -70,7 +69,7 @@ export default function ProjectDetails({ project, headingLevel = "h2" }: { proje
       {project.award && (
         <div>
           <SectionLabel>// AWARDS</SectionLabel>
-          <p className="font-ui font-semibold text-[0.92rem] leading-[1.5] text-white">{project.award}</p>
+          <p className="font-ui font-semibold text-[1.2rem] leading-[1.5] text-white">{project.award}</p>
         </div>
       )}
 
@@ -81,7 +80,7 @@ export default function ProjectDetails({ project, headingLevel = "h2" }: { proje
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="font-mono text-[0.62rem] tracking-[0.1em] text-[#00e5ff] uppercase px-2 py-[3px]"
+                className="font-mono text-[0.8rem] tracking-[0.1em] text-[#00e5ff] uppercase px-2 py-[3px]"
                 style={{ border: "1px solid rgba(0,229,255,0.22)" }}
               >
                 {tech}

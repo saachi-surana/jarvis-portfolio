@@ -123,19 +123,19 @@ export default function CircularGauge({
           textAnchor="middle"
           dominantBaseline="central"
           fill={strokeColor}
-          fontSize="13"
-          fontFamily="'Space Mono', monospace"
+          fontSize="18"
+          fontFamily="var(--font-space-mono), monospace"
           fontWeight="700"
         >
           {Math.round(fill)}{unit}
         </text>
       </svg>
 
-      <span className="font-mono text-[0.52rem] tracking-[0.15em] text-[#64748b] uppercase">
+      <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#94a3b8] uppercase">
         {label}
       </span>
       {sublabel && (
-        <span className="font-mono text-[0.5rem] tracking-[0.12em] text-[#00b8cc] uppercase -mt-1">
+        <span className="font-mono text-[0.8rem] tracking-[0.06em] text-[#00b8cc] uppercase -mt-1">
           {sublabel}
         </span>
       )}

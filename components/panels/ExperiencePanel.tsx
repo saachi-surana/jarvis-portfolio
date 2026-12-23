@@ -63,7 +63,8 @@ interface ExperiencePanelProps {
 }
 
 export default function ExperiencePanel(_props: ExperiencePanelProps) {
-  const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  // The two most recent roles start open so their descriptions are seen.
+  const [expanded, setExpanded] = useState<Set<string>>(new Set(["01", "02"]));
 
   const toggle = (id: string) => {
     setExpanded((prev) => {
@@ -75,7 +76,7 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
 
   return (
     <Panel noPadding sectionId="experience">
-      <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
+      <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
         // EXPERIENCE
       </h2>
       <div className="pb-2">
@@ -85,34 +86,35 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
             <div key={e.id} style={{ borderTop: "1px solid rgba(0,229,255,0.08)" }}>
               <button
                 onClick={() => toggle(e.id)}
-                className="w-full flex items-start gap-3 px-4 py-[7px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.06)]"
+                aria-expanded={isOpen}
+                className="w-full flex items-start gap-3 px-4 py-[10px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.06)]"
               >
                 {/* ID */}
-                <span className="font-mono text-[0.58rem] tracking-[0.1em] text-[#00b8cc] shrink-0 w-4 tabular-nums mt-[1px]">
+                <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#00b8cc] shrink-0 w-6 tabular-nums mt-[3px]">
                   {e.id}
                 </span>
 
                 {/* Role + company */}
                 <div className="flex-1 min-w-0">
                   <span
-                    className="font-ui font-semibold text-[0.85rem] tracking-[0.04em] text-white group-hover:text-[#00e5ff] uppercase transition-colors duration-150 leading-tight block"
+                    className="font-ui font-semibold text-[1.15rem] tracking-[0.04em] text-white group-hover:text-[#00e5ff] uppercase transition-colors duration-150 leading-tight block"
                     style={{ textShadow: "0 0 8px rgba(255,255,255,0.08)" }}
                   >
                     {e.role}
-                    <span className="text-[#475569] mx-1">//</span>
+                    <span className="text-[#94a3b8] mx-1">//</span>
                     <span className="text-[#00e5ff]">{e.company}</span>
                   </span>
                   {e.team && (
-                    <span className="font-mono text-[0.58rem] tracking-[0.12em] text-[#94a3b8] uppercase block mt-[3px]">{e.team}</span>
+                    <span className="font-mono text-[0.8rem] tracking-[0.12em] text-[#94a3b8] uppercase block mt-[3px]">{e.team}</span>
                   )}
-                  <span className="font-mono text-[0.58rem] tracking-[0.1em] text-[#64748b] uppercase block mt-[2px]">
+                  <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#94a3b8] uppercase block mt-[2px]">
                     {e.date}
                   </span>
                 </div>
 
                 {/* Expand chevron */}
                 <span
-                  className="font-mono text-[0.65rem] text-[#64748b] shrink-0 mt-[1px] transition-transform duration-200"
+                  className="font-mono text-[0.85rem] text-[#94a3b8] shrink-0 mt-[1px] transition-transform duration-200"
                   style={{ transform: isOpen ? "rotate(90deg)" : "rotate(0deg)" }}
                 >
                   &rsaquo;
@@ -128,11 +130,11 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
                     transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     style={{ overflow: "hidden" }}
                   >
-                    <div className="px-4 pb-3 pl-11">
-                      <p className="font-mono text-[0.55rem] tracking-[0.12em] text-[#64748b] uppercase mb-[3px]">
+                    <div className="px-4 pb-4 pl-[52px]">
+                      <p className="font-mono text-[0.8rem] tracking-[0.12em] text-[#94a3b8] uppercase mb-[3px]">
                         {e.location}
                       </p>
-                      <p className="font-ui font-normal text-[0.9rem] text-[#e2e8f0] leading-[1.6] tracking-[0.01em]">
+                      <p className="font-ui font-normal text-[1.2rem] text-[#e2e8f0] leading-[1.6] tracking-[0.01em]">
                         {e.desc}
                       </p>
                     </div>

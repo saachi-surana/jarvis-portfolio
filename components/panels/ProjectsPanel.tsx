@@ -73,14 +73,14 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
         />
 
         <div className="flex items-center justify-between pr-3">
-          <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
+          <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
           // ACTIVE_PROJECTS
         </h2>
           {projectFilter && (
             <button
               type="button"
               onClick={() => toggleProjectFilter(projectFilter)}
-              className="font-mono text-[0.58rem] tracking-[0.15em] uppercase text-[#00e5ff] mt-1 px-1 min-h-[28px] hover:bg-[rgba(0,229,255,0.08)]"
+              className="font-mono text-[0.8rem] tracking-[0.15em] uppercase text-[#00e5ff] mt-1 px-1 min-h-[28px] hover:bg-[rgba(0,229,255,0.08)]"
               aria-label="Clear project filter"
             >
               {CATEGORY_LABELS[projectFilter]} [&times;]
@@ -95,23 +95,26 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               ref={(el) => { rowRefs.current[p.id] = el; }}
               onClick={() => setSelected(p)}
               aria-label={`Open ${p.name} project details`}
-              className="glitch-hover w-full flex items-center gap-3 px-4 py-[6px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.07)] focus-visible:bg-[rgba(0,229,255,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] focus-visible:-outline-offset-1"
+              className="glitch-hover w-full flex items-center gap-3 px-4 py-[10px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.07)] focus-visible:bg-[rgba(0,229,255,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] focus-visible:-outline-offset-1"
               style={{ borderTop: "1px solid rgba(0,229,255,0.08)" }}
             >
-              <span className="font-mono text-[0.58rem] tracking-[0.1em] text-[#00b8cc] shrink-0 w-4 tabular-nums">
+              <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#00b8cc] shrink-0 w-6 tabular-nums self-start mt-[3px]">
                 {p.id}
               </span>
+              <span className="min-w-0 flex-1">
               <span
-                className="glitch-text font-ui font-semibold text-[0.88rem] tracking-[0.05em] text-white group-hover:text-[#00e5ff] uppercase transition-colors duration-150 leading-tight"
+                className="block glitch-text font-ui font-semibold text-[1.2rem] tracking-[0.05em] text-white group-hover:text-[#00e5ff] uppercase transition-colors duration-150 leading-tight"
                 style={{ textShadow: "0 0 8px rgba(255,255,255,0.08)" }}
               >
                 {p.name}
               </span>
-              <span className="ml-auto flex items-center gap-2 shrink-0 font-mono text-[0.6rem] tracking-[0.15em] uppercase">
-                <span className="text-[#00e5ff] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150">
+                <span className="block font-ui text-[1.05rem] leading-[1.35] text-[#e2e8f0] mt-[2px]">{p.summary}</span>
+              </span>
+              <span className="ml-auto flex items-center gap-2 shrink-0 font-mono text-[0.8rem] tracking-[0.15em] uppercase">
+                <span className="hidden sm:inline text-[#c084fc] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150">
                   OPEN
                 </span>
-                <span className="text-[#00b8cc] group-hover:text-[#00e5ff] group-hover:translate-x-[2px] transition-all duration-150">
+                <span className="text-[#00b8cc] group-hover:text-[#c084fc] group-hover:translate-x-[2px] transition-all duration-150">
                   &rarr;
                 </span>
               </span>

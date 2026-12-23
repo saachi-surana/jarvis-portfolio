@@ -32,7 +32,7 @@ export default function LocationPanel(_props: LocationPanelProps) {
         ))}
       </div>
       {wx && (
-        <p className="font-mono text-[0.55rem] tracking-[0.15em] text-[#64748b] uppercase mt-2 text-right">
+        <p className="font-mono text-[0.8rem] tracking-[0.15em] text-[#94a3b8] uppercase mt-2 text-right">
           LIVE // OPEN-METEO
         </p>
       )}

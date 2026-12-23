@@ -59,7 +59,7 @@ export default function SceneCanvas({ onReady }: { onReady: () => void }) {
       <color attach="background" args={["#000000"]} />
       <ambientLight intensity={0.04} />
       <Suspense fallback={null}>
-        <ReactorRig variant={cfg.variant} reduced={cfg.reduced} fx={!cfg.lowPower} caRef={caOffset}
+        <ReactorRig reduced={cfg.reduced} fx={!cfg.lowPower} caRef={caOffset}
           particleCount={cfg.particles}
           bloomRef={bloomRef} baseBloom={BASE_BLOOM} />
       </Suspense>

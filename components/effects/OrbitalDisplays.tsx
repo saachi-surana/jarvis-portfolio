@@ -10,17 +10,17 @@ const CATEGORY: Record<string, ProjectCategory> = { neural: "ml", quantum: "syst
 
 const DISPLAYS: OrbitalDisplay[] = [
   {
-    id: "neural", label: "NEURAL LINK", size: 108,
+    id: "neural", label: "NEURAL LINK", size: 82,
     ringColor: "#00e5ff", centerColor: "#ffffff", glowColor: "rgba(0,229,255,0.45)",
     duration: "2.8s", centerPulse: true, centerOpacity: 1,
   },
   {
-    id: "quantum", label: "QUANTUM CORE", size: 120,
+    id: "quantum", label: "QUANTUM CORE", size: 90,
     ringColor: "#c084fc", centerColor: "#ffffff", glowColor: "rgba(192,132,252,0.5)",
     duration: "2.1s", centerPulse: false, centerOpacity: 1,
   },
   {
-    id: "storage", label: "STORAGE ARRAY", size: 108,
+    id: "storage", label: "STORAGE ARRAY", size: 82,
     ringColor: "#00b8cc", centerColor: "#00b8cc", glowColor: "rgba(0,184,204,0.3)",
     duration: "4.5s", centerPulse: false, centerOpacity: 0.35,
   },
@@ -42,7 +42,7 @@ export default function OrbitalDisplays() {
 
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "center",
-        gap: 24, padding: "10px 16px",
+        gap: 4, padding: "10px 8px",
         borderTop:    "1px solid rgba(0,229,255,0.25)",
         borderBottom: "1px solid rgba(0,229,255,0.25)",
         background: "rgba(0,0,0,0.6)",
@@ -54,7 +54,7 @@ export default function OrbitalDisplays() {
         }} />
         <span aria-hidden style={{
           position: "absolute", bottom: -1, right: -1, width: 12, height: 12,
-          borderBottom: "2px solid #00e5ff", borderRight: "2px solid #00e5ff", pointerEvents: "none",
+          borderBottom: "2px solid #c084fc", borderRight: "2px solid #c084fc", pointerEvents: "none",
         }} />
 
         {DISPLAYS.map((d) => {
@@ -67,7 +67,7 @@ export default function OrbitalDisplays() {
               onClick={() => toggle(cat)}
               aria-pressed={on}
               aria-label={`Filter projects: ${CATEGORY_LABELS[cat]}`}
-              className="orbital-filter bg-transparent border-0 p-1"
+              className="orbital-filter flex-1 min-w-0 bg-transparent border-0 p-1"
               style={{ opacity: filter && !on ? 0.45 : 1 }}
             >
               <OrbitalDisplayItem d={d} sub={CATEGORY_LABELS[cat]} active={on} />

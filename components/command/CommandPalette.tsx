@@ -52,14 +52,14 @@ export default function CommandPalette() {
       <div role="dialog" aria-modal="true" aria-label="JARVIS command palette"
         className="panel relative w-full max-w-xl bg-[#050a0a]">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-[rgba(0,229,255,0.18)]">
-          <span className="font-mono text-[0.75rem] text-[#00b8cc] shrink-0" aria-hidden>JARVIS://</span>
+          <span className="font-mono text-[0.9rem] text-[#00b8cc] shrink-0" aria-hidden>JARVIS://</span>
           <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey}
             placeholder="type a command or project"
             role="combobox" aria-expanded="true" aria-controls="palette-list"
             aria-activedescendant={shown[active] ? `cmd-${shown[active].id}` : undefined}
             aria-label="Command"
-            className="flex-1 min-w-0 bg-transparent focus-visible:outline-none font-mono text-[0.85rem] text-white placeholder:text-[#64748b] outline-none" />
-          <span className="font-mono text-[0.55rem] tracking-[0.15em] text-[#64748b] uppercase [@media(hover:none)]:hidden">ESC</span>
+            className="flex-1 min-w-0 bg-transparent focus-visible:outline-none font-mono text-[1rem] text-white placeholder:text-[#94a3b8] outline-none" />
+          <span className="font-mono text-[0.8rem] tracking-[0.15em] text-[#94a3b8] uppercase [@media(hover:none)]:hidden">ESC</span>
         </div>
         <PaletteList items={shown} active={active} onHover={setActive} onRun={run} />
       </div>

@@ -18,9 +18,9 @@ export const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 // Smooth scroll used by // HOME, Escape, // RESTART. Goes through Lenis when
 // it is running so the two never fight.
 type LenisLike = { scrollTo: (y: number | string, o?: object) => void };
-export function scrollToY(y: number, smooth = true) {
+export function scrollToY(y: number, smooth = true, duration = 1.4) {
   const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
-  if (lenis) lenis.scrollTo(y, { immediate: !smooth, duration: 1.4 });
+  if (lenis) lenis.scrollTo(y, { immediate: !smooth, duration });
   else window.scrollTo({ top: y, behavior: smooth ? "smooth" : "auto" });
 }
 
@@ -29,6 +29,6 @@ export function scrollToTop() {
 }
 
 // Jump to the end of the transition (HUD fully on).
-export function scrollToHud(smooth = true) {
-  scrollToY(scrollStore.getState().d, smooth);
+export function scrollToHud(smooth = true, duration?: number) {
+  scrollToY(scrollStore.getState().d, smooth, duration);
 }

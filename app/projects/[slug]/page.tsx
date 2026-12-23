@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PROJECTS, projectBySlug, projectSlug } from "@/lib/projects";
-import ProjectDetails from "@/components/panels/ProjectDetails";
-import ProjectLinks from "@/components/panels/ProjectLinks";
+import CircuitCursor from "@/components/effects/CircuitCursor";
+import ProjectPageBody from "@/components/project/ProjectPageBody";
 
 // Static page per project, built only from lib/projects.ts (same copy as the
 // HUD overlay), so recruiters can link straight to one project.
@@ -26,23 +26,26 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const project = projectBySlug(params.slug);
   if (!project) notFound();
-  const i = PROJECTS.indexOf(project);
-  const next = PROJECTS[(i + 1) % PROJECTS.length];
   return (
-    <main id="main" className="min-h-[100svh] bg-black px-5 sm:px-12 py-8 sm:py-12">
-      <nav className="max-w-3xl flex items-center justify-between font-mono text-[0.68rem] tracking-[0.18em] uppercase">
-        <Link href="/" className="text-[#00e5ff] py-2 hover:text-white">// HOME</Link>
-        <Link href={`/projects/${projectSlug(next)}`} className="text-[#94a3b8] py-2 hover:text-[#00e5ff]">
-          NEXT // {next.name} &rarr;
-        </Link>
+    <main id="main" className="min-h-[100svh] bg-black flex flex-col px-4 sm:px-6 lg:px-10 py-4">
+      <CircuitCursor page="project" />
+      <nav className="flex items-center justify-between font-mono text-[0.9rem] tracking-[0.18em] uppercase border-b border-[rgba(0,229,255,0.25)]">
+        <Link href="/" className="text-[#00e5ff] py-3 hover:text-white">// HOME</Link>
+        <span className="text-[#94a3b8] py-3 text-right">SAACHI SURANA<span className="hidden sm:inline"> // CS &amp; DATA SCIENCE @ UW</span></span>
       </nav>
-      <article className="panel relative max-w-3xl mt-4 p-6 sm:p-8 flex flex-col gap-5">
-        <ProjectDetails project={project} headingLevel="h1" />
-        <ProjectLinks project={project} />
-      </article>
-      <p className="max-w-3xl mt-6 font-mono text-[0.6rem] tracking-[0.18em] text-[#64748b] uppercase">
-        SAACHI SURANA // CS &amp; DATA SCIENCE @ UW
-      </p>
+      <ProjectPageBody project={project} />
+      <nav aria-label="All projects" className="mt-3 grid grid-cols-3 lg:grid-cols-9 border-l border-t border-[rgba(0,229,255,0.18)]">
+        {PROJECTS.map((p) => {
+          const on = p.id === project.id;
+          return (
+            <Link key={p.id} href={`/projects/${projectSlug(p)}`} aria-current={on ? "page" : undefined}
+              className={`min-w-0 min-h-[60px] px-3 py-3 border-r border-b border-[rgba(0,229,255,0.18)] hover:bg-[rgba(0,229,255,0.08)] ${on ? "bg-[rgba(0,229,255,0.12)]" : ""}`}>
+              <span className="block font-mono text-[0.85rem] text-[#00b8cc]">{p.id}</span>
+              <span className={`block font-ui font-semibold text-[1.2rem] leading-tight uppercase break-words ${on ? "text-[#00e5ff]" : "text-white"}`}>{p.name}</span>
+            </Link>
+          );
+        })}
+      </nav>
     </main>
   );
 }

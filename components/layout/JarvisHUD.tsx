@@ -18,7 +18,7 @@ export default function JarvisHUD() {
   // panel stagger and the JARVIS greeting.
   const [booted, setBooted] = useState(false);
   useEffect(() => {
-    const check = () => { if (scrollStore.getState().p >= 0.9) setBooted(true); };
+    const check = () => { if (scrollStore.getState().p >= 0.8) setBooted(true); };
     check();
     return scrollStore.subscribe(check);
   }, []);
@@ -34,14 +34,14 @@ export default function JarvisHUD() {
         <OperatorIDPanel target />
       </div>
 
-      <div className="flex flex-col md:flex-row md:items-start md:flex-1">
-        <div className="hud-power md:w-[280px] md:shrink-0 md:self-stretch" style={{ ["--hud-delay" as string]: 0.2 }}>
+      <div className="hud-grid">
+        <div className="hud-power hud-col-left" style={{ ["--hud-delay" as string]: 0 }}>
           <LeftSidebar booted={booted} />
         </div>
-        <div className="hud-power hud-center flex-1 min-w-0" style={{ ["--hud-delay" as string]: 0.05 }}>
+        <div className="hud-power hud-center" style={{ ["--hud-delay" as string]: 0.05 }}>
           <CenterPanel booted={booted} />
         </div>
-        <div className="hud-power md:w-[300px] md:shrink-0 md:self-stretch" style={{ ["--hud-delay" as string]: 0.35 }}>
+        <div className="hud-power hud-col-right" style={{ ["--hud-delay" as string]: 0.06 }}>
           <RightSidebar booted={booted} />
         </div>
       </div>

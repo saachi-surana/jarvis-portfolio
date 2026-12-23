@@ -69,15 +69,15 @@ export default function Panel({
           className="absolute bottom-[-1px] right-[-1px] pointer-events-none"
           style={{
             width: 16, height: 16,
-            borderBottom: "2px solid #00e5ff",
-            borderRight: "2px solid #00e5ff",
+            borderBottom: "2px solid #c084fc",
+            borderRight: "2px solid #c084fc",
           }}
         />
       )}
       {label && (
         <div className="flex items-center gap-[6px] mb-3">
           <span className="panel-status-dot" aria-hidden />
-          <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
+          <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#00b8cc] uppercase">
             {label}
           </h2>
         </div>

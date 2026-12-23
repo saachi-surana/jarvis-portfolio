@@ -88,7 +88,7 @@ stay as-is unless Saachi asks.
 
 ## Current Step
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
-Step 0 iPhone fixes DONE. Chunk 3 DONE (dive default; ?transition=rings|charge dev-only).
+Step 0 iPhone fixes DONE. Chunk 3 DONE (dive only; Saachi picked it Dec 23, rings/charge prototypes deleted).
 Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Chunk 7 DONE (39/40 skipped, need accounts). Chunk 8 DONE (44, 46, 47; 45 sound + 48 /now skipped). Polish pass DONE. Left: 27 real devices, 33/35/36 (need keys), 39/40 (accounts), 41 /resume (needs PDF), 45, 48. See QUESTIONS.md. Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
@@ -211,13 +211,16 @@ scrolling HTML, camera driven by scroll progress.
 - OperatorOverlay: slides up from bottom of CenterPanel; triggered by ArcReactor "// OPERATOR" button OR "about" keyword in chat; ESC/click-outside closes
 - Projects: 9 entries (01–09) in lib/projects.ts; rules in lib/projectRules.ts; responses in components/chat/responses.ts
 - Right sidebar order: OperatorID → Projects → Experience → Vitals → Network
-- Left sidebar order: Clock → About → Skills → Location → Operator → Diagnostics → Voice → Atmospheric
+- Column widths live in `.hud-grid` (globals.css): content is wider than the center by request (Dec 23); phones show projects + experience first
+- Left sidebar order: About → Skills → Clock → Location → Operator → Diagnostics → Voice → Atmospheric
 - ROUTING: SINGLE URL. "/" = SplashSection (100vh) stacked above JarvisHUD (100vh, skipBoot). /hud redirects to "/" (307).
 - JarvisHUD root: `relative isolate transform-gpu` (containing block for fixed overlays — on phones that makes `fixed` relative to the multi-screen HUD). ProjectOverlay and the contact toast are therefore portaled to document.body. ProjectOverlay pushes a history entry on open (back gesture closes it; all close paths call history.back(), popstate closes; state is spread from history.state so Next's router keeps working); sticky [×] CLOSE (44px), bottom label hides [ESC] on hover:none devices. SplashIdentity hides itself once scrollY > 0.5×innerHeight (on iOS the 100vh splash is taller than innerHeight, so a strip of it stayed above the HUD).
 - SplashSection.runSequence: scroll-locked exit sequence; overlay reactor lands on HUD reactor via measured reactorCenter/reactorHeight from mouseZoneStore; tunables Z_RATIO, EXIT_MS. (To be replaced in Chunk 3.)
 - ArcReactor props: fullScreen (camera z=8.5, bloom 3.0, 3000 particles, nav disabled), paused (frameloop never), transparent (alpha canvas, no Vignette), spinningUp
 - Zone-based tilt: tiltMult = zone!=="IDLE" ? 0.42 : 0.28; mouseZoneStore IDLE_RADIUS=200px, atan2 zones, 400ms debounce
 - TopBar "// HOME" + Escape → smooth scroll to top. BottomBar "// RESTART" (md+ only) → scroll to top.
+
+- DEC 23 ADDITIONS: ScrollIndicator = clickable "SCROLL TO ENTER" plate with a progress line (bottom right on phones). HUD reveal = `.hud-power`/`.hud-item` CSS driven by an eased --hud-on (HudStage); don't add time-based framer reveals to the sidebars, they fought the scroll fade. CircuitCursor + lib/circuitField.ts = cursor circuit traces (route to the reactor on the splash, dimmed over text). /projects/[slug] = full-screen ProjectPageBody + ProjectDial.
 
 (Update "Current Step" and the checklist every time you finish a step so context can be restored.)
 

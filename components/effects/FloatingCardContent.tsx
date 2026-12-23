@@ -6,9 +6,9 @@ import { PROJECTS } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import ProjectOverlay from "@/components/panels/ProjectOverlay";
 
-const LABEL = { fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", letterSpacing: "0.18em", color: "#00b8cc", textTransform: "uppercase" as const, marginBottom: 2 };
+const LABEL = { fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", letterSpacing: "0.18em", color: "#00b8cc", textTransform: "uppercase" as const, marginBottom: 2 };
 const VALUE = { fontFamily: "'Rajdhani', sans-serif", fontSize: "0.85rem", color: "#ffffff", letterSpacing: "0.08em" };
-const SECTION = { fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", letterSpacing: "0.22em", color: "rgba(0,229,255,0.5)", textTransform: "uppercase" as const, marginBottom: 8 };
+const SECTION = { fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", letterSpacing: "0.22em", color: "rgba(0,229,255,0.5)", textTransform: "uppercase" as const, marginBottom: 8 };
 
 export function IdentityContent() {
   return (
@@ -16,7 +16,7 @@ export function IdentityContent() {
       <div style={SECTION}>// IDENTITY</div>
       <div>
         <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.85rem", color: "#00e5ff", letterSpacing: "0.1em", marginBottom: 2 }}>SAACHI SURANA</div>
-        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", color: "rgba(0,229,255,0.6)", letterSpacing: "0.18em" }}>STUDENT // DEVELOPER</div>
+        <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", color: "rgba(0,229,255,0.6)", letterSpacing: "0.18em" }}>STUDENT // DEVELOPER</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {[
@@ -55,7 +55,7 @@ export function ProjectsContent() {
               borderBottom: "1px solid rgba(0,229,255,0.07)",
             }}
           >
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", color: "#00b8cc" }}>{p.id}</span>
+            <span style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", color: "#00b8cc" }}>{p.id}</span>
             <span style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: "0.8rem", color: "#e2e8f0", letterSpacing: "0.06em" }}>{p.name}</span>
           </button>
         ))}
@@ -82,8 +82,8 @@ export function ExperienceContent() {
       {ENTRIES.map((e, i) => (
         <div key={i} style={{ borderBottom: "1px solid rgba(0,229,255,0.07)", paddingBottom: 8 }}>
           <div style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: "0.82rem", color: "#ffffff", letterSpacing: "0.06em" }}>{e.role}</div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", color: "#00e5ff", letterSpacing: "0.14em", marginTop: 2 }}>{e.company}</div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.45rem", color: "#64748b", letterSpacing: "0.1em", marginTop: 2 }}>{e.date}</div>
+          <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", color: "#00e5ff", letterSpacing: "0.14em", marginTop: 2 }}>{e.company}</div>
+          <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.45rem", color: "#64748b", letterSpacing: "0.1em", marginTop: 2 }}>{e.date}</div>
         </div>
       ))}
     </div>
@@ -104,7 +104,7 @@ export function ContactContent() {
         <a key={label} href={href} target="_blank" rel="noopener noreferrer"
           style={{ display: "block", textDecoration: "none", borderBottom: "1px solid rgba(0,229,255,0.07)", paddingBottom: 8 }}>
           <div style={LABEL}>{label}</div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.55rem", color: "#00e5ff", letterSpacing: "0.1em", transition: "color 0.2s" }}
+          <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.55rem", color: "#00e5ff", letterSpacing: "0.1em", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.color = "#ffffff")}
             onMouseLeave={e => (e.currentTarget.style.color = "#00e5ff")}
           >{value}</div>

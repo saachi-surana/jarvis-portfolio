@@ -54,7 +54,7 @@
   /* Typography */
   --font-display: 'Orbitron', monospace;
   --font-ui:      'Rajdhani', sans-serif;
-  --font-mono:    'Space Mono', monospace;
+  --font-mono:     var(--font-space-mono), monospace;
 
   --text-hero:    clamp(3rem, 8vw, 7rem);
   --text-section: clamp(0.6rem, 1vw, 0.75rem);
@@ -72,6 +72,8 @@
 html {
   height: 100%;
 }
+/* Large monitors: everything rem-sized (text, spacing) steps up. */
+@media (min-width: 1800px) { html { font-size: 18.5px; } }
 
 /* Lenis (desktop smooth scroll) */
 html.lenis, html.lenis body { height: auto; }
@@ -187,20 +189,20 @@ body::after {
 .chat-section {
   min-height: 0;
   overflow: hidden;
-  height: 240px;
+  height: 340px;
   flex-shrink: 0;
 }
 
 @media (min-width: 768px) {
   .reactor-section {
     height: auto;
-    flex: 58 1 0%;
+    flex: 50 1 0%;
     flex-shrink: 1;
   }
 
   .chat-section {
     height: auto;
-    flex: 42 1 0%;
+    flex: 50 1 0%;
     flex-shrink: 1;
   }
 }
@@ -307,16 +309,43 @@ body::after {
   pointer-events: none;
 }
 
-/* HUD power-on: each block fades/settles in as --hud-on (set on #hud) passes
-   its --hud-delay. 1 when no transition is running. */
-.hud-power {
-  --on: clamp(0, calc((var(--hud-on, 1) - var(--hud-delay, 0)) / 0.5), 1);
+/* HUD power-on: blocks (.hud-power) and the panels in them (.hud-item) fade and
+   settle in as --hud-on (set on #hud) passes their --hud-delay (max 0.5). The
+   window is wide and eased (smoothstep), so neighbours overlap into one wave. */
+.hud-power, .hud-item {
+  --x: clamp(0, calc((var(--hud-on, 1) - var(--hud-delay, 0)) / 0.5), 1);
+  --on: calc(var(--x) * var(--x) * (3 - 2 * var(--x)));
   opacity: var(--on);
-  transform: translate3d(0, calc((1 - var(--on)) * 14px), 0);
+  transform: translate3d(0, calc((1 - var(--on)) * 20px), 0);
 }
-#hud[data-on="1"] .hud-power { transform: none; }
+.hud-power { transform: none; }
+#hud[data-on="1"] .hud-item { transform: none; }
+
+/* HUD columns: content first, reactor/chat narrower.
+   Phones: one column, projects and experience right after the name card.
+   Tablet/small laptop: reactor + chat on the left (sticky), all content in one
+   wide column. >=1280px: about/skills | reactor + chat | projects/experience. */
+.hud-grid { display: flex; flex-direction: column; flex: 1; }
+.hud-grid > * { min-width: 0; }
+.hud-col-right { order: 1; }
+.hud-center { order: 2; }
+.hud-col-left { order: 3; }
 @media (min-width: 768px) {
-  .hud-center { position: sticky; top: 52px; height: calc(100svh - 52px); }
+  .hud-grid {
+    display: grid; grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas: "center right" "center left";
+  }
+  .hud-col-left { grid-area: left; }
+  .hud-col-right { grid-area: right; }
+  .hud-center { grid-area: center; position: sticky; top: 52px; height: calc(100svh - 52px); }
+}
+@media (min-width: 1280px) {
+  .hud-grid {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 29fr) minmax(0, 30fr) minmax(0, 41fr);
+    grid-template-areas: "left center right";
+  }
 }
 
 /* Boot overlay: fills the visible (small) viewport. On phones the group is
@@ -351,7 +380,7 @@ body::after {
 .skip-link {
   position: fixed; left: 12px; top: 12px; z-index: 2147483600;
   padding: 10px 14px; background: #000; color: #00e5ff;
-  border: 1px solid #00e5ff; font-family: var(--font-mono); font-size: 0.75rem;
+  border: 1px solid #00e5ff; font-family: var(--font-space-mono), monospace; font-size: 0.75rem;
   letter-spacing: 0.15em; text-transform: uppercase;
   transform: translateY(-200%);
 }
@@ -385,3 +414,59 @@ body::after {
   .glitch-hover:hover .glitch-text,
   .glitch-hover:focus-visible .glitch-text { animation: none; }
 }
+
+/* Splash scroll cue (components/effects/ScrollIndicator.tsx) */
+.scroll-cue {
+  position: absolute; z-index: 10; overflow: hidden;
+  right: 1.25rem;
+  bottom: calc(var(--toolbar-gap) + max(1.75rem, calc(env(safe-area-inset-bottom) + 1.25rem)));
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 44px; padding: 0 14px;
+  background: rgba(2, 8, 8, 0.88); border: 1px solid #00e5ff; color: #fff;
+  font-family: var(--font-space-mono), monospace; font-size: 0.75rem; letter-spacing: 0.2em;
+  text-transform: uppercase; white-space: nowrap;
+  opacity: 0; transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s;
+  animation: cue-glow 2.2s ease-in-out infinite;
+}
+.scroll-cue[data-visible="1"] { opacity: var(--cue-o, 1); pointer-events: auto; }
+.scroll-cue[data-visible="1"][data-moving="1"] { transition: none; }
+.scroll-cue:hover { background: rgba(0, 40, 46, 0.92); }
+.scroll-cue-moving, .scroll-cue[data-moving="1"] .scroll-cue-idle { display: none; }
+.scroll-cue[data-moving="1"] .scroll-cue-moving { display: inline; }
+@media (min-width: 640px) {
+  .scroll-cue {
+    left: 50%; right: auto; bottom: calc(var(--toolbar-gap) + 24px);
+    width: 290px; margin-left: -145px; min-height: 52px; font-size: 0.9rem;
+  }
+}
+.scroll-cue-chevrons { display: flex; flex-direction: column; gap: 1px; }
+.scroll-cue-chevrons i {
+  width: 9px; height: 9px; margin-top: -4px;
+  border-right: 2px solid #00e5ff; border-bottom: 2px solid #00e5ff;
+  transform: rotate(45deg); animation: cue-chevron 1.4s linear infinite;
+}
+.scroll-cue-chevrons i:nth-child(2) { animation-delay: 0.18s; }
+.scroll-cue-chevrons i:nth-child(3) { animation-delay: 0.36s; border-color: #c084fc; }
+.scroll-cue-charge {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: #c084fc;
+  transform-origin: left; transform: scaleX(var(--cue-p, 0));
+}
+@keyframes cue-chevron { 0%, 70%, 100% { opacity: 0.2; } 25% { opacity: 1; } }
+@keyframes cue-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,229,255,0.25); }
+  50%      { box-shadow: 0 0 22px rgba(0,229,255,0.7), 0 0 60px rgba(0,229,255,0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue, .scroll-cue-chevrons i { animation: none; }
+}
+
+/* Interactive circuit field: above the HUD (z-10), under the splash (z-40). */
+.circuit-cursor {
+  position: fixed; inset: 0; z-index: 20; width: 100%; height: 100%;
+  pointer-events: none; mix-blend-mode: screen;
+}
+
+/* Project page dial */
+.dial-ring { transform-origin: 200px 200px; animation: dial-spin 60s linear infinite; }
+@keyframes dial-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dial-ring { animation: none; } }

@@ -23,21 +23,21 @@ export default function AtmosphericPanel({ shouldAnimate = true }: AtmosphericPa
           key={wx ? "live" : "hud"}
           value={toPct(inHg)}
           label="BARO PRESSURE"
-          size={104}
+          size={116}
           color="cyan"
           unit="%"
           shouldAnimate={shouldAnimate}
         />
         <div className="flex items-baseline gap-2 mt-1">
-          <span className="font-mono text-[1.1rem] tracking-[0.04em] text-[#00e5ff] tabular-nums">
+          <span className="font-mono text-[1.4rem] tracking-[0.04em] text-[#00e5ff] tabular-nums">
             {inHg.toFixed(2)}
           </span>
-          <span className="font-mono text-[0.62rem] tracking-[0.15em] text-[#64748b] uppercase">
+          <span className="font-mono text-[0.8rem] tracking-[0.15em] text-[#94a3b8] uppercase">
             inHg
           </span>
         </div>
         {wx && (
-          <p className="font-mono text-[0.55rem] tracking-[0.15em] text-[#64748b] uppercase">
+          <p className="font-mono text-[0.8rem] tracking-[0.15em] text-[#94a3b8] uppercase">
             LIVE // SEATTLE // OPEN-METEO
           </p>
         )}

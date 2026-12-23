@@ -74,7 +74,7 @@ export default function ContactButton() {
         type="button"
         onClick={copy}
         aria-label={`Copy email address ${CONTACT_EMAIL}`}
-        className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-[#00e5ff] px-2 py-1 transition-colors duration-150 hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+        className="font-mono text-[0.85rem] tracking-[0.06em] sm:tracking-[0.2em] whitespace-nowrap uppercase text-[#00e5ff] px-2 py-1 transition-colors duration-150 hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
         style={{ border: "1px solid rgba(0,229,255,0.35)", background: "transparent" }}
       >
         // CONTACT
@@ -94,14 +94,14 @@ export default function ContactButton() {
               style={{ border: "1px solid rgba(0,229,255,0.45)", boxShadow: "0 0 12px rgba(0,229,255,0.25)" }}
             >
               <span aria-hidden className="absolute top-[-1px] left-[-1px] w-3 h-3" style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }} />
-              <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00e5ff] uppercase">
+              <p className="font-mono text-[0.85rem] tracking-[0.2em] text-[#00e5ff] uppercase">
                 {toast === "copied" ? "// EMAIL COPIED" : "// COPY UNAVAILABLE"}
               </p>
-              <p className="font-ui font-semibold text-[0.95rem] text-white mt-1 select-all">{CONTACT_EMAIL}</p>
+              <p className="font-ui font-semibold text-[1.2rem] text-white mt-1 select-all">{CONTACT_EMAIL}</p>
               <div className="flex items-center justify-between gap-4 mt-2">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-[#00b8cc] hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+                  className="font-mono text-[0.8rem] tracking-[0.18em] uppercase text-[#00b8cc] hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
                   style={{ textDecoration: "underline", textDecorationColor: "rgba(0,229,255,0.35)" }}
                 >
                   OPEN MAIL APP
@@ -110,7 +110,7 @@ export default function ContactButton() {
                   type="button"
                   onClick={close}
                   aria-label="Dismiss"
-                  className="font-mono text-[0.6rem] tracking-[0.18em] uppercase text-[#64748b] hover:text-[#00e5ff] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+                  className="font-mono text-[0.8rem] tracking-[0.18em] uppercase text-[#94a3b8] hover:text-[#00e5ff] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
                 >
                   [ESC]
                 </button>

@@ -22,14 +22,14 @@ export default function SkillsPanel(_props: SkillsPanelProps) {
       <div className="flex flex-col gap-3">
         {GROUPS.map((g) => (
           <div key={g.label}>
-            <p className="font-mono text-[0.65rem] tracking-[0.18em] text-[#00b8cc] uppercase mb-[6px]">
+            <p className="font-mono text-[0.85rem] tracking-[0.18em] text-[#00b8cc] uppercase mb-[6px]">
               {g.label}
             </p>
             <ul className="flex flex-wrap gap-1.5">
               {g.items.map((item) => (
                 <li
                   key={item}
-                  className="font-ui font-medium text-[0.85rem] leading-none tracking-[0.03em] text-[#e2e8f0] px-2 py-[5px]"
+                  className="font-ui font-medium text-[1.15rem] leading-none tracking-[0.03em] text-[#e2e8f0] px-2 py-[5px]"
                   style={{ border: "1px solid rgba(0,229,255,0.22)", background: "rgba(0,229,255,0.03)" }}
                 >
                   {item}

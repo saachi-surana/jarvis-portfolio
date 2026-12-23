@@ -34,8 +34,8 @@ export default function TopBar() {
           {/* HOME — far left, very muted */}
           <button
             onClick={goHome}
-            className="font-mono tracking-[0.2em] uppercase text-[#2d3748] hover:text-[#475569] transition-colors duration-200 shrink-0"
-            style={{ fontSize: "0.55rem", background: "transparent", border: "none", cursor: "pointer", padding: 0 }}
+            className="font-mono tracking-[0.06em] sm:tracking-[0.2em] uppercase text-[#94a3b8] hover:text-[#00e5ff] transition-colors duration-200 shrink-0"
+            style={{ fontSize: "0.8rem", background: "transparent", border: "none", cursor: "pointer", padding: 0 }}
           >
             // HOME
           </button>
@@ -43,16 +43,16 @@ export default function TopBar() {
           <div className="flex flex-col gap-[2px]">
             <GlitchTitle
               text="J.A.R.V.I.S"
-              className="font-display text-xs tracking-[0.2em] text-[#00e5ff] uppercase leading-none"
+              className="font-display text-[0.95rem] tracking-[0.08em] sm:text-[1.05rem] sm:tracking-[0.2em] text-[#00e5ff] uppercase leading-none"
             />
             <span
-              className="font-mono uppercase hidden md:block whitespace-nowrap"
-              style={{ fontSize: "0.5rem", letterSpacing: "0.3em", color: "rgba(0,229,255,0.4)", lineHeight: 1 }}
+              className="font-mono uppercase hidden lg:block whitespace-nowrap"
+              style={{ fontSize: "0.75rem", letterSpacing: "0.06em", color: "rgba(0,229,255,0.7)", lineHeight: 1 }}
             >
               JUST A RATHER VERY INTELLIGENT SYSTEM
             </span>
           </div>
-          <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase hidden lg:inline whitespace-nowrap">
+          <span className="font-mono text-[0.85rem] text-[#94a3b8] tracking-[0.2em] uppercase hidden xl:inline whitespace-nowrap">
             // INTERFACE v7.3.1
           </span>
         </div>
@@ -61,18 +61,18 @@ export default function TopBar() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("jarvis:palette"))}
-            className="hidden md:inline-flex items-center font-mono text-[0.65rem] tracking-[0.2em] uppercase text-[#94a3b8] hover:text-[#00e5ff] px-2 min-h-[32px] whitespace-nowrap"
+            className="hidden md:inline-flex items-center font-mono text-[0.85rem] tracking-[0.2em] uppercase text-[#94a3b8] hover:text-[#00e5ff] px-2 min-h-[32px] whitespace-nowrap"
             aria-label="Open command palette (Command K)"
           >
             // CMD <span className="ml-1 text-[#00b8cc]">&#8984;K</span>
           </button>
           <ContactButton />
-          <span className="font-mono text-[0.65rem] text-[#475569] tracking-[0.2em] uppercase hidden lg:inline">
+          <span className="font-mono text-[0.85rem] text-[#94a3b8] tracking-[0.2em] uppercase hidden xl:inline">
             // SYSTEM ONLINE
           </span>
-          <span className="inline-flex items-center gap-1.5">
+          <span className="hidden sm:inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#00e5ff] animate-pulse" />
-            <span className="font-mono text-[0.65rem] text-[#00e5ff] tracking-[0.2em] uppercase">
+            <span className="hidden sm:inline font-mono text-[0.85rem] text-[#00e5ff] tracking-[0.2em] uppercase">
               ACTIVE
             </span>
           </span>

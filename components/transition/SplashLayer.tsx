@@ -4,8 +4,8 @@ import { useCallback, useRef, useState } from "react";
 import BootSequence from "@/components/effects/BootSequence";
 import ScrollIndicator from "@/components/effects/ScrollIndicator";
 import SplashIdentity from "@/components/layout/SplashIdentity";
+import { remap } from "@/lib/transitionCurves";
 import { useTransitionPose } from "@/lib/useTransitionPose";
-import { useHoldToCharge } from "@/lib/useHoldToCharge";
 
 // Fixed splash HTML over the canvas: boot overlay, OPERATOR_ID card, scroll
 // cue and the swap flash. The card flies into the HUD's OPERATOR_ID panel
@@ -13,9 +13,8 @@ import { useHoldToCharge } from "@/lib/useHoldToCharge";
 export default function SplashLayer() {
   const [booted, setBooted] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
-  const cueRef = useRef<HTMLDivElement>(null);
+  const cueRef = useRef<HTMLButtonElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
-  useHoldToCharge();
 
   const onBoot = useCallback(() => {
     setBooted(true);
@@ -23,9 +22,17 @@ export default function SplashLayer() {
     window.dispatchEvent(new Event("jarvis:booted"));
   }, []);
 
-  useTransitionPose((ps) => {
+  useTransitionPose((ps, st) => {
     if (flashRef.current) flashRef.current.style.opacity = String(ps.flash);
-    if (cueRef.current) cueRef.current.style.opacity = String(ps.splashUi);
+    const cue = cueRef.current;
+    if (cue) {
+      // Stays up through the dive so nobody stops halfway; gone by the swap.
+      const o = 1 - remap(st.p, 0.4, 0.54);
+      cue.style.setProperty("--cue-o", o.toFixed(3));
+      cue.style.setProperty("--cue-p", remap(st.p, 0, 0.54).toFixed(3));
+      cue.dataset.moving = st.p > 0.03 ? "1" : "0";
+      cue.style.visibility = o <= 0 ? "hidden" : "";
+    }
     const card = cardRef.current;
     if (!card) return;
     const t = ps.card;
@@ -57,9 +64,7 @@ export default function SplashLayer() {
   return (
     <div className="fixed inset-0 z-40 pointer-events-none">
       <div ref={flashRef} aria-hidden className="splash-flash absolute inset-0" style={{ opacity: 0 }} />
-      <div ref={cueRef}>
-        <ScrollIndicator visible={booted} />
-      </div>
+      <ScrollIndicator ref={cueRef} visible={booted} />
       <BootSequence onComplete={onBoot} />
       <SplashIdentity ref={cardRef} />
     </div>

@@ -65,7 +65,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={SPRING}
-        className="absolute top-0 right-0 h-full w-full sm:w-[400px] overflow-y-auto"
+        className="absolute top-0 right-0 h-full w-full sm:w-[min(600px,80vw)] overflow-y-auto"
         style={{
           background: "#070d0d",
           borderLeft: "1px solid rgba(0,229,255,0.4)",
@@ -90,7 +90,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
             type="button"
             onClick={requestClose}
             aria-label="Close project details"
-            className="min-w-[44px] min-h-[44px] px-3 font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[#00e5ff] bg-[#070d0d] hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
+            className="min-w-[44px] min-h-[44px] px-3 font-mono text-[0.8rem] tracking-[0.2em] uppercase text-[#00e5ff] bg-[#070d0d] hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
             style={{ border: "1px solid rgba(0,229,255,0.35)" }}
           >
             [&times;] CLOSE
@@ -107,7 +107,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
           {/* Close hint */}
           <button
             onClick={requestClose}
-            className="min-h-[44px] font-mono text-[0.58rem] tracking-[0.2em] text-[#475569] uppercase hover:text-[#94a3b8] transition-colors duration-150 text-left"
+            className="min-h-[44px] font-mono text-[0.8rem] tracking-[0.2em] text-[#94a3b8] uppercase hover:text-[#94a3b8] transition-colors duration-150 text-left"
           >
             <span className="[@media(hover:none)]:hidden">[ESC] </span>CLOSE
           </button>

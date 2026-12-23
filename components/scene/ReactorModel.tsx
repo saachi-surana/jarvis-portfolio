@@ -66,7 +66,7 @@ const ReactorModel = forwardRef<THREE.Group, Props>(function ReactorModel(
         <CasingRing />
         <TickMarks />
         <RadarSweep />
-        {labels !== "none" && <DataLabels hideAllOnMobile={labels === "splash"} />}
+        {labels === "splash" && <DataLabels />}
         {RINGS.map((spec, i) => (
           <group key={spec.sectionId} ref={(g) => { refs.rings.current[i] = g; }}>
             <Ring {...spec} mode={mode}

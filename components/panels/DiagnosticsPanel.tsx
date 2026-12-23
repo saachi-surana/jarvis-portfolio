@@ -41,13 +41,13 @@ export default function DiagnosticsPanel({ shouldAnimate = true }: DiagnosticsPa
             label={g.label}
             sublabel={g.sub}
             color={g.color}
-            size={86}
+            size={104}
             shouldAnimate={shouldAnimate}
           />
         ))}
       </div>
       {gh && (
-        <p className="font-mono text-[0.55rem] tracking-[0.15em] text-[#64748b] uppercase mt-3 text-right">
+        <p className="font-mono text-[0.8rem] tracking-[0.15em] text-[#94a3b8] uppercase mt-3 text-right">
           LIVE // GITHUB.COM/SAACHI-SURANA
         </p>
       )}

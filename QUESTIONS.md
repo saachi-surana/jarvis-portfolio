@@ -1,7 +1,6 @@
 # QUESTIONS — decisions taken with a default while you were away
 
-1. **SCROLL cue on phones** — hidden below 640px because it overlapped the reactor. Default: no
-   scroll cue on phones. Want a small one under the name card instead?
+1. **SCROLL cue on phones** — RESOLVED Dec 23: a SCROLL button sits beside the name on phones.
 
 2. **Project categories for the dial filters** — default mapping: ML / AI = JARVIS, StudySync,
    Stellar Classification, FlexNet, Bin Sentinel; SYSTEMS = Snip, TrafficOp; FULL-STACK = Query,

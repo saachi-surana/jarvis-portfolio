@@ -38,16 +38,16 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
 
         <div className="px-6 pt-5 pb-6">
           <div className="flex items-center justify-between mb-5">
-            <h2 className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
+            <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#00b8cc] uppercase">
               // OPERATOR_PROFILE
             </h2>
             <button onClick={onClose}
-              className="font-mono text-[0.6rem] tracking-[0.15em] text-[#475569] hover:text-[#00e5ff] uppercase transition-colors duration-150">
+              className="font-mono text-[0.8rem] tracking-[0.15em] text-[#94a3b8] hover:text-[#00e5ff] uppercase transition-colors duration-150">
               [ESC]
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0 mb-5">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-0 mb-5">
             <OverlayDataRow label="OPERATOR_ID" value="SAACHI SURANA"               valueColor="white" />
             <OverlayDataRow label="DEGREE"      value="B.S. CS & DATA SCIENCE"      valueColor="white" />
             <OverlayDataRow label="MINOR"       value="ENTREPRENEURSHIP"            valueColor="white" />
@@ -62,7 +62,7 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
             <OverlayLinkRow label="GITHUB"           display="saachi-surana"                 href="https://github.com/saachi-surana" external />
           </div>
 
-          <p className="font-ui text-[0.82rem] text-[#475569] leading-relaxed tracking-[0.02em]">
+          <p className="font-ui text-[1.1rem] text-[#e2e8f0] leading-relaxed tracking-[0.02em]">
             Computer Science and Data Science student at UW Seattle. Building AI systems,
             local inference pipelines, and things that feel alive.
           </p>

@@ -5,6 +5,7 @@ import HudStage from "@/components/transition/HudStage";
 import JarvisHUD from "@/components/layout/JarvisHUD";
 import PersonJsonLd from "@/components/seo/PersonJsonLd";
 import CommandPalette from "@/components/command/CommandPalette";
+import CircuitCursor from "@/components/effects/CircuitCursor";
 import EasterEggs from "@/components/command/EasterEggs";
 
 // One route, one persistent canvas (SceneLayer, fixed behind everything) and
@@ -17,6 +18,7 @@ export default function Page() {
       <PersonJsonLd />
       <a href="#hud" className="skip-link">Skip to the portfolio HUD</a>
       <SceneLayer />
+      <CircuitCursor />
       <ScrollDriver />
       <SplashLayer />
       <CommandPalette />

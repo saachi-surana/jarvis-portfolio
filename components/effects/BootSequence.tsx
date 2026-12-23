@@ -44,7 +44,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
 
           {showTitle && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 0.9 }} transition={{ delay: 0.5, duration: 0.6 }}
-              className="font-mono text-[0.65rem] tracking-[0.28em] text-[#00b8cc] uppercase mt-3 px-4 text-center">
+              className="font-mono text-[0.85rem] tracking-[0.28em] text-[#00b8cc] uppercase mt-3 px-4 text-center">
               JUST A RATHER VERY INTELLIGENT SYSTEM
             </motion.p>
           )}
@@ -61,7 +61,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
               {(phase === "typing1" || phase === "typing2" || phase === "fade") && (
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: phase === "typing1" ? 1 : 0.4 }}
                   transition={{ duration: 0.2 }}
-                  className="font-mono text-[0.72rem] tracking-[0.18em] text-[#00b8cc] uppercase">
+                  className="font-mono text-[0.9rem] tracking-[0.18em] text-[#00b8cc] uppercase">
                   {line1}{phase === "typing1" && <span className="animate-pulse text-[#00e5ff]">_</span>}
                 </motion.p>
               )}
@@ -69,7 +69,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
             <div className="h-5 flex items-center">
               {(phase === "typing2" || phase === "fade") && (
                 <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.15 }}
-                  className="font-mono text-[0.72rem] tracking-[0.18em] text-[#00e5ff] uppercase">
+                  className="font-mono text-[0.9rem] tracking-[0.18em] text-[#00e5ff] uppercase">
                   {line2}{phase === "typing2" && <span className="animate-pulse text-[#00e5ff]">_</span>}
                 </motion.p>
               )}

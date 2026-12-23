@@ -1,68 +1,38 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { forwardRef } from "react";
+import { scrollToHud } from "@/lib/scrollProgress";
 
-export default function ScrollIndicator({ visible }: { visible: boolean }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: visible ? 1 : 0 }}
-      transition={{ duration: 0.6 }}
-      // Phones: no room beside the reactor (it spans ~84% of the width), so hidden.
-      className="hidden sm:flex"
-      style={{
-        position: "fixed",
-        right: 40,
-        top: "50%",
-        transform: "translateY(-50%)",
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 12,
-        pointerEvents: "none",
-        zIndex: 10,
-      }}
-    >
-      {/* "SCROLL" rotated to read upward, sitting left of the line */}
-      <span
-        style={{
-          fontFamily: "'Space Mono', monospace",
-          fontSize: "0.6rem",
-          letterSpacing: "0.2em",
-          color: "rgba(0,229,255,0.7)",
-          textTransform: "uppercase",
-          userSelect: "none",
-          transform: "rotate(-90deg)",
-          whiteSpace: "nowrap",
-        }}
+// Splash call to action. A docked HUD plate: ≥640px at the bottom center under
+// the reactor, phones at the bottom right beside the name. Clicking or tapping
+// it plays the whole transition. SplashLayer writes --cue-p (0..1, the charge
+// line) and data-moving (swaps the text once scrolling starts).
+const ScrollIndicator = forwardRef<HTMLButtonElement, { visible: boolean }>(
+  function ScrollIndicator({ visible }, ref) {
+    return (
+      <button
+        ref={ref}
+        type="button"
+        onClick={() => scrollToHud(true, 2.6)}
+        className="scroll-cue"
+        data-visible={visible ? "1" : "0"}
+        tabIndex={visible ? 0 : -1}
+        aria-label="Scroll down to enter the portfolio"
       >
-        SCROLL
-      </span>
+        <span className="scroll-cue-idle">
+          Scroll<span className="hidden sm:inline"> to enter</span>
+        </span>
+        <span className="scroll-cue-moving" aria-hidden>
+          Keep<span className="hidden sm:inline"> scrolling</span>
+          <span className="sm:hidden"> going</span>
+        </span>
+        <span className="scroll-cue-chevrons" aria-hidden>
+          <i /><i /><i />
+        </span>
+        <span className="scroll-cue-charge" aria-hidden />
+      </button>
+    );
+  },
+);
 
-      {/* Vertical track + sliding dot */}
-      <div
-        style={{
-          position: "relative",
-          width: 1,
-          height: 80,
-          background: "rgba(0,229,255,0.6)",
-        }}
-      >
-        <motion.div
-          animate={{ y: [0, 72], opacity: [1, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeIn" }}
-          style={{
-            position: "absolute",
-            top: 0,
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: 8,
-            height: 8,
-            borderRadius: "50%",
-            background: "#00e5ff",
-            filter: "drop-shadow(0 0 4px #00e5ff)",
-          }}
-        />
-      </div>
-    </motion.div>
-  );
-}
+export default ScrollIndicator;

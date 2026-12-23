@@ -20,13 +20,13 @@ export default function BarGauge({
   return (
     <div className="flex flex-col gap-[5px]">
       <div className={`flex ${showPercent ? "justify-between" : ""} items-baseline`}>
-        <span className="font-ui font-semibold text-[0.78rem] tracking-[0.1em] text-white uppercase"
+        <span className="font-ui font-semibold text-[1.05rem] tracking-[0.1em] text-white uppercase"
           style={{ textShadow: "0 0 8px rgba(255,255,255,0.08)" }}
         >
           {label}
         </span>
         {showPercent && (
-          <span className="font-mono text-[0.62rem] text-[#00e5ff] tabular-nums">
+          <span className="font-mono text-[0.8rem] text-[#00e5ff] tabular-nums">
             {value}%
           </span>
         )}

@@ -25,6 +25,8 @@ It's behind Vercel Deployment Protection, so you need to be logged in to Vercel 
 - Polish: splash card aligned to the HUD panel grid, new poster, fixed a real phone layout jump
   (canvas default size).
 
+**Update Dec 23:** Saachi picked the dive; rings/charge were removed, so the comparison links below no longer work.
+
 **Comparing the three transitions:** run `npm run dev`, then open
 `http://localhost:3000/` (dive, default), `http://localhost:3000/?transition=rings`, and
 `http://localhost:3000/?transition=charge` (press and hold on the splash, or just scroll).

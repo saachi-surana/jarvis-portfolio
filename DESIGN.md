@@ -22,14 +22,14 @@
 |------|-------|------|------|-------|
 | PRIMARY | `#ffffff` | Rajdhani 600 | ≥0.88rem | Names, values, titles, headings |
 | SECONDARY | `#00e5ff` | Space Mono | any | Active labels, company names, status |
-| LABEL | `#00b8cc` | Space Mono 0.65rem | 0.65rem | Section headers, data row labels |
-| BODY | `#e2e8f0` | Rajdhani 400 | 0.9–0.95rem / lh 1.6 | Bios, descriptions, chat responses |
-| MUTED | `#64748b` | Space Mono | any | Dates, coordinates, metadata |
+| LABEL | `#00b8cc` | Space Mono | 0.8–0.9rem | Section headers, data row labels |
+| BODY | `#e2e8f0` | Rajdhani 400 | 1.05–1.25rem / lh 1.6 | Bios, descriptions, chat responses |
+| MUTED | `#94a3b8` | Space Mono | any | Dates, coordinates, metadata |
 
 **Rules:**
 - NEVER use purple or cyan for readable body text
-- NEVER use `#94a3b8` or `#475569` for readable descriptions — use `#e2e8f0`
-- Nothing readable below 0.85rem
+- `#475569` and `#64748b` are too dim for text. Never use `#94a3b8` for descriptions — use `#e2e8f0`
+- Nothing below 0.8rem on the HUD (0.75rem for the TopBar tagline only). Screens ≥1800px scale all rem sizes up
 - Add `text-shadow: 0 0 8px rgba(255,255,255,0.08)` to white PRIMARY text in key panels
 
 ---
@@ -129,10 +129,11 @@
 
 ## Layout Rules
 
-Three-column HUD dashboard. Fixed viewport height — no page scroll.
+HUD dashboard with one page-wide scroll. Content columns are wider than the reactor column.
 
 ```
-LEFT SIDEBAR (280px) | CENTER (flex-1) | RIGHT SIDEBAR (300px)
+>=1280px: LEFT 29% (about, skills) | CENTER 30% (reactor, chat) | RIGHT 41% (projects, experience)
+768-1279px: CENTER 40% | all content 60%.  Phones: name, projects, experience, reactor/chat, the rest
 ```
 
 Panel structure — every panel uses this pattern:

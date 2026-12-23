@@ -77,7 +77,7 @@ export function Ring({
       {isHovered && (
         <Html position={[radius + 0.2, 0, 0]} portal={portal} zIndexRange={[5, 0]} style={{ pointerEvents: "none", whiteSpace: "nowrap" }}>
           <span style={{
-            fontFamily: "'Space Mono', monospace", fontSize: "0.6rem",
+            fontFamily: "var(--font-space-mono), monospace", fontSize: "0.85rem",
             letterSpacing: "0.18em", color: "#00b8cc", textTransform: "uppercase",
             background: "rgba(0,0,0,0.75)", padding: "2px 6px",
             border: `1px solid ${CYAN_BORDER}`, userSelect: "none",

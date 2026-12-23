@@ -51,14 +51,14 @@ export default function ChatMessage({ message }: ChatMessageProps) {
       className="flex flex-col gap-[3px]"
     >
       <span
-        className="font-mono text-[0.52rem] tracking-[0.25em] uppercase select-none"
-        style={{ color: isJarvis ? "#00e5ff" : "#64748b" }}
+        className="font-mono text-[0.8rem] tracking-[0.25em] uppercase select-none"
+        style={{ color: isJarvis ? "#c084fc" : "#94a3b8" }}
       >
         {isJarvis ? "J.A.R.V.I.S" : "YOU"}
       </span>
 
       <p
-        className="font-ui font-normal text-[0.9rem] leading-[1.6] whitespace-pre-wrap"
+        className="font-ui font-normal text-[1.2rem] leading-[1.6] whitespace-pre-wrap"
         style={{ color: isJarvis ? "#e2e8f0" : "#ffffff" }}
       >
         {segments.map((seg, i) =>
@@ -84,7 +84,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
         {isJarvis && !message.done && (
           <span
             className="animate-pulse inline-block ml-[1px]"
-            style={{ color: "#00e5ff" }}
+            style={{ color: "#c084fc" }}
             aria-hidden
           >
             &#x2588;
