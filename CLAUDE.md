@@ -87,7 +87,12 @@ stay as-is unless Saachi asks.
 ---
 
 ## Current Step
-REVAMP — Chunk 2 DONE and committed on branch `revamp` (pushed to origin; step 8 resume still deferred). Next: Chunk 3 (step 13). Start by prototyping transition directions and asking Saachi which she likes.
+LIVE SITE = burgundy theme on `main` (Dec 23, 2026). The cyan version is kept on `revamp-auto`.
+Colors: see DESIGN.md. HUD stats around the reactor = components/reactor/ReactorReadouts.tsx.
+
+REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).
+Step 0 iPhone fixes DONE. Chunk 3 DONE (dive only; Saachi picked it Dec 23, rings/charge prototypes deleted).
+Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Chunk 7 DONE (39/40 skipped, need accounts). Chunk 8 DONE (44, 46, 47; 45 sound + 48 /now skipped). Polish pass DONE. Left: 27 real devices, 33/35/36 (need keys), 39/40 (accounts), 41 /resume (needs PDF), 45, 48. See QUESTIONS.md. Verify every step with `npx tsx scripts/verify.ts <step>`.
 
 ## Revamp Plan (Dec 2026)
 
@@ -121,14 +126,14 @@ measured HUD reactor, and `transform-gpu` on JarvisHUD to contain fixed
 overlays. It works but is fragile and still causes overlay/layering bugs.
 Target architecture (Option A): one route, ONE fixed canvas behind normal
 scrolling HTML, camera driven by scroll progress.
-- [ ] 13. One persistent canvas via `next/dynamic` with `ssr: false`, `aria-hidden`
-- [ ] 14. Name, headings, projects, experience stay server-rendered HTML outside the canvas component
-- [ ] 15. Static `<img>` poster of the reactor first (counts for LCP), then load Three.js once the hero is visible
-- [ ] 16. GSAP ScrollTrigger maps scroll 0→1 to the new transition (see direction below) and then to a drift/tint change per HUD section. Fully replaces runSequence + overlay crossfade + dual canvases
-- [ ] 17. Lenis on desktop only; sync with `lenis.on('scroll', ScrollTrigger.update)` + GSAP ticker; no scrollerProxy. (Caps at 60fps on Safari; lags with position:fixed on older macOS Safari)
-- [ ] 18. One page-wide scroll — no independently scrolling sidebars
-- [ ] 19. Fix layering bugs seen on the live site (Dec 9): ArcReactorLabels (drei Html: coords/ALT/SEC) render above panels and overlap the Experience card; Experience appears twice (FloatingCard over reactor + right column — verify the FloatingCard removal was actually deployed); footer text wrapping (// RESTART, operator line); duplicate footer clock
-- [ ] 20. One short pinned "panels power on" beat (< ~1 viewport). Pinning is jittery on mobile; `normalizeScroll` breaks long-press on links — keep it minimal
+- [DONE] 13. One persistent canvas via `next/dynamic` with `ssr: false`, `aria-hidden`
+- [DONE] 14. Name, headings, projects, experience stay server-rendered HTML outside the canvas component
+- [DONE] 15. Static `<img>` poster of the reactor first (counts for LCP), then load Three.js once the hero is visible
+- [DONE] 16. GSAP ScrollTrigger maps scroll 0→1 to the new transition (see direction below) and then to a drift/tint change per HUD section. Fully replaces runSequence + overlay crossfade + dual canvases
+- [DONE] 17. Lenis on desktop only; sync with `lenis.on('scroll', ScrollTrigger.update)` + GSAP ticker; no scrollerProxy. (Caps at 60fps on Safari; lags with position:fixed on older macOS Safari)
+- [DONE] 18. One page-wide scroll — no independently scrolling sidebars
+- [DONE] 19. Fix layering bugs seen on the live site (Dec 9): ArcReactorLabels (drei Html: coords/ALT/SEC) render above panels and overlap the Experience card; Experience appears twice (FloatingCard over reactor + right column — verify the FloatingCard removal was actually deployed); footer text wrapping (// RESTART, operator line); duplicate footer clock
+- [DONE] 20. One short pinned "panels power on" beat (< ~1 viewport). Pinning is jittery on mobile; `normalizeScroll` breaks long-press on links — keep it minimal
 - BRANCHES: Chunk 2 + 3 work happens on `revamp` (branched from main after Chunk 1). `dev` holds an older, UNMERGED fake-scroll / Lusion-style experiment (components/effects/FakeScroll.tsx, lib/scrollStore.ts; it also deletes FloatingCard, ChevronHints, mouseZoneStore). Look at it as reference for Chunk 3 (`git show dev:components/effects/FakeScroll.tsx`), but don't merge it and leave dev untouched.
 - DIRECTION FROM SAACHI: the current locked transition only exists because it was the version that didn't break. She does NOT want to keep it. She wants a new transition that's more interactive and even cooler. Not being skippable is not a requirement. Replace it fully; don't try to preserve or patch the old sequence.
 - Transition ideas to prototype and show her (ask which direction she likes before building it out fully):
@@ -142,41 +147,41 @@ scrolling HTML, camera driven by scroll progress.
 - MUST scroll both ways: scrolling up must work at every point and play the transition in reverse, all the way back to the splash. The current version breaks on scroll-up because it's a one-way event (a trigger fires, the page jumps into the HUD, and the HUD wrapper is `md:h-screen md:overflow-hidden` with sidebars that scroll on their own, so wheel events get swallowed instead of scrolling the page). The fix is structural: the transition state is a pure function of scroll position (no triggers, no jumps, no preventDefault), and there's one page-wide scroll (step 18). Test: scroll down and back up repeatedly, fast and slow, with trackpad, mouse wheel, keyboard, and touch.
 
 ### Chunk 4 — Phones, performance, accessibility (build alongside Chunk 3)
-- [ ] 21. Responsive: single stacked column on small screens, `dvh` not `vh`, hide CustomCursor on `(pointer: coarse)`
-- [ ] 22. Selective bloom: threshold 1, glowing materials `toneMapped={false}` pushed above 1, `mipmapBlur`, `multisampling={0}`, short merged effect chain, no AO/DoF
-- [ ] 23. Adaptive quality: R3F `PerformanceMonitor` or drei `AdaptiveDpr`; DPR cap ~1.5 on phones; fewer particles on mobile
-- [ ] 24. Pause rendering when tab hidden or canvas off screen
-- [ ] 25. `prefers-reduced-motion`: scene resolves to final state + plain HUD (also the low-power fallback)
-- [ ] 26. Skip link, semantic headings, visible focus states, better contrast on dim teal labels
+- [DONE] 21. Responsive: single stacked column on small screens, `dvh` not `vh`, hide CustomCursor on `(pointer: coarse)`
+- [DONE] 22. Selective bloom: threshold 1, glowing materials `toneMapped={false}` pushed above 1, `mipmapBlur`, `multisampling={0}`, short merged effect chain, no AO/DoF
+- [DONE] 23. Adaptive quality: R3F `PerformanceMonitor` or drei `AdaptiveDpr`; DPR cap ~1.5 on phones; fewer particles on mobile
+- [DONE] 24. Pause rendering when tab hidden or canvas off screen
+- [DONE] 25. `prefers-reduced-motion`: scene resolves to final state + plain HUD (also the low-power fallback)
+- [DONE] 26. Skip link, semantic headings, visible focus states, better contrast on dim teal labels
 - [ ] 27. Test on real iPhone Safari + Android Chrome via Vercel preview URLs
 
 ### Chunk 5 — Visual upgrades
-- [ ] 28. Particle field flows toward the cursor
-- [ ] 29. Scroll velocity drives ring spin, bloom intensity, slight chromatic aberration
-- [ ] 30. Custom GLSL shader for the energy core
-- [ ] 31. Glitch/scanline reveals on panel edges; hover effects on project cards
+- [DONE] 28. Particle field flows toward the cursor
+- [DONE] 29. Scroll velocity drives ring spin, bloom intensity, slight chromatic aberration
+- [DONE] 30. Custom GLSL shader for the energy core
+- [DONE] 31. Glitch/scanline reveals on panel edges; hover effects on project cards
 
 ### Chunk 6 — Real data in HUD widgets (keep HUD names, add a small real label)
-- [ ] 32. Location + Atmospheric: live Seattle weather/pressure from Open-Meteo (no key)
+- [DONE] 32. Location + Atmospheric: live Seattle weather/pressure from Open-Meteo (no key)
 - [ ] 33. VoicePanel: Spotify now playing; waveform animates while playing
-- [ ] 34. DiagnosticsPanel: GitHub stats (commits this week, PRs, streak, repos)
+- [DONE] 34. DiagnosticsPanel: GitHub stats (commits this week, PRs, streak, repos)
 - [ ] 35. VitalsPanel: WakaTime coding hours or Lighthouse scores
 - [ ] 36. NetworkPanel: visitor's real ping to the API + city from Vercel request headers
-- [ ] 37. OrbitalDisplays (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY): become project category filters (ML, systems, full-stack)
-- [ ] 38. All fetching in cached server route handlers (revalidate) — keys never reach the client
+- [DONE] 37. OrbitalDisplays (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY): become project category filters (ML, systems, full-stack)
+- [DONE] 38. All fetching in cached server route handlers (revalidate) — keys never reach the client
 
 ### Chunk 7 — Infrastructure (later)
 - [ ] 39. Vercel Analytics + Speed Insights
 - [ ] 40. PostHog events: resume clicks, project opens, chat messages
-- [ ] 41. `/resume` route that logs then redirects to the PDF; UTM-tagged links
-- [ ] 42. Sitemap, JSON-LD Person schema, OG image check on LinkedIn, themed 404
-- [ ] 43. Lighthouse in CI
+- [PARTIAL] 41. `/resume` route that logs then redirects to the PDF; UTM-tagged links (UTM helper DONE; /resume deferred until there's a PDF)
+- [DONE] 42. Sitemap, JSON-LD Person schema, OG image check on LinkedIn, themed 404
+- [DONE] 43. Lighthouse in CI
 
 ### Chunk 8 — Extras
-- [ ] 44. ⌘K command palette styled as the JARVIS terminal
+- [DONE] 44. ⌘K command palette styled as the JARVIS terminal
 - [ ] 45. Optional sound, off by default
-- [ ] 46. Easter eggs
-- [ ] 47. Full project pages at `/projects/[slug]` (MDX)
+- [DONE] 46. Easter eggs
+- [DONE] 47. Full project pages at `/projects/[slug]` (built from lib/projects.ts, no MDX)
 - [ ] 48. `/now` page
 
 ---
@@ -192,7 +197,14 @@ scrolling HTML, camera driven by scroll progress.
 - Running `next build` while `next dev` is running overwrites .next and the dev page 404s its chunks — stop dev (or `rm -rf .next`) and restart.
 - Saachi disliked the mouse-zone FloatingCards — don't bring them back.
 
-## Key Architecture Notes (current state, pre-Chunk 3)
+## Key Architecture Notes (post-Chunk 3: some bullets below are historical)
+- CHUNK 3 ARCHITECTURE: app/page.tsx (server) = SceneLayer (one fixed canvas, components/scene/*,
+  poster img under it) + ScrollDriver (ScrollTrigger + Lenis desktop, writes lib/scrollProgress)
+  + SplashLayer (boot, card, cue, flash) + #transition-spacer (150svh) + HudStage(JarvisHUD).
+  Visuals = pose(p) from lib/transitionCurves.ts. Reactor placement: lib/reactorCamera.ts
+  (splashLayout / hudLayout / placementToWorld); HUD slot = [data-reactor-slot] in CenterPanel.
+  Keyboard scroll: lib/keyboardScroll.ts. drei Html must use useCanvasPortal (else lands in body).
+  SplashSection/runSequence/ArcReactor.tsx/SplashCameraFit were deleted.
 - State management: Zustand store at lib/store.ts (reactorMode, pingProjectId, highlightSection, pendingMessage, showAbout)
 - Panel highlight system: Panel.tsx accepts sectionId prop → reads highlightSection from Zustand → pulses glow
 - Ring→section map: outer 5 rings = PROJECTS/GITHUB/ABOUT/SKILLS/CONTACT; inner 5 = JARVIS/STUDYSYNC/NOTION-PLANNER/QUERY/SNIP
@@ -202,13 +214,16 @@ scrolling HTML, camera driven by scroll progress.
 - OperatorOverlay: slides up from bottom of CenterPanel; triggered by ArcReactor "// OPERATOR" button OR "about" keyword in chat; ESC/click-outside closes
 - Projects: 9 entries (01–09) in lib/projects.ts; rules in lib/projectRules.ts; responses in components/chat/responses.ts
 - Right sidebar order: OperatorID → Projects → Experience → Vitals → Network
-- Left sidebar order: Clock → About → Skills → Location → Operator → Diagnostics → Voice → Atmospheric
+- Column widths live in `.hud-grid` (globals.css): content is wider than the center by request (Dec 23); phones show projects + experience first
+- Left sidebar order: About → Skills → Clock → Location → Operator → Diagnostics → Voice → Atmospheric
 - ROUTING: SINGLE URL. "/" = SplashSection (100vh) stacked above JarvisHUD (100vh, skipBoot). /hud redirects to "/" (307).
 - JarvisHUD root: `relative isolate transform-gpu` (containing block for fixed overlays — on phones that makes `fixed` relative to the multi-screen HUD). ProjectOverlay and the contact toast are therefore portaled to document.body. ProjectOverlay pushes a history entry on open (back gesture closes it; all close paths call history.back(), popstate closes; state is spread from history.state so Next's router keeps working); sticky [×] CLOSE (44px), bottom label hides [ESC] on hover:none devices. SplashIdentity hides itself once scrollY > 0.5×innerHeight (on iOS the 100vh splash is taller than innerHeight, so a strip of it stayed above the HUD).
 - SplashSection.runSequence: scroll-locked exit sequence; overlay reactor lands on HUD reactor via measured reactorCenter/reactorHeight from mouseZoneStore; tunables Z_RATIO, EXIT_MS. (To be replaced in Chunk 3.)
 - ArcReactor props: fullScreen (camera z=8.5, bloom 3.0, 3000 particles, nav disabled), paused (frameloop never), transparent (alpha canvas, no Vignette), spinningUp
 - Zone-based tilt: tiltMult = zone!=="IDLE" ? 0.42 : 0.28; mouseZoneStore IDLE_RADIUS=200px, atan2 zones, 400ms debounce
 - TopBar "// HOME" + Escape → smooth scroll to top. BottomBar "// RESTART" (md+ only) → scroll to top.
+
+- DEC 23 ADDITIONS: ScrollIndicator = clickable "SCROLL TO ENTER" plate with a progress line (bottom right on phones). HUD reveal = `.hud-power`/`.hud-item` CSS driven by an eased --hud-on (HudStage); don't add time-based framer reveals to the sidebars, they fought the scroll fade. CircuitCursor + lib/circuitField.ts = cursor circuit traces (route to the reactor on the splash, dimmed over text). /projects/[slug] = full-screen ProjectPageBody + ProjectDial.
 
 (Update "Current Step" and the checklist every time you finish a step so context can be restored.)
 

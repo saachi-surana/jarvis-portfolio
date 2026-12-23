@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 import type { Project } from "@/lib/projects";
 import { SPRING } from "@/lib/animations";
 import ProjectDetails from "./ProjectDetails";
+import ProjectLinks from "./ProjectLinks";
+import { useVisualViewportBox } from "@/lib/useVisualViewportBox";
 
 interface ProjectOverlayProps {
   project: Project;
@@ -15,6 +17,7 @@ interface ProjectOverlayProps {
 const OVERLAY_KEY = "projectOverlay";
 
 export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps) {
+  const vv = useVisualViewportBox();
   // Opening pushes a history entry, so the phone back gesture / back button
   // closes the overlay instead of leaving the site. Every other close path
   // goes through history.back(), and popstate does the actual close. The
@@ -48,7 +51,11 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
   // Portaled to document.body: inside JarvisHUD's transform-gpu, "fixed" is
   // relative to the whole HUD, which on phones is several screens tall.
   return createPortal(
-    <div className="fixed inset-0 z-[2147482000]" onClick={requestClose}>
+    <div
+      className="fixed inset-x-0 z-[2147482000]"
+      style={{ top: vv.top, height: vv.height }}
+      onClick={requestClose}
+    >
       {/* Backdrop */}
       <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.65)" }} />
 
@@ -58,11 +65,11 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={SPRING}
-        className="absolute top-0 right-0 h-full w-full sm:w-[400px] overflow-y-auto"
+        className="absolute top-0 right-0 h-full w-full sm:w-[min(600px,80vw)] overflow-y-auto"
         style={{
-          background: "#070d0d",
-          borderLeft: "1px solid rgba(0,229,255,0.4)",
-          boxShadow: "inset 4px 0 24px rgba(0,229,255,0.03)",
+          background: "#0e0407",
+          borderLeft: "1px solid rgba(184,15,46,0.4)",
+          boxShadow: "inset 4px 0 24px rgba(184,15,46,0.03)",
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -70,17 +77,21 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         <span
           aria-hidden
           className="absolute top-[-1px] left-[-1px] w-3 h-3 pointer-events-none"
-          style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }}
+          style={{ borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e" }}
         />
 
-        {/* Sticky close: stays reachable while the panel scrolls (44px tap target). */}
-        <div className="sticky top-0 z-10 flex justify-end h-0">
+        {/* Sticky close bar: stays reachable while the panel scrolls (44px tap
+            target). A real bar (not a zero-height box) so WebKit keeps it in view. */}
+        <div
+          className="sticky top-0 z-10 flex justify-end px-2 pb-2"
+          style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))", background: "linear-gradient(#0e0407 70%, rgba(14,4,7,0))" }}
+        >
           <button
             type="button"
             onClick={requestClose}
             aria-label="Close project details"
-            className="min-w-[44px] min-h-[44px] px-3 mt-2 mr-2 font-mono text-[0.62rem] tracking-[0.2em] uppercase text-[#00e5ff] bg-[#070d0d] hover:bg-[rgba(0,229,255,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff]"
-            style={{ border: "1px solid rgba(0,229,255,0.35)" }}
+            className="min-w-[44px] min-h-[44px] px-3 font-mono text-[0.8rem] tracking-[0.2em] uppercase text-[#e3264a] bg-[#0e0407] hover:bg-[rgba(184,15,46,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e]"
+            style={{ border: "1px solid rgba(184,15,46,0.35)" }}
           >
             [&times;] CLOSE
           </button>
@@ -88,41 +99,15 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
 
         {/* Content flows naturally: no min height or spacer, so the links sit
             right after the details instead of at the bottom of the screen. */}
-        <div className="flex flex-col gap-5 p-6 pt-16">
+        <div className="flex flex-col gap-5 px-6 pb-6 pt-2">
           <ProjectDetails project={project} />
 
-          {/* Links */}
-          <div className="flex flex-col gap-2">
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between px-4 py-3 font-ui font-semibold text-[0.78rem] tracking-[0.15em] text-[#00e5ff] uppercase transition-colors duration-150 hover:bg-[rgba(0,229,255,0.06)]"
-              style={{ border: "1px solid rgba(0,229,255,0.32)" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span>{project.githubLabel ?? "VIEW ON GITHUB"}</span>
-              <span className="font-mono text-[0.75rem]">&rarr;</span>
-            </a>
-            {project.live && (
-              <a
-                href={project.live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between px-4 py-3 font-ui font-semibold text-[0.78rem] tracking-[0.15em] text-[#00b8cc] uppercase transition-colors duration-150 hover:bg-[rgba(0,229,255,0.04)]"
-                style={{ border: "1px solid rgba(0,229,255,0.18)" }}
-                onClick={(e) => e.stopPropagation()}
-              >
-                <span>LIVE DEPLOYMENT</span>
-                <span className="font-mono text-[0.75rem]">&rarr;</span>
-              </a>
-            )}
-          </div>
+          <ProjectLinks project={project} showPage />
 
           {/* Close hint */}
           <button
             onClick={requestClose}
-            className="min-h-[44px] font-mono text-[0.58rem] tracking-[0.2em] text-[#475569] uppercase hover:text-[#94a3b8] transition-colors duration-150 text-left"
+            className="min-h-[44px] font-mono text-[0.8rem] tracking-[0.2em] text-[#b3a3a7] uppercase hover:text-[#b3a3a7] transition-colors duration-150 text-left"
           >
             <span className="[@media(hover:none)]:hidden">[ESC] </span>CLOSE
           </button>

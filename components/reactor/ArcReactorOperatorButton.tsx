@@ -9,12 +9,12 @@ export default function ArcReactorOperatorButton({ onOpen }: { onOpen: () => voi
       style={{ top: "58%", transform: "translateX(-50%)", background: "transparent", border: "none", padding: "4px 10px" }}
       aria-label="View operator profile"
     >
-      <span className="font-mono text-[0.55rem] tracking-[0.22em] uppercase select-none transition-colors duration-200 group-hover:text-[#00e5ff]"
-        style={{ color: "rgba(0,229,255,0.35)", animation: "operatorPulse 3s ease-in-out infinite" }}>
+      <span className="font-mono text-[0.8rem] tracking-[0.22em] uppercase select-none transition-colors duration-200 group-hover:text-[#e3264a]"
+        style={{ color: "#c2a5ac", animation: "operatorPulse 3s ease-in-out infinite" }}>
         // OPERATOR
       </span>
-      <span className="block w-3 h-px transition-colors duration-200 group-hover:bg-[#00e5ff]"
-        style={{ background: "rgba(0,229,255,0.25)" }} />
+      <span className="block w-3 h-px transition-colors duration-200 group-hover:bg-[#b80f2e]"
+        style={{ background: "rgba(184,15,46,0.25)" }} />
     </button>
   );
 }

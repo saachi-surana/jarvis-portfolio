@@ -8,7 +8,7 @@ interface WaveformProps {
   color?: string;
 }
 
-export default function Waveform({ width = 240, height = 40, color = "#00e5ff" }: WaveformProps) {
+export default function Waveform({ width = 240, height = 40, color = "#b80f2e" }: WaveformProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef    = useRef<number>(0);
   const tRef      = useRef(0);
@@ -59,7 +59,9 @@ export default function Waveform({ width = 240, height = 40, color = "#00e5ff" }
       ref={canvasRef}
       aria-hidden="true"
       className="block"
-      style={{ imageRendering: "pixelated" }}
+      width={width}
+      height={height}
+      style={{ width, height, imageRendering: "pixelated" }}
     />
   );
 }

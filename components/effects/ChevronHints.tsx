@@ -23,10 +23,10 @@ export default function ChevronHints({ zone }: ChevronHintsProps) {
             key={dir}
             style={{
               position: "absolute",
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "0.65rem",
+              fontFamily: "var(--font-space-mono), monospace",
+              fontSize: "0.85rem",
               letterSpacing: "0",
-              color: active ? "rgba(0,229,255,0.75)" : "rgba(0,229,255,0.18)",
+              color: active ? "#c2a5ac" : "rgba(184,15,46,0.18)",
               animation: active ? "chevronPulse 1.2s ease-in-out infinite" : "none",
               transition: "color 0.3s ease",
               userSelect: "none",

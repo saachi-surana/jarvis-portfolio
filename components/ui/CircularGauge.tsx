@@ -9,6 +9,8 @@ interface CircularGaugeProps {
   color?: "cyan" | "purple";
   unit?: string;
   shouldAnimate?: boolean;
+  max?: number;         // value that fills the ring (default 100)
+  sublabel?: string;    // small real-data label under the HUD name
 }
 
 export default function CircularGauge({
@@ -18,9 +20,11 @@ export default function CircularGauge({
   color = "cyan",
   unit = "%",
   shouldAnimate = true,
+  max = 100,
+  sublabel,
 }: CircularGaugeProps) {
-  const strokeColor = color === "cyan" ? "#00e5ff" : "#c084fc";
-  const glowColor   = color === "cyan" ? "rgba(0,229,255,0.5)" : "rgba(192,132,252,0.5)";
+  const strokeColor = color === "cyan" ? "#b80f2e" : "#8e2a80";
+  const glowColor   = color === "cyan" ? "rgba(184,15,46,0.5)" : "rgba(190,60,172,0.95)";
 
   const strokeW = 2;
   const radius  = (size - 12 - strokeW * 2) / 2;
@@ -55,7 +59,7 @@ export default function CircularGauge({
     };
   }, [shouldAnimate, value]);
 
-  const dashOffset = circ - (fill / 100) * circ;
+  const dashOffset = circ - (Math.min(fill, max) / max) * circ;
 
   // Tick marks on outer ring
   const TICKS = 32;
@@ -76,7 +80,7 @@ export default function CircularGauge({
 
   return (
     <div className="flex flex-col items-center gap-[3px]">
-      <svg width={size} height={size} className="overflow-visible" aria-label={`${label}: ${value}${unit}`}>
+      <svg width={size} height={size} className="overflow-visible" style={color === "purple" ? { background: "radial-gradient(circle, rgba(142,42,128,0.38) 0%, transparent 68%)" } : undefined} aria-label={`${label}: ${value}${unit}`}>
         {/* Background track */}
         <circle
           cx={cx} cy={cy} r={radius}
@@ -99,7 +103,9 @@ export default function CircularGauge({
             transition: arcOn
               ? "stroke-dashoffset 1.2s cubic-bezier(0.16,1,0.3,1)"
               : "none",
-            filter: `drop-shadow(0 0 3px ${glowColor})`,
+            filter: color === "purple"
+              ? `drop-shadow(0 0 3px ${glowColor}) drop-shadow(0 0 9px ${glowColor})`
+              : `drop-shadow(0 0 3px ${glowColor})`,
           }}
         />
 
@@ -118,18 +124,23 @@ export default function CircularGauge({
           x={cx} y={cy}
           textAnchor="middle"
           dominantBaseline="central"
-          fill={strokeColor}
-          fontSize="13"
-          fontFamily="'Space Mono', monospace"
+          fill={color === "purple" ? "#d3a3cf" : "#e3264a"}
+          fontSize="18"
+          fontFamily="var(--font-space-mono), monospace"
           fontWeight="700"
         >
           {Math.round(fill)}{unit}
         </text>
       </svg>
 
-      <span className="font-mono text-[0.52rem] tracking-[0.15em] text-[#475569] uppercase">
+      <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#b3a3a7] uppercase">
         {label}
       </span>
+      {sublabel && (
+        <span className="font-mono text-[0.8rem] tracking-[0.06em] text-[#c2a5ac] uppercase -mt-1">
+          {sublabel}
+        </span>
+      )}
     </div>
   );
 }

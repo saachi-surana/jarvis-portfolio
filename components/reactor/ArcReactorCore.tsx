@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useCallback } from "react";
+import { useRef, useCallback, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ReactorMode } from "@/lib/store";
 import { MODE_COLORS } from "@/lib/constants";
+import { createCoreMaterial } from "./coreShader";
+import { createGlowMaterial } from "./glowMaterial";
 
 interface CoreProps {
   hovered:      boolean;
@@ -20,6 +22,15 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
   const coronaScale = useRef(0);
   const lightRef    = useRef<THREE.PointLight>(null!);
   const clickFlash  = useRef(0);
+  // Custom GLSL plasma core; `emissive` / `emissiveIntensity` below map onto
+  // its uColor / uIntensity uniforms so the mode logic stays the same.
+  const coreMat     = useMemo(createCoreMaterial, []);
+  const coreGlow    = useMemo(() => createGlowMaterial("#ffffff", 0.22, 5), []);
+  const coreLink    = useMemo(() => ({
+    get emissive() { return coreMat.uniforms.uColor.value as THREE.Color; },
+    get emissiveIntensity() { return coreMat.uniforms.uIntensity.value as number; },
+    set emissiveIntensity(v: number) { coreMat.uniforms.uIntensity.value = v; },
+  }), [coreMat]);
 
   useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
@@ -29,19 +40,20 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
     const curSc    = sphereRef.current.scale.x;
     sphereRef.current.scale.setScalar(curSc + (targetSc - curSc) * 8 * delta);
 
-    const mat = sphereRef.current.material as THREE.MeshStandardMaterial;
+    coreMat.uniforms.uTime.value = t;
+    const mat = coreLink;
     if (clickFlash.current > 0) {
       clickFlash.current -= delta;
       mat.emissiveIntensity = 25;
     } else if (spinningUp) {
-      mat.emissive.lerp(new THREE.Color("#ffffff"), 6 * delta);
-      mat.emissiveIntensity += (25 - mat.emissiveIntensity) * 6 * delta;
+      mat.emissive.lerp(new THREE.Color("#ff0a08"), 10 * delta);
+      mat.emissiveIntensity += (9 - mat.emissiveIntensity) * 6 * delta;
     } else {
       const coreColor =
-        mode === "red-alert" ? "#ff2222" :
+        mode === "red-alert" ? "#ffa51f" :
         mode === "stealth"   ? "#220840" :
         mode === "overdrive" ? "#ffffff" :
-        "#e0f8ff";
+        "#ffffff";
       mat.emissive.lerp(new THREE.Color(coreColor), 4 * delta);
       const targetEI = hovered ? 18 : mode === "overdrive" ? 14 : mode === "stealth" ? 2 : 8;
       mat.emissiveIntensity += (targetEI - mat.emissiveIntensity) * 6 * delta;
@@ -74,16 +86,19 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
 
       <mesh ref={coronaRef} scale={0}>
         <sphereGeometry args={[0.9, 32, 32]} />
-        <meshStandardMaterial color="#00e5ff" emissive="#00e5ff" emissiveIntensity={3}
+        <meshStandardMaterial color="#b80f2e" emissive="#b80f2e" emissiveIntensity={3}
           transparent opacity={0} side={THREE.BackSide} toneMapped={false} depthWrite={false} />
       </mesh>
 
-      <mesh ref={sphereRef}>
-        <sphereGeometry args={[0.16, 32, 32]} />
-        <meshStandardMaterial color="#ffffff" emissive="#e0f8ff" emissiveIntensity={8} toneMapped={false} />
+      <mesh ref={sphereRef} material={coreMat}>
+        <sphereGeometry args={[0.16, 48, 48]} />
       </mesh>
 
-      <pointLight ref={lightRef} color="#00e5ff" intensity={3} distance={4} />
+      {mode === "online" && !spinningUp && (
+        <mesh material={coreGlow}><sphereGeometry args={[0.5, 32, 32]} /></mesh>
+      )}
+
+      <pointLight ref={lightRef} color="#b80f2e" intensity={3} distance={4} />
     </group>
   );
 }

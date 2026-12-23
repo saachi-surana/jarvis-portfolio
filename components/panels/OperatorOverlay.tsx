@@ -26,28 +26,28 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
     >
       <motion.div
         className="w-full relative"
-        style={{ background: "#020808", border: "1px solid #00e5ff", borderBottom: "none" }}
+        style={{ background: "#060203", border: "1px solid #b80f2e", borderBottom: "none" }}
         initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
         transition={{ duration: 0.35, ease: EASE_REVEAL }}
         onClick={(e) => e.stopPropagation()}
       >
         <span aria-hidden className="absolute top-[-1px] left-[-1px] pointer-events-none"
-          style={{ width: 12, height: 12, borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff", position: "absolute" }} />
+          style={{ width: 12, height: 12, borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e", position: "absolute" }} />
         <span aria-hidden className="absolute top-[-1px] right-[-1px] pointer-events-none"
-          style={{ width: 12, height: 12, borderTop: "2px solid #00e5ff", borderRight: "2px solid #00e5ff", position: "absolute" }} />
+          style={{ width: 12, height: 12, borderTop: "2px solid #b80f2e", borderRight: "2px solid #b80f2e", position: "absolute" }} />
 
         <div className="px-6 pt-5 pb-6">
           <div className="flex items-center justify-between mb-5">
-            <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
+            <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase">
               // OPERATOR_PROFILE
-            </p>
+            </h2>
             <button onClick={onClose}
-              className="font-mono text-[0.6rem] tracking-[0.15em] text-[#475569] hover:text-[#00e5ff] uppercase transition-colors duration-150">
+              className="font-mono text-[0.8rem] tracking-[0.15em] text-[#b3a3a7] hover:text-[#e3264a] uppercase transition-colors duration-150">
               [ESC]
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0 mb-5">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-0 mb-5">
             <OverlayDataRow label="OPERATOR_ID" value="SAACHI SURANA"               valueColor="white" />
             <OverlayDataRow label="DEGREE"      value="B.S. CS & DATA SCIENCE"      valueColor="white" />
             <OverlayDataRow label="MINOR"       value="ENTREPRENEURSHIP"            valueColor="white" />
@@ -56,13 +56,13 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
             <OverlayDataRow label="ROLE"        value="STUDENT // DEVELOPER"         valueColor="cyan"  />
           </div>
 
-          <div className="flex flex-col gap-0 mb-5" style={{ borderTop: "1px solid rgba(0,229,255,0.1)" }}>
+          <div className="flex flex-col gap-0 mb-5" style={{ borderTop: "1px solid rgba(184,15,46,0.1)" }}>
             <OverlayLinkRow label="EMAIL"            display="saachisurana@outlook.com"      href="mailto:saachisurana@outlook.com" />
             <OverlayLinkRow label="LINKEDIN"         display="saachi-surana"                 href="https://linkedin.com/in/saachi-surana" external />
             <OverlayLinkRow label="GITHUB"           display="saachi-surana"                 href="https://github.com/saachi-surana" external />
           </div>
 
-          <p className="font-ui text-[0.82rem] text-[#475569] leading-relaxed tracking-[0.02em]">
+          <p className="font-ui text-[1.1rem] text-[#e9e0e2] leading-relaxed tracking-[0.02em]">
             Computer Science and Data Science student at UW Seattle. Building AI systems,
             local inference pipelines, and things that feel alive.
           </p>

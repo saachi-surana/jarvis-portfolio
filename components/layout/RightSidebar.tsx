@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import OperatorIDPanel from "@/components/panels/OperatorIDPanel";
 import ProjectsPanel from "@/components/panels/ProjectsPanel";
 import ExperiencePanel from "@/components/panels/ExperiencePanel";
@@ -11,8 +10,6 @@ interface RightSidebarProps {
   booted?: boolean;
 }
 
-const EASE = [0.16, 1, 0.3, 1] as const;
-
 const PANELS = [
   { id: "operator-id", Component: OperatorIDPanel },
   { id: "projects",    Component: ProjectsPanel   },
@@ -21,20 +18,20 @@ const PANELS = [
   { id: "network",     Component: NetworkPanel    },
 ];
 
+// Each panel fades in with scroll (`hud-item`, staggered by --hud-delay).
 export default function RightSidebar({ booted = false }: RightSidebarProps) {
   return (
     <aside
-      className="sidebar-border-l w-full md:w-[300px] md:shrink-0 bg-[#050a0a] md:overflow-y-auto flex flex-col gap-2 p-3"
+      className="sidebar-border-l w-full bg-[#090304] md:min-h-full flex flex-col gap-2 p-3"
     >
       {PANELS.map(({ id, Component }, i) => (
-        <motion.div
+        <div
           key={id}
-          initial={{ opacity: 0, x: 10 }}
-          animate={booted ? { opacity: 1, x: 0 } : { opacity: 0, x: 10 }}
-          transition={{ duration: 0.6, delay: booted ? 0.3 + i * 0.08 : 0, ease: EASE }}
+          className={`hud-item ${id === "operator-id" ? "hidden md:block" : ""}`}
+          style={{ ["--hud-delay" as string]: Math.min(0.5, 0.22 + i * 0.07) }}
         >
-          <Component shouldAnimate={booted} />
-        </motion.div>
+          {id === "operator-id" ? <OperatorIDPanel target /> : <Component shouldAnimate={booted} />}
+        </div>
       ))}
     </aside>
   );

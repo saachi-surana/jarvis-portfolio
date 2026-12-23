@@ -4,29 +4,30 @@ import Panel from "@/components/ui/Panel";
 
 interface OperatorIDPanelProps {
   shouldAnimate?: boolean;
+  target?: boolean; // landing spot for the splash card during the transition
 }
 
-export default function OperatorIDPanel(_props: OperatorIDPanelProps) {
+export default function OperatorIDPanel({ target }: OperatorIDPanelProps) {
   return (
-    <Panel corner="both" sectionId="operator-id">
-      <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase mb-3">
+    <Panel corner="both" sectionId="operator-id" dataOperatorTarget={target}>
+      <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase mb-3">
         // OPERATOR_ID
-      </p>
+      </h2>
       <p
-        className="font-ui font-bold text-[1.4rem] tracking-[0.06em] text-white uppercase leading-none mb-1"
+        className="font-ui font-bold text-[2rem] tracking-[0.06em] text-white uppercase leading-none mb-1"
         style={{ textShadow: "0 0 12px rgba(255,255,255,0.1)" }}
       >
         SAACHI SURANA
       </p>
-      <p className="font-mono text-[0.68rem] tracking-[0.18em] text-[#00e5ff] uppercase mb-4">
+      <p className="font-mono text-[0.9rem] tracking-[0.18em] text-[#e3264a] uppercase mb-4">
         STUDENT // DEVELOPER
       </p>
       <div className="flex items-center gap-2">
-        <span className="font-mono text-[0.55rem] tracking-[0.18em] text-[#475569] uppercase">
+        <span className="font-mono text-[0.8rem] tracking-[0.18em] text-[#b3a3a7] uppercase">
           GITHUB
         </span>
         <span
-          className="font-mono text-[0.55rem] tracking-[0.1em] text-[#475569]"
+          className="font-mono text-[0.8rem] tracking-[0.1em] text-[#b3a3a7]"
           aria-hidden
         >
           /
@@ -35,8 +36,8 @@ export default function OperatorIDPanel(_props: OperatorIDPanelProps) {
           href="https://github.com/saachi-surana"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-[0.62rem] tracking-[0.08em] text-white hover:text-[#00e5ff] transition-colors duration-150"
-          style={{ textDecoration: "underline", textDecorationColor: "rgba(0,229,255,0.35)" }}
+          className="font-mono text-[0.8rem] tracking-[0.08em] text-white hover:text-[#e3264a] transition-colors duration-150"
+          style={{ textDecoration: "underline", textDecorationColor: "rgba(184,15,46,0.35)" }}
         >
           saachi-surana
         </a>

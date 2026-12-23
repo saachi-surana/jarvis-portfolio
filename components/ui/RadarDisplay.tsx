@@ -41,7 +41,7 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       for (let i = 1; i <= 3; i++) {
         ctx.beginPath();
         ctx.arc(cx, cy, (maxR * i) / 3, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(0,229,255,0.1)";
+        ctx.strokeStyle = "rgba(184,15,46,0.1)";
         ctx.lineWidth   = 0.5;
         ctx.stroke();
       }
@@ -50,7 +50,7 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       ctx.beginPath();
       ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy);
       ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR);
-      ctx.strokeStyle = "rgba(0,229,255,0.07)";
+      ctx.strokeStyle = "rgba(184,15,46,0.07)";
       ctx.lineWidth   = 0.5;
       ctx.stroke();
 
@@ -65,8 +65,8 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       const x2 = cx + maxR * Math.cos(sweepRad);
       const y2 = cy + maxR * Math.sin(sweepRad);
       const grad = ctx.createLinearGradient(cx, cy, x2, y2);
-      grad.addColorStop(0, "rgba(0,229,255,0)");
-      grad.addColorStop(1, "rgba(0,229,255,0.12)");
+      grad.addColorStop(0, "rgba(184,15,46,0)");
+      grad.addColorStop(1, "rgba(184,15,46,0.12)");
       ctx.fillStyle = grad;
       ctx.fill();
       ctx.restore();
@@ -75,10 +75,10 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(x2, y2);
-      ctx.strokeStyle = "rgba(0,229,255,0.75)";
+      ctx.strokeStyle = "rgba(184,15,46,0.75)";
       ctx.lineWidth   = 1;
       ctx.shadowBlur  = 5;
-      ctx.shadowColor = "#00e5ff";
+      ctx.shadowColor = "#b80f2e";
       ctx.stroke();
       ctx.shadowBlur  = 0;
 
@@ -91,9 +91,9 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
           const by = cy + maxR * blip.r * Math.sin((blip.angle * Math.PI) / 180);
           ctx.beginPath();
           ctx.arc(bx, by, 2, 0, Math.PI * 2);
-          ctx.fillStyle  = `rgba(0,229,255,${opacity})`;
+          ctx.fillStyle  = `rgba(184,15,46,${opacity})`;
           ctx.shadowBlur = 8;
-          ctx.shadowColor = "#00e5ff";
+          ctx.shadowColor = "#b80f2e";
           ctx.fill();
           ctx.shadowBlur = 0;
         }
@@ -107,5 +107,7 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
     return () => cancelAnimationFrame(rafRef.current);
   }, [size]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="block shrink-0" />;
+  // Sized in markup so the first paint (before the effect) isn't the 300×150
+  // canvas default, which briefly widened the mobile layout (CLS).
+  return <canvas ref={canvasRef} aria-hidden="true" width={size} height={size} style={{ width: size, height: size }} className="block shrink-0" />;
 }

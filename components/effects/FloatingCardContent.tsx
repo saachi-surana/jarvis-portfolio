@@ -6,17 +6,17 @@ import { PROJECTS } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import ProjectOverlay from "@/components/panels/ProjectOverlay";
 
-const LABEL = { fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", letterSpacing: "0.18em", color: "#00b8cc", textTransform: "uppercase" as const, marginBottom: 2 };
+const LABEL = { fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", letterSpacing: "0.18em", color: "#c2a5ac", textTransform: "uppercase" as const, marginBottom: 2 };
 const VALUE = { fontFamily: "'Rajdhani', sans-serif", fontSize: "0.85rem", color: "#ffffff", letterSpacing: "0.08em" };
-const SECTION = { fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", letterSpacing: "0.22em", color: "rgba(0,229,255,0.5)", textTransform: "uppercase" as const, marginBottom: 8 };
+const SECTION = { fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", letterSpacing: "0.22em", color: "#c2a5ac", textTransform: "uppercase" as const, marginBottom: 8 };
 
 export function IdentityContent() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
       <div style={SECTION}>// IDENTITY</div>
       <div>
-        <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.85rem", color: "#00e5ff", letterSpacing: "0.1em", marginBottom: 2 }}>SAACHI SURANA</div>
-        <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", color: "rgba(0,229,255,0.6)", letterSpacing: "0.18em" }}>STUDENT // DEVELOPER</div>
+        <div style={{ fontFamily: "'Orbitron', sans-serif", fontSize: "0.85rem", color: "#e3264a", letterSpacing: "0.1em", marginBottom: 2 }}>SAACHI SURANA</div>
+        <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", color: "#c2a5ac", letterSpacing: "0.18em" }}>STUDENT // DEVELOPER</div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {[
@@ -31,7 +31,7 @@ export function IdentityContent() {
           </div>
         ))}
       </div>
-      <div style={{ borderTop: "1px solid rgba(0,229,255,0.15)", paddingTop: 8, fontFamily: "'Rajdhani', sans-serif", fontSize: "0.78rem", color: "#94a3b8", lineHeight: 1.55 }}>
+      <div style={{ borderTop: "1px solid rgba(184,15,46,0.15)", paddingTop: 8, fontFamily: "'Rajdhani', sans-serif", fontSize: "0.78rem", color: "#b3a3a7", lineHeight: 1.55 }}>
         Building systems that bridge AI with everyday tooling.
       </div>
     </div>
@@ -52,11 +52,11 @@ export function ProjectsContent() {
             style={{
               display: "flex", alignItems: "center", gap: 8, background: "transparent",
               border: "none", cursor: "pointer", textAlign: "left", padding: "3px 0",
-              borderBottom: "1px solid rgba(0,229,255,0.07)",
+              borderBottom: "1px solid rgba(184,15,46,0.07)",
             }}
           >
-            <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", color: "#00b8cc" }}>{p.id}</span>
-            <span style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: "0.8rem", color: "#e2e8f0", letterSpacing: "0.06em" }}>{p.name}</span>
+            <span style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", color: "#c2a5ac" }}>{p.id}</span>
+            <span style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: "0.8rem", color: "#e9e0e2", letterSpacing: "0.06em" }}>{p.name}</span>
           </button>
         ))}
       </div>
@@ -80,10 +80,10 @@ export function ExperienceContent() {
     <div style={{ display: "flex", flexDirection: "column", gap: 8, maxHeight: 340, overflowY: "auto" }}>
       <div style={SECTION}>// EXPERIENCE</div>
       {ENTRIES.map((e, i) => (
-        <div key={i} style={{ borderBottom: "1px solid rgba(0,229,255,0.07)", paddingBottom: 8 }}>
+        <div key={i} style={{ borderBottom: "1px solid rgba(184,15,46,0.07)", paddingBottom: 8 }}>
           <div style={{ fontFamily: "'Rajdhani', sans-serif", fontSize: "0.82rem", color: "#ffffff", letterSpacing: "0.06em" }}>{e.role}</div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.5rem", color: "#00e5ff", letterSpacing: "0.14em", marginTop: 2 }}>{e.company}</div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.45rem", color: "#64748b", letterSpacing: "0.1em", marginTop: 2 }}>{e.date}</div>
+          <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.5rem", color: "#e3264a", letterSpacing: "0.14em", marginTop: 2 }}>{e.company}</div>
+          <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.45rem", color: "#857579", letterSpacing: "0.1em", marginTop: 2 }}>{e.date}</div>
         </div>
       ))}
     </div>
@@ -102,11 +102,11 @@ export function ContactContent() {
       <div style={SECTION}>// CONTACT</div>
       {CONTACTS.map(({ label, value, href }) => (
         <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-          style={{ display: "block", textDecoration: "none", borderBottom: "1px solid rgba(0,229,255,0.07)", paddingBottom: 8 }}>
+          style={{ display: "block", textDecoration: "none", borderBottom: "1px solid rgba(184,15,46,0.07)", paddingBottom: 8 }}>
           <div style={LABEL}>{label}</div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.55rem", color: "#00e5ff", letterSpacing: "0.1em", transition: "color 0.2s" }}
+          <div style={{ fontFamily: "var(--font-space-mono), monospace", fontSize: "0.55rem", color: "#e3264a", letterSpacing: "0.1em", transition: "color 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.color = "#ffffff")}
-            onMouseLeave={e => (e.currentTarget.style.color = "#00e5ff")}
+            onMouseLeave={e => (e.currentTarget.style.color = "#b80f2e")}
           >{value}</div>
         </a>
       ))}

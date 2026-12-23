@@ -10,9 +10,10 @@ export interface OrbitalDisplay {
   duration:      string;
   centerPulse:   boolean;
   centerOpacity: number;
+  glow?:         number; // strength of the glow behind the dial (default 0.18)
 }
 
-export default function OrbitalDisplayItem({ d }: { d: OrbitalDisplay }) {
+export default function OrbitalDisplayItem({ d, sub, active = false }: { d: OrbitalDisplay; sub?: string; active?: boolean }) {
   const { size, ringColor, centerColor, glowColor, duration, centerPulse, centerOpacity, label } = d;
   const half  = size / 2;
   const rOuter = half - 2;
@@ -26,13 +27,13 @@ export default function OrbitalDisplayItem({ d }: { d: OrbitalDisplay }) {
 
         {/* Static outer border */}
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", inset: 0 }}>
-          <circle cx={half} cy={half} r={rOuter} fill="none" stroke="rgba(0,229,255,0.12)" strokeWidth="1" />
+          <circle cx={half} cy={half} r={rOuter} fill="none" stroke="rgba(184,15,46,0.12)" strokeWidth="1" />
           <circle cx={half} cy={half} r={rOuter} fill="none" stroke={ringColor} strokeWidth="0.5" opacity="0.25" />
         </svg>
 
         {/* Rotating dashed ring */}
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}
-          style={{ position: "absolute", inset: 0, animation: `orbital-spin ${duration} linear infinite`, filter: `drop-shadow(0 0 4px ${ringColor})` }}>
+          style={{ position: "absolute", inset: 0, animation: `orbital-spin ${duration} linear infinite`, filter: `drop-shadow(0 0 4px ${ringColor})${d.glow ? ` drop-shadow(0 0 10px ${ringColor})` : ""}` }}>
           <circle cx={half} cy={half} r={rSpin} fill="none" stroke={ringColor}
             strokeWidth="1.5" strokeDasharray="6 14" strokeLinecap="square" />
         </svg>
@@ -58,17 +59,26 @@ export default function OrbitalDisplayItem({ d }: { d: OrbitalDisplay }) {
         <div style={{
           position: "absolute", inset: 0, borderRadius: "50%",
           background: `radial-gradient(ellipse at center, ${glowColor} 0%, transparent 65%)`,
-          opacity: 0.18, pointerEvents: "none",
+          opacity: d.glow ?? 0.18, pointerEvents: "none",
         }} />
       </div>
 
       <span style={{
-        fontFamily: "'Space Mono', monospace", fontSize: "0.55rem",
-        letterSpacing: "0.18em", color: "rgba(0,184,204,0.65)",
-        textTransform: "uppercase", whiteSpace: "nowrap", userSelect: "none",
+        fontFamily: "var(--font-space-mono), monospace", fontSize: "0.8rem",
+        letterSpacing: "0.06em", color: active ? "#e3264a" : "#c2a5ac",
+        textTransform: "uppercase", textAlign: "center", lineHeight: 1.25, userSelect: "none",
       }}>
         {label}
       </span>
+      {sub && (
+        <span style={{
+          fontFamily: "var(--font-space-mono), monospace", fontSize: "0.8rem", letterSpacing: "0.04em",
+          color: active ? "#ffffff" : "#b3a3a7", textTransform: "uppercase", whiteSpace: "nowrap",
+          marginTop: -4, borderBottom: `1px solid ${active ? "#b80f2e" : "transparent"}`,
+        }}>
+          {sub}
+        </span>
+      )}
     </div>
   );
 }

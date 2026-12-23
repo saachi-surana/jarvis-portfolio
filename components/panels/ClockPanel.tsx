@@ -33,10 +33,10 @@ export default function ClockPanel(_props: ClockPanelProps) {
 
   return (
     <Panel label="// CLOCK">
-      <div className="font-mono text-[1.6rem] leading-none tracking-[0.08em] text-[#00e5ff] tabular-nums">
+      <div className="font-mono text-[1.6rem] leading-none tracking-[0.08em] text-[#e3264a] tabular-nums">
         {time}
       </div>
-      <div className="font-mono text-[0.62rem] tracking-[0.2em] text-[#475569] uppercase mt-2">
+      <div className="font-mono text-[0.8rem] tracking-[0.2em] text-[#b3a3a7] uppercase mt-2">
         {date}
       </div>
     </Panel>

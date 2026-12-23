@@ -9,11 +9,11 @@ export function OverlayDataRow({
 }) {
   return (
     <div className="flex justify-between items-baseline gap-3 py-[4px]">
-      <span className="font-mono text-[0.58rem] tracking-[0.18em] text-[#475569] uppercase shrink-0">
+      <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#b3a3a7] uppercase shrink-0">
         {label}
       </span>
-      <span className={`font-ui font-semibold text-[0.85rem] text-right ${
-        valueColor === "cyan" ? "text-[#00e5ff]" : "text-white"
+      <span className={`font-ui font-semibold text-[1.15rem] text-right ${
+        valueColor === "cyan" ? "text-[#e3264a]" : "text-white"
       }`}>
         {value}
       </span>
@@ -29,17 +29,17 @@ export function OverlayLinkRow({
   return (
     <div
       className="flex justify-between items-baseline gap-3 py-[4px]"
-      style={{ borderBottom: "1px solid rgba(0,229,255,0.06)" }}
+      style={{ borderBottom: "1px solid rgba(184,15,46,0.06)" }}
     >
-      <span className="font-mono text-[0.58rem] tracking-[0.18em] text-[#475569] uppercase shrink-0">
+      <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#b3a3a7] uppercase shrink-0">
         {label}
       </span>
       <a
         href={href}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        className="font-mono text-[0.72rem] tracking-[0.06em] text-[#00e5ff] hover:text-white transition-colors duration-150 text-right"
-        style={{ textDecoration: "underline", textDecorationColor: "rgba(0,229,255,0.35)" }}
+        className="font-mono text-[0.9rem] tracking-[0.06em] text-[#e3264a] hover:text-white transition-colors duration-150 text-right"
+        style={{ textDecoration: "underline", textDecorationColor: "rgba(184,15,46,0.35)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {display}

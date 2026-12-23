@@ -12,19 +12,19 @@ export default function VoicePanel(_props: VoicePanelProps) {
     <Panel noPadding>
       <div className="p-4 pb-2">
         <div className="flex items-center justify-between mb-3">
-          <span className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase">
+          <span className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase">
             // VOICE_ANALYSIS
           </span>
           <span
-            className="font-mono text-[0.55rem] tracking-[0.15em] text-[#00e5ff] uppercase px-1.5 py-0.5"
-            style={{ border: "1px solid rgba(0,229,255,0.35)" }}
+            className="font-mono text-[0.8rem] tracking-[0.15em] text-[#e9e0e2] uppercase px-1.5 py-0.5"
+            style={{ border: "1px solid rgba(184,15,46,0.35)" }}
           >
             NOMINAL
           </span>
         </div>
       </div>
       <div className="px-4 pb-4 flex justify-center">
-        <Waveform width={220} height={38} color="#00e5ff" />
+        <Waveform width={220} height={38} color="#b80f2e" />
       </div>
     </Panel>
   );

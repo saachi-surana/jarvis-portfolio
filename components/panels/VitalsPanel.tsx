@@ -22,7 +22,7 @@ export default function VitalsPanel({ shouldAnimate }: VitalsPanelProps) {
             key={v.label}
             value={v.value}
             label={v.label}
-            size={76}
+            size={96}
             color="purple"
             shouldAnimate={shouldAnimate}
           />

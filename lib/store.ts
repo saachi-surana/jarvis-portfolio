@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import type { ProjectCategory } from "./projects";
 
 export type ReactorMode = "online" | "red-alert" | "stealth" | "overdrive";
 
@@ -18,6 +19,12 @@ interface JarvisStore {
 
   showAbout: boolean;
   setShowAbout: (v: boolean) => void;
+
+  requestedProject: string | null;          // id; ProjectsPanel opens its overlay
+  openProject: (id: string | null) => void;
+
+  projectFilter: ProjectCategory | null;
+  toggleProjectFilter: (c: ProjectCategory) => void;
 }
 
 export const useJarvisStore = create<JarvisStore>((set) => ({
@@ -36,4 +43,10 @@ export const useJarvisStore = create<JarvisStore>((set) => ({
 
   showAbout: false,
   setShowAbout: (v) => set({ showAbout: v }),
+
+  requestedProject: null,
+  openProject: (id) => set({ requestedProject: id }),
+
+  projectFilter: null,
+  toggleProjectFilter: (c) => set((st) => ({ projectFilter: st.projectFilter === c ? null : c })),
 }));

@@ -122,11 +122,11 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
 
       <div
         className="flex items-center gap-2 px-4 py-3 shrink-0"
-        style={{ borderTop: "1px solid rgba(0,229,255,0.12)" }}
+        style={{ borderTop: "1px solid rgba(184,15,46,0.12)" }}
       >
         <span
-          className="font-mono text-[0.85rem] shrink-0 select-none"
-          style={{ color: "#00e5ff" }}
+          className="font-mono text-[1rem] shrink-0 select-none"
+          style={{ color: "#e3264a" }}
           aria-hidden
         >
           &gt;
@@ -140,8 +140,8 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
           placeholder={isTyping ? "" : "ENTER COMMAND_"}
           autoComplete="off"
           spellCheck={false}
-          className="flex-1 bg-transparent outline-none border-none font-mono text-[0.82rem] text-white placeholder:text-[#2d3748] tracking-[0.04em]"
-          style={{ caretColor: "#00e5ff" }}
+          className="flex-1 bg-transparent outline-none border-none font-mono text-[1rem] text-white placeholder:text-[#b3a3a7] tracking-[0.04em]"
+          style={{ caretColor: "#b80f2e" }}
         />
       </div>
     </div>

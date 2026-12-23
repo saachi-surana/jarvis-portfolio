@@ -9,17 +9,17 @@ interface DataRowProps {
 export default function DataRow({ label, value, valueColor = "white" }: DataRowProps) {
   const valueClass =
     valueColor === "cyan"
-      ? "text-[#00e5ff]"
+      ? "text-[#e3264a]"
       : valueColor === "muted"
-      ? "text-[#64748b]"
+      ? "text-[#b3a3a7]"
       : "text-white";
 
   return (
     <div className="flex justify-between items-baseline gap-3 py-[3px]">
-      <span className="font-mono text-[0.65rem] tracking-[0.18em] text-[#00b8cc] uppercase shrink-0">
+      <span className="font-mono text-[0.85rem] tracking-[0.1em] text-[#c2a5ac] uppercase shrink-0">
         {label}
       </span>
-      <span className={`font-ui font-semibold text-[0.9rem] text-right ${valueClass}`}
+      <span className={`font-ui font-semibold text-[1.2rem] text-right ${valueClass}`}
         style={{ textShadow: valueColor === "white" ? "0 0 8px rgba(255,255,255,0.08)" : undefined }}
       >
         {value}

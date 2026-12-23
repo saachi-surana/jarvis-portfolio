@@ -67,8 +67,8 @@ export default function FloatingCard({ zone }: FloatingCardProps) {
             ...cfg.pos,
             background: "rgba(0,0,0,0.92)",
             backdropFilter: "blur(8px)",
-            border: "1px solid rgba(0,229,255,0.5)",
-            boxShadow: "0 0 30px rgba(0,229,255,0.15)",
+            border: "1px solid rgba(184,15,46,0.5)",
+            boxShadow: "0 0 30px rgba(184,15,46,0.15)",
             padding: 20,
             pointerEvents: "none",
           }}
@@ -76,12 +76,12 @@ export default function FloatingCard({ zone }: FloatingCardProps) {
           {/* Corner bracket */}
           <span style={{
             position: "absolute", top: -1, left: -1, width: 12, height: 12,
-            borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff",
+            borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e",
             display: "block",
           }} />
           <span style={{
             position: "absolute", bottom: -1, right: -1, width: 12, height: 12,
-            borderBottom: "2px solid #00e5ff", borderRight: "2px solid #00e5ff",
+            borderBottom: "2px solid #b80f2e", borderRight: "2px solid #b80f2e",
             display: "block",
           }} />
           <Content />

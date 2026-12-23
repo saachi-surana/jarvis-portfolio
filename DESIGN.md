@@ -21,58 +21,40 @@
 | Role | Color | Font | Size | Usage |
 |------|-------|------|------|-------|
 | PRIMARY | `#ffffff` | Rajdhani 600 | ≥0.88rem | Names, values, titles, headings |
-| SECONDARY | `#00e5ff` | Space Mono | any | Active labels, company names, status |
-| LABEL | `#00b8cc` | Space Mono 0.65rem | 0.65rem | Section headers, data row labels |
-| BODY | `#e2e8f0` | Rajdhani 400 | 0.9–0.95rem / lh 1.6 | Bios, descriptions, chat responses |
-| MUTED | `#64748b` | Space Mono | any | Dates, coordinates, metadata |
+| SECONDARY | `#e3264a` | Space Mono | any | Active labels, company names, status |
+| LABEL | `#c2a5ac` | Space Mono | 0.8–0.9rem | Section headers, data row labels |
+| BODY | `#e9e0e2` | Rajdhani 400 | 1.05–1.25rem / lh 1.6 | Bios, descriptions, chat responses |
+| MUTED | `#b3a3a7` | Space Mono | any | Dates, coordinates, metadata |
 
 **Rules:**
 - NEVER use purple or cyan for readable body text
-- NEVER use `#94a3b8` or `#475569` for readable descriptions — use `#e2e8f0`
-- Nothing readable below 0.85rem
+- `#63565a` and `#857579` are too dim for text. Never use `#b3a3a7` for descriptions — use `#e9e0e2`
+- Nothing below 0.8rem on the HUD (0.75rem for the TopBar tagline only). Screens ≥1800px scale all rem sizes up
 - Add `text-shadow: 0 0 8px rgba(255,255,255,0.08)` to white PRIMARY text in key panels
 
 ---
 
 ## Color Palette
 
-```css
-/* Backgrounds */
---color-bg:           #000000;   /* true black — not #0a0a0a, not #111 */
---color-bg-panel:     #070d0d;   /* panel surfaces */
---color-bg-overlay:   #020808;   /* modal/overlay backgrounds */
+Burgundy ("Sith") theme, chosen by Saachi Dec 2026. The earlier cyan theme is on
+the `revamp-auto` branch. Variable names still say cyan/purple for history.
 
-/* Primary — Cyan (system active state) */
---color-cyan:         #00e5ff;
---color-cyan-dim:     #00b8cc;
---color-cyan-ghost:   rgba(0, 229, 255, 0.08);
---color-cyan-border:  rgba(0, 229, 255, 0.25);
---color-cyan-glow:    rgba(0, 229, 255, 0.35);
+| Role | Hex | Use |
+|------|-----|-----|
+| Background | `#000000` / panels `#0e0407`, `#090304` | near-black with a hint of wine |
+| Blood red | `#b80f2e` (dim `#7d0a22`) | borders, brackets, glows, graphics. Too dark for text |
+| Red text | `#e3264a` | links and a few highlighted values only |
+| Dark raspberry | `#8e2a80` (dim `#6e2163`) | second accent; give it a glow (`#b034a0`) on black |
+| Raspberry text | `#ba84b8` | JARVIS name, small accents |
+| Text | `#ffffff`, body `#e9e0e2` | anything people read |
+| Labels / muted | `#c2a5ac` / `#b3a3a7` | section labels, dates |
+| Warning | `#ffae2b` | red-alert reactor mode (red is the normal state) |
 
-/* Secondary — Purple (accent, AI responses) */
---color-purple:       #c084fc;
---color-purple-dim:   #9b5fd4;
---color-purple-ghost: rgba(192, 132, 252, 0.08);
---color-purple-glow:  rgba(192, 132, 252, 0.3);
-
-/* Text */
---color-text-primary:   #ffffff;    /* names, values, headings */
---color-text-body:      #e2e8f0;    /* bios, descriptions, chat responses */
---color-text-secondary: #94a3b8;    /* intermediate labels */
---color-text-muted:     #64748b;    /* dates, coords, metadata */
---color-text-cyan:      #00e5ff;    /* active labels, section IDs */
---color-text-purple:    #c084fc;    /* accent only — NOT for readable text */
-
-/* Status */
---color-online:  #00e5ff;
---color-warning: #f59e0b;
---color-error:   #ef4444;
---color-offline: #475569;
-
-/* DO NOT USE */
-/* No white backgrounds. No gray backgrounds. No blue (#3b82f6). */
-/* No gradients except radial glows behind centerpiece elements. */
-```
+- No coral, salmon, orange or hot pink. Never lighten the red to make text
+  readable; use the ash/off-white text colors instead.
+- Deep red and raspberry are too dim for the bloom pass. Reactor glow comes from
+  `glowMaterial.ts` (rings, core) and `ReactorHaze.tsx` (background haze).
+- The white core must not blend into red (it turns pink): keep the haze dip.
 
 ---
 
@@ -116,31 +98,32 @@
 /* No rounded-lg, no rounded-full on anything that isn't a circle */
 
 /* Borders */
---border-panel:  1px solid rgba(0, 229, 255, 0.25);
---border-active: 1px solid #00e5ff;
+--border-panel:  1px solid rgba(184,15,46, 0.25);
+--border-active: 1px solid #e3264a;
 --border-dim:    1px solid rgba(255,255,255,0.06);
 
 /* Glow — for glow only, never for elevation */
---glow-cyan:   0 0 12px rgba(0,229,255,0.35), 0 0 40px rgba(0,229,255,0.1);
---glow-purple: 0 0 12px rgba(192,132,252,0.3), 0 0 40px rgba(192,132,252,0.1);
+--glow-cyan:   0 0 12px rgba(184,15,46,0.35), 0 0 40px rgba(184,15,46,0.1);
+--glow-purple: 0 0 12px rgba(142,42,128,0.3), 0 0 40px rgba(142,42,128,0.1);
 ```
 
 ---
 
 ## Layout Rules
 
-Three-column HUD dashboard. Fixed viewport height — no page scroll.
+HUD dashboard with one page-wide scroll. Content columns are wider than the reactor column.
 
 ```
-LEFT SIDEBAR (280px) | CENTER (flex-1) | RIGHT SIDEBAR (300px)
+>=1280px: LEFT 29% (about, skills) | CENTER 30% (reactor, chat) | RIGHT 41% (projects, experience)
+768-1279px: CENTER 40% | all content 60%.  Phones: name, projects, experience, reactor/chat, the rest
 ```
 
 Panel structure — every panel uses this pattern:
 ```css
 .panel {
-  background: #070d0d;
-  border: 1px solid rgba(0,229,255,0.25);
-  box-shadow: inset 0 0 8px rgba(0,229,255,0.05);
+  background: #0e0407;
+  border: 1px solid rgba(184,15,46,0.25);
+  box-shadow: inset 0 0 8px rgba(184,15,46,0.05);
   padding: 16px;
   position: relative;
 }
@@ -150,8 +133,8 @@ Panel structure — every panel uses this pattern:
   position: absolute;
   top: -1px; left: -1px;
   width: 12px; height: 12px;
-  border-top: 2px solid #00e5ff;
-  border-left: 2px solid #00e5ff;
+  border-top: 2px solid #e3264a;
+  border-left: 2px solid #e3264a;
 }
 ```
 
@@ -168,14 +151,14 @@ Section labels always: `// LABEL_NAME` — Space Mono, 0.65rem, uppercase, cyan-
 ## Component Style Cues
 
 ### Panels
-- Flat `#050a0a` surface, 1px cyan border at 18% opacity
+- Flat `#090304` surface, 1px cyan border at 18% opacity
 - Corner bracket `::before`/`::after` accents on key panels
-- Hover: border → full `#00e5ff`, background → `rgba(0,229,255,0.08)`
+- Hover: border → full `#e3264a`, background → `rgba(184,15,46,0.08)`
 
 ### Buttons
 - Sharp rectangles, 0px border-radius
-- Primary: `border: 1px solid #00e5ff`, transparent bg, cyan text
-- Hover: bg → `rgba(0,229,255,0.08)`, glow activates
+- Primary: `border: 1px solid #e3264a`, transparent bg, cyan text
+- Hover: bg → `rgba(184,15,46,0.08)`, glow activates
 - Labels: uppercase, Rajdhani 600, letter-spacing 0.15em
 - NO gradient buttons. NO pill buttons. NO shadow buttons.
 

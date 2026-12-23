@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { PROJECTS } from "@/lib/projects";
+import { PROJECTS, CATEGORY_LABELS } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import ProjectOverlay from "./ProjectOverlay";
 import { useJarvisStore } from "@/lib/store";
@@ -17,7 +17,16 @@ interface ProjectsPanelProps {
 export default function ProjectsPanel(_props: ProjectsPanelProps) {
   const [selected, setSelected] = useState<Project | null>(null);
 
-  const { pingProjectId, pingProject, highlightSection, setHighlightSection } = useJarvisStore();
+  const { pingProjectId, pingProject, highlightSection, setHighlightSection, projectFilter, toggleProjectFilter } = useJarvisStore();
+  const requestedProject = useJarvisStore((s) => s.requestedProject);
+  const openProject = useJarvisStore((s) => s.openProject);
+  useEffect(() => {
+    if (!requestedProject) return;
+    const p = PROJECTS.find((x) => x.id === requestedProject);
+    if (p) setSelected(p);
+    openProject(null);
+  }, [requestedProject, openProject]);
+  const shown = projectFilter ? PROJECTS.filter((p) => p.category === projectFilter) : PROJECTS;
   const rowRefs  = useRef<Record<string, HTMLButtonElement | null>>({});
   const pinging  = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const isHighlighted = highlightSection === SECTION_ID;
@@ -48,48 +57,64 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
   return (
     <>
       <motion.div
-        className="relative bg-[#050a0a]"
+        className="panel-scan relative bg-[#090304]"
+        data-section="projects"
         animate={isHighlighted
-          ? { boxShadow: ["inset 0 0 8px rgba(0,229,255,0.05)", "0 0 20px rgba(0,229,255,0.5)", "inset 0 0 8px rgba(0,229,255,0.05)"] }
-          : { boxShadow: "inset 0 0 8px rgba(0,229,255,0.05)" }
+          ? { boxShadow: ["inset 0 0 8px rgba(184,15,46,0.05)", "0 0 20px rgba(184,15,46,0.5)", "inset 0 0 8px rgba(184,15,46,0.05)"] }
+          : { boxShadow: "inset 0 0 8px rgba(184,15,46,0.05)" }
         }
         transition={{ duration: 0.8 }}
-        style={{ border: `1px solid ${isHighlighted ? "#00e5ff" : "rgba(0,229,255,0.25)"}` }}
+        style={{ border: `1px solid ${isHighlighted ? "#b80f2e" : "rgba(184,15,46,0.25)"}` }}
       >
         <span
           aria-hidden
           className="absolute top-[-1px] left-[-1px] w-3 h-3 pointer-events-none"
-          style={{ borderTop: "2px solid #00e5ff", borderLeft: "2px solid #00e5ff" }}
+          style={{ borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e" }}
         />
 
-        <p className="font-mono text-[0.65rem] tracking-[0.2em] text-[#00b8cc] uppercase px-4 pt-4 pb-0 mb-3">
+        <div className="flex items-center justify-between pr-3">
+          <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase px-4 pt-4 pb-0 mb-3">
           // ACTIVE_PROJECTS
-        </p>
+        </h2>
+          {projectFilter && (
+            <button
+              type="button"
+              onClick={() => toggleProjectFilter(projectFilter)}
+              className="font-mono text-[0.8rem] tracking-[0.15em] uppercase text-[#e3264a] mt-1 px-1 min-h-[28px] hover:bg-[rgba(184,15,46,0.08)]"
+              aria-label="Clear project filter"
+            >
+              {CATEGORY_LABELS[projectFilter]} [&times;]
+            </button>
+          )}
+        </div>
 
         <div className="pb-2">
-          {PROJECTS.map((p) => (
+          {shown.map((p) => (
             <button
               key={p.id}
               ref={(el) => { rowRefs.current[p.id] = el; }}
               onClick={() => setSelected(p)}
               aria-label={`Open ${p.name} project details`}
-              className="w-full flex items-center gap-3 px-4 py-[6px] text-left group transition-colors duration-150 hover:bg-[rgba(0,229,255,0.07)] focus-visible:bg-[rgba(0,229,255,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#00e5ff] focus-visible:-outline-offset-1"
-              style={{ borderTop: "1px solid rgba(0,229,255,0.08)" }}
+              className="glitch-hover w-full flex items-center gap-3 px-4 py-[10px] text-left group transition-colors duration-150 hover:bg-[rgba(184,15,46,0.07)] focus-visible:bg-[rgba(184,15,46,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e] focus-visible:-outline-offset-1"
+              style={{ borderTop: "1px solid rgba(184,15,46,0.08)" }}
             >
-              <span className="font-mono text-[0.58rem] tracking-[0.1em] text-[#00b8cc] shrink-0 w-4 tabular-nums">
+              <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#c2a5ac] shrink-0 w-6 tabular-nums self-start mt-[3px]">
                 {p.id}
               </span>
+              <span className="min-w-0 flex-1">
               <span
-                className="font-ui font-semibold text-[0.88rem] tracking-[0.05em] text-white group-hover:text-[#00e5ff] uppercase transition-colors duration-150 leading-tight"
+                className="block glitch-text font-ui font-semibold text-[1.2rem] tracking-[0.05em] text-white group-hover:text-[#e3264a] uppercase transition-colors duration-150 leading-tight"
                 style={{ textShadow: "0 0 8px rgba(255,255,255,0.08)" }}
               >
                 {p.name}
               </span>
-              <span className="ml-auto flex items-center gap-2 shrink-0 font-mono text-[0.6rem] tracking-[0.15em] uppercase">
-                <span className="text-[#00e5ff] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150">
+                <span className="block font-ui text-[1.05rem] leading-[1.35] text-[#e9e0e2] mt-[2px]">{p.summary}</span>
+              </span>
+              <span className="ml-auto flex items-center gap-2 shrink-0 font-mono text-[0.8rem] tracking-[0.15em] uppercase">
+                <span className="hidden sm:inline text-[#ba84b8] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150">
                   OPEN
                 </span>
-                <span className="text-[#00b8cc] group-hover:text-[#00e5ff] group-hover:translate-x-[2px] transition-all duration-150">
+                <span className="text-[#c2a5ac] group-hover:text-[#ba84b8] group-hover:translate-x-[2px] transition-all duration-150">
                   &rarr;
                 </span>
               </span>
