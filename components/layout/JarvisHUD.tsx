@@ -13,7 +13,10 @@ import { scrollStore } from "@/lib/scrollProgress";
 // staggered by --hud-delay, driven by --hud-on from HudStage). One page-wide
 // scroll: no independently scrolling columns; on desktop the center column
 // (reactor + chat) stays in view while the sidebars scroll past.
-export default function JarvisHUD() {
+type Side = React.ComponentType<{ booted: boolean }>;
+interface Props { Left?: Side; Right?: Side; Id?: React.ComponentType<{ target?: boolean }> }
+
+export default function JarvisHUD({ Left = LeftSidebar, Right = RightSidebar, Id = OperatorIDPanel }: Props) {
   // `booted` latches once the HUD has powered on: starts gauge fills, the
   // panel stagger and the JARVIS greeting.
   const [booted, setBooted] = useState(false);
@@ -31,18 +34,18 @@ export default function JarvisHUD() {
 
       {/* Phones: name first, so the operator card has a place to land. */}
       <div className="md:hidden px-3 pt-3 hud-power" style={{ ["--hud-delay" as string]: 0.1 }}>
-        <OperatorIDPanel target />
+        <Id target />
       </div>
 
       <div className="hud-grid">
         <div className="hud-power hud-col-left" style={{ ["--hud-delay" as string]: 0 }}>
-          <LeftSidebar booted={booted} />
+          <Left booted={booted} />
         </div>
         <div className="hud-power hud-center" style={{ ["--hud-delay" as string]: 0.05 }}>
           <CenterPanel booted={booted} />
         </div>
         <div className="hud-power hud-col-right" style={{ ["--hud-delay" as string]: 0.06 }}>
-          <RightSidebar booted={booted} />
+          <Right booted={booted} />
         </div>
       </div>
 

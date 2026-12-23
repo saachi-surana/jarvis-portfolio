@@ -29,7 +29,7 @@ export interface ModelRefs {
   attract: React.MutableRefObject<Attract>;
 }
 
-interface Props {
+export interface ReactorModelProps {
   refs: ModelRefs;
   navEnabled: boolean;   // ring hover/click only once the HUD is on
   labels: "none" | "splash" | "hud";
@@ -39,7 +39,7 @@ interface Props {
 
 // The arc reactor itself. Placement, dive and power-on are applied from
 // outside (ReactorRig) to the forwarded root group and the refs.
-const ReactorModel = forwardRef<THREE.Group, Props>(function ReactorModel(
+const ReactorModel = forwardRef<THREE.Group, ReactorModelProps>(function ReactorModel(
   { refs, navEnabled, labels, spinUp, particleCount }, root,
 ) {
   const [hovered, setHovered] = useState(false);
@@ -90,4 +90,5 @@ const ReactorModel = forwardRef<THREE.Group, Props>(function ReactorModel(
   );
 });
 
+export type ReactorModelType = typeof ReactorModel;
 export default ReactorModel;

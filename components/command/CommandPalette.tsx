@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { buildCommands, matchCommands } from "@/lib/commands";
+import { useProfile } from "@/lib/profile";
 import { usePaletteHotkey } from "./usePaletteHotkey";
 import PaletteList from "./PaletteList";
 
@@ -11,12 +12,13 @@ import PaletteList from "./PaletteList";
 // body so it sits above the HUD and the canvas labels.
 export default function CommandPalette() {
   const router = useRouter();
+  const me = useProfile();
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
-  const cmds = useMemo(() => buildCommands(router), [router]);
+  const cmds = useMemo(() => (me ? me.commands() : buildCommands(router)), [router, me]);
   const shown = useMemo(() => matchCommands(cmds, q), [cmds, q]);
 
   usePaletteHotkey(open, setOpen);

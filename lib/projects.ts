@@ -10,15 +10,16 @@ export interface Project {
   award?: string;
   team?: string;
   stack: string[];
-  github: string;
+  github?: string;
   githubLabel?: string;
   live?: string;
   image?: string;        // 16:10 screenshot under /public; omitted = no slot shown
+  photos?: { src: string; width: number; height: number; alt: string }[]; // /arhan builds
   category: ProjectCategory; // HUD dial filter (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY)
 }
 
-export type ProjectCategory = "ml" | "systems" | "fullstack";
-export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
+export type ProjectCategory = "ml" | "systems" | "fullstack" | "robotics" | "lego" | "mini"; // last three: /arhan
+export const CATEGORY_LABELS: Record<string, string> = {
   ml: "ML / AI", systems: "SYSTEMS", fullstack: "FULL-STACK",
 };
 

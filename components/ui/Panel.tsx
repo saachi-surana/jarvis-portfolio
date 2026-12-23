@@ -69,9 +69,9 @@ export default function Panel({
           className="absolute bottom-[-1px] right-[-1px] pointer-events-none"
           style={{
             width: 16, height: 16,
-            borderBottom: "2px solid #8e2a80",
-            borderRight: "2px solid #8e2a80",
-            filter: "drop-shadow(0 0 5px #b034a0)",
+            borderBottom: "2px solid var(--accent, #8e2a80)",
+            borderRight: "2px solid var(--accent, #8e2a80)",
+            filter: "drop-shadow(0 0 5px var(--accent-lit, #b034a0))",
           }}
         />
       )}

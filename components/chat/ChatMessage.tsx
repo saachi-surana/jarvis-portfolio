@@ -52,7 +52,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
     >
       <span
         className="font-mono text-[0.8rem] tracking-[0.25em] uppercase select-none"
-        style={{ color: isJarvis ? "#ba84b8" : "#b3a3a7", textShadow: isJarvis ? "0 0 10px rgba(176,52,158,0.95)" : undefined }}
+        style={{ color: isJarvis ? "var(--accent-text, #ba84b8)" : "#b3a3a7", textShadow: isJarvis ? "0 0 10px var(--accent-lit, rgba(176,52,158,0.95))" : undefined }}
       >
         {isJarvis ? "J.A.R.V.I.S" : "YOU"}
       </span>
@@ -85,7 +85,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
         {isJarvis && !message.done && (
           <span
             className="animate-pulse inline-block ml-[1px]"
-            style={{ color: "#ba84b8" }}
+            style={{ color: "var(--accent-text, #ba84b8)" }}
             aria-hidden
           >
             &#x2588;

@@ -7,17 +7,20 @@ import { EffectComposer, Bloom, ChromaticAberration, Vignette } from "@react-thr
 import * as THREE from "three";
 import { scrollStore } from "@/lib/scrollProgress";
 import ReactorRig from "./ReactorRig";
+import type { ReactorModelType } from "./ReactorModel";
 import DemandDriver from "./DemandDriver";
 import { sceneConfig } from "./sceneConfig";
 
-const BASE_BLOOM = 1.6;
+const BLOOM = { intensity: 1.6, threshold: 1 };
 
 // The ONE persistent canvas: fixed behind all HTML, aria-hidden. Pointer
 // events come from document.body so rings stay clickable through the HUD's
 // transparent reactor slot. Stops rendering once the HUD reactor slot is off
 // screen (browsers also pause it in hidden tabs). Low-power devices (software
 // GL, reduced motion) render on demand with a lighter effect chain.
-export default function SceneCanvas({ onReady }: { onReady: () => void }) {
+interface Props { onReady: () => void; Model?: ReactorModelType; bloom?: typeof BLOOM }
+
+export default function SceneCanvas({ onReady, Model, bloom = BLOOM }: Props) {
   const bloomRef = useRef<{ intensity: number } | null>(null);
   const [active, setActive] = useState(true);
   const [cfg] = useState(sceneConfig);
@@ -61,19 +64,19 @@ export default function SceneCanvas({ onReady }: { onReady: () => void }) {
       <Suspense fallback={null}>
         <ReactorRig reduced={cfg.reduced} fx={!cfg.lowPower} caRef={caOffset}
           particleCount={cfg.particles}
-          bloomRef={bloomRef} baseBloom={BASE_BLOOM} />
+          bloomRef={bloomRef} baseBloom={bloom.intensity} Model={Model} />
       </Suspense>
       {/* Selective bloom: only materials pushed above 1 (toneMapped={false}
           emissives: rings, core) glow. Short chain, no MSAA. */}
       {cfg.effects === "full" ? (
         <EffectComposer multisampling={0}>
-          <Bloom ref={bloomRef as never} mipmapBlur intensity={BASE_BLOOM} luminanceThreshold={1} luminanceSmoothing={0.3} />
+          <Bloom ref={bloomRef as never} mipmapBlur intensity={bloom.intensity} luminanceThreshold={bloom.threshold} luminanceSmoothing={0.3} />
           <ChromaticAberration offset={caOffset.current} radialModulation={false} modulationOffset={0} />
           <Vignette eskil={false} offset={0.15} darkness={0.85} />
         </EffectComposer>
       ) : (
         <EffectComposer multisampling={0}>
-          <Bloom ref={bloomRef as never} mipmapBlur intensity={BASE_BLOOM} luminanceThreshold={1} luminanceSmoothing={0.3} />
+          <Bloom ref={bloomRef as never} mipmapBlur intensity={bloom.intensity} luminanceThreshold={bloom.threshold} luminanceSmoothing={0.3} />
         </EffectComposer>
       )}
     </Canvas>

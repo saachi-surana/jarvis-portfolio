@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { EASE_REVEAL } from "@/lib/animations";
+import { useProfile } from "@/lib/profile";
 import { OverlayDataRow, OverlayLinkRow } from "./OperatorOverlayRows";
 
 interface OperatorOverlayProps {
@@ -10,6 +11,7 @@ interface OperatorOverlayProps {
 }
 
 export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
+  const about = useProfile()?.about;
   useEffect(() => {
     const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", handler);
@@ -47,6 +49,11 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
             </button>
           </div>
 
+          {about ? (
+            <div className="mb-5">
+              {about.rows.map((r) => <OverlayDataRow key={r.label} label={r.label} value={r.value} valueColor={r.color} />)}
+            </div>
+          ) : (<>
           <div className="grid grid-cols-1 gap-x-8 gap-y-0 mb-5">
             <OverlayDataRow label="OPERATOR_ID" value="SAACHI SURANA"               valueColor="white" />
             <OverlayDataRow label="DEGREE"      value="B.S. CS & DATA SCIENCE"      valueColor="white" />
@@ -62,9 +69,10 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
             <OverlayLinkRow label="GITHUB"           display="saachi-surana"                 href="https://github.com/saachi-surana" external />
           </div>
 
+          </>)}
+
           <p className="font-ui text-[1.1rem] text-[#e9e0e2] leading-relaxed tracking-[0.02em]">
-            Computer Science and Data Science student at UW Seattle. Building AI systems,
-            local inference pipelines, and things that feel alive.
+            {about?.bio ?? "Computer Science and Data Science student at UW Seattle. Building AI systems, local inference pipelines, and things that feel alive."}
           </p>
         </div>
       </motion.div>

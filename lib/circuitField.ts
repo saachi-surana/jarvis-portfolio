@@ -14,11 +14,22 @@ interface Trace { x: number; y: number; d: number; left: number; next: number; p
 interface Node { x: number; y: number; t: number; size: number }
 export interface Point { x: number; y: number }
 
-export class CircuitField {
+// What the cursor overlay draws: circuits here, molecules on /arhan.
+export interface CursorField {
+  readonly alive: boolean;
+  move(px: number, py: number, now: number, density?: number): void;
+  pulse(px: number, py: number, now: number): void;
+  leave(): void;
+  step(now: number, target: Point | null): void;
+  draw(ctx: CanvasRenderingContext2D, now: number, strength: number): void;
+}
+
+export class CircuitField implements CursorField {
   private segments: Segment[] = [];
   private traces: Trace[] = [];
   private nodes: Node[] = [];
   private lastCell: Point | null = null;
+  constructor(private accent = "#9c3790") {}
 
   get alive() { return this.segments.length + this.traces.length + this.nodes.length > 0; }
 
@@ -83,7 +94,7 @@ export class CircuitField {
     for (const s of this.segments) {
       const a = 1 - Math.max(0, now - s.t) / FADE_MS;
       ctx.globalAlpha = a * a * strength;
-      ctx.strokeStyle = s.purple ? "#9c3790" : "#d41233";
+      ctx.strokeStyle = s.purple ? this.accent : "#d41233";
       ctx.beginPath();
       ctx.moveTo(s.x * CELL, s.y * CELL);
       ctx.lineTo((s.x + DIRS[s.d][0]) * CELL, (s.y + DIRS[s.d][1]) * CELL);

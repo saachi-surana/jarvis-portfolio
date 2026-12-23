@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect } from "react";
 import { GlitchTitle } from "@/components/effects/GlitchEffect";
+import { useProfile } from "@/lib/profile";
 import ContactButton from "./ContactButton";
 import { scrollToTop } from "@/lib/scrollProgress";
 
 export default function TopBar() {
+  const me = useProfile();
   // Single-page architecture: the splash and HUD are stacked sections on the
   // same URL. "// HOME" / Escape scroll back up to the splash — no routing.
   const goHome = useCallback(() => {
@@ -66,7 +68,7 @@ export default function TopBar() {
           >
             // CMD <span className="ml-1 text-[#c2a5ac]">&#8984;K</span>
           </button>
-          <ContactButton />
+          {!me && <ContactButton />}
           <span className="font-mono text-[0.85rem] text-[#b3a3a7] tracking-[0.2em] uppercase hidden xl:inline">
             // SYSTEM ONLINE
           </span>

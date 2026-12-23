@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { PROJECTS, CATEGORY_LABELS } from "@/lib/projects";
 import type { Project } from "@/lib/projects";
 import ProjectOverlay from "./ProjectOverlay";
+import { useProfile } from "@/lib/profile";
 import { useJarvisStore } from "@/lib/store";
 
 const SECTION_ID = "projects";
@@ -16,17 +17,19 @@ interface ProjectsPanelProps {
 
 export default function ProjectsPanel(_props: ProjectsPanelProps) {
   const [selected, setSelected] = useState<Project | null>(null);
+  const me = useProfile();
+  const all = me?.projects ?? PROJECTS;
 
   const { pingProjectId, pingProject, highlightSection, setHighlightSection, projectFilter, toggleProjectFilter } = useJarvisStore();
   const requestedProject = useJarvisStore((s) => s.requestedProject);
   const openProject = useJarvisStore((s) => s.openProject);
   useEffect(() => {
     if (!requestedProject) return;
-    const p = PROJECTS.find((x) => x.id === requestedProject);
+    const p = all.find((x) => x.id === requestedProject);
     if (p) setSelected(p);
     openProject(null);
-  }, [requestedProject, openProject]);
-  const shown = projectFilter ? PROJECTS.filter((p) => p.category === projectFilter) : PROJECTS;
+  }, [requestedProject, openProject, all]);
+  const shown = projectFilter ? all.filter((p) => p.category === projectFilter) : all;
   const rowRefs  = useRef<Record<string, HTMLButtonElement | null>>({});
   const pinging  = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const isHighlighted = highlightSection === SECTION_ID;
@@ -74,7 +77,7 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
 
         <div className="flex items-center justify-between pr-3">
           <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase px-4 pt-4 pb-0 mb-3">
-          // ACTIVE_PROJECTS
+          {me?.projectsLabel ?? "// ACTIVE_PROJECTS"}
         </h2>
           {projectFilter && (
             <button
@@ -83,7 +86,7 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               className="font-mono text-[0.8rem] tracking-[0.15em] uppercase text-[#e3264a] mt-1 px-1 min-h-[28px] hover:bg-[rgba(184,15,46,0.08)]"
               aria-label="Clear project filter"
             >
-              {CATEGORY_LABELS[projectFilter]} [&times;]
+              {(me?.categories ?? CATEGORY_LABELS)[projectFilter]} [&times;]
             </button>
           )}
         </div>
@@ -111,10 +114,10 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
                 <span className="block font-ui text-[1.05rem] leading-[1.35] text-[#e9e0e2] mt-[2px]">{p.summary}</span>
               </span>
               <span className="ml-auto flex items-center gap-2 shrink-0 font-mono text-[0.8rem] tracking-[0.15em] uppercase">
-                <span className="hidden sm:inline text-[#ba84b8] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150">
+                <span className="hidden sm:inline text-[var(--accent-text,#ba84b8)] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150">
                   OPEN
                 </span>
-                <span className="text-[#c2a5ac] group-hover:text-[#ba84b8] group-hover:translate-x-[2px] transition-all duration-150">
+                <span className="text-[#c2a5ac] group-hover:text-[var(--accent-text,#ba84b8)] group-hover:translate-x-[2px] transition-all duration-150">
                   &rarr;
                 </span>
               </span>

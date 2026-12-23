@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { scrollStore } from "@/lib/scrollProgress";
 import { SceneBoundary, hasWebGL } from "./SceneBoundary";
 
 const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false, loading: () => null });
+const GearCanvas = dynamic(() => import("@/components/arhan/scene/GearCanvas"), { ssr: false, loading: () => null });
 
 // Fixed background layer: a static poster of the reactor paints first (no
 // JS needed). Three.js loads once the boot overlay is done (it hides the
@@ -15,10 +16,12 @@ const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false, loading
 // HUD reactor box.
 const showStill = () => { document.documentElement.dataset.no3d = "1"; };
 
-export default function SceneLayer() {
+export default function SceneLayer({ drawing }: { drawing?: ReactNode }) {
+  const Canvas = drawing ? GearCanvas : SceneCanvas; // /arhan passes its own still
+
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
-  const poster = useRef<HTMLImageElement>(null);
+  const poster = useRef<HTMLImageElement & HTMLDivElement>(null);
 
   // The poster only matches the splash framing. If someone scrolls into the HUD
   // before the live canvas is up, hide it rather than show it off-center.
@@ -50,7 +53,8 @@ export default function SceneLayer() {
 
   return (
     <div aria-hidden className="scene-layer fixed inset-x-0 top-0 z-0 isolate bg-black pointer-events-none">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {drawing ? <div ref={poster} className="scene-poster scene-drawing" style={{ opacity: ready ? 0 : 1 }}>{drawing}</div> : (
+      /* eslint-disable-next-line @next/next/no-img-element */
       <img
         ref={poster}
         src="/reactor-poster.jpg"
@@ -60,10 +64,10 @@ export default function SceneLayer() {
         fetchPriority="high"
         className="scene-poster"
         style={{ opacity: ready ? 0 : 1 }}
-      />
+      />)}
       {load && (
         <SceneBoundary onFail={() => { setReady(false); showStill(); }}>
-          <SceneCanvas onReady={() => setReady(true)} />
+          <Canvas onReady={() => setReady(true)} />
         </SceneBoundary>
       )}
     </div>

@@ -13,18 +13,19 @@ import { MODE_SPEED_MULT } from "@/lib/constants";
 export interface Attract { point: THREE.Vector3; strength: number }
 const ATTRACT_R = 2.2;
 const tmp = new THREE.Vector3();
+// Lighter than the UI palette: single-pixel dots in dark red vanish on black.
+const COLORS = ["#ff3350", "#c25ab4", "#c4142e"];
 
-export function Particles({ count = 2000, mode, attract }: { count?: number; mode: ReactorMode; attract?: React.MutableRefObject<Attract> }) {
+export function Particles({ count = 2000, mode, attract, colors = COLORS, scale }: { count?: number; colors?: string[]; scale?: { current: number }; mode: ReactorMode; attract?: React.MutableRefObject<Attract> }) {
   const ref = useRef<THREE.Points>(null!);
 
   const geo = useMemo(() => {
     const g   = new THREE.BufferGeometry();
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    // Lighter than the UI palette: single-pixel dots in dark red vanish on black.
-    const cyan   = new THREE.Color("#ff3350");
-    const purple = new THREE.Color("#c25ab4");
-    const dim    = new THREE.Color("#c4142e");
+    const cyan   = new THREE.Color(colors[0]);
+    const purple = new THREE.Color(colors[1]);
+    const dim    = new THREE.Color(colors[2]);
 
     for (let i = 0; i < count; i++) {
       if (Math.random() < 0.45) {
@@ -52,7 +53,7 @@ export function Particles({ count = 2000, mode, attract }: { count?: number; mod
     g.userData.base = pos.slice();
     g.setAttribute("color",    new THREE.BufferAttribute(col, 3));
     return g;
-  }, [count]);
+  }, [count, colors]);
 
   useFrame(({ clock }, delta) => {
     const t = clock.getElapsedTime();
@@ -61,7 +62,7 @@ export function Particles({ count = 2000, mode, attract }: { count?: number; mod
     const mat = ref.current.material as THREE.PointsMaterial;
     const targetOpacity = mode === "stealth" ? 0.18 : mode === "overdrive" ? 1 : 0.9;
     mat.opacity += (targetOpacity - mat.opacity) * 3 * delta;
-    mat.size = 0.022 + Math.sin(t * 1.2) * 0.003;
+    mat.size = (0.022 + Math.sin(t * 1.2) * 0.003) * (scale?.current ?? 1);
 
     const a = attract?.current;
     const arr = geo.attributes.position.array as Float32Array;

@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef } from "react";
+import { useProfile } from "@/lib/profile";
 import { scrollToHud } from "@/lib/scrollProgress";
 
 // Splash call to action. A docked HUD plate: ≥640px at the bottom center under
@@ -9,6 +10,7 @@ import { scrollToHud } from "@/lib/scrollProgress";
 // line) and data-moving (swaps the text once scrolling starts).
 const ScrollIndicator = forwardRef<HTMLButtonElement, { visible: boolean }>(
   function ScrollIndicator({ visible }, ref) {
+    const cue = useProfile()?.cue;
     return (
       <button
         ref={ref}
@@ -17,10 +19,10 @@ const ScrollIndicator = forwardRef<HTMLButtonElement, { visible: boolean }>(
         className="scroll-cue"
         data-visible={visible ? "1" : "0"}
         tabIndex={visible ? 0 : -1}
-        aria-label="Scroll down to enter the portfolio"
+        aria-label={cue?.label ?? "Scroll down to enter the portfolio"}
       >
         <span className="scroll-cue-idle">
-          Scroll<span className="hidden sm:inline"> to enter</span>
+          {cue?.idle ?? <>Scroll<span className="hidden sm:inline"> to enter</span></>}
         </span>
         <span className="scroll-cue-moving" aria-hidden>
           Keep<span className="hidden sm:inline"> scrolling</span>

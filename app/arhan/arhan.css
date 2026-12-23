@@ -1,74 +1,28 @@
-/* /arhan only. Everything is scoped under .arhan so Saachi's site is untouched.
-   #740505 and #3820d8 are too dark for text on black (1.8:1 and 2.4:1), so
-   they are used for fills, borders and glows. Text is white or a light tint. */
-.arhan {
-  --a-red: #740505;
-  --a-indigo: #3820d8;
-  --a-panel: #1a0202;
-  --a-tint: #f3dada;   /* body text: 8.9:1 on --a-red, 15:1 on panels */
-  --a-label: #d6d0ff;  /* labels: 8.1:1 on --a-red, 13.6:1 on panels */
-  min-height: 100vh; min-height: 100svh;
-  color: #fff;
-  background: radial-gradient(ellipse 90% 60vh at 85% 0, rgba(116,5,5,0.55), transparent 70%), #000;
-  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+/* /arhan only. The page is the main site's interface; this swaps the raspberry
+   accent for his indigo and adds the few parts that are his.
+   #740505 and #3820d8 are too dark for text on black: borders and glows only.
+   On :root because pop-ups are portaled to <body>. */
+:root:has(.arhan) {
+  --accent: #3820d8;
+  --accent-lit: #6a50ff;
+  --accent-haze: rgba(70, 48, 230, 0.42);
+  --accent-text: #b9adff; /* 9.9:1 on black */
 }
-.arhan :focus-visible { outline: 2px solid var(--a-label); outline-offset: 2px; }
-.arhan ::selection { background: var(--a-indigo); color: #fff; }
-.a-label {
-  font-family: var(--font-space-mono), monospace; font-size: 0.85rem; line-height: 1.4;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--a-label);
+/* The shared red text is 4.47:1 on panels; this is 4.8:1. */
+:root:has(.arhan) .text-\[\#e3264a\]:not(:hover) { color: #ec2c50; }
+.scene-drawing { -webkit-mask-image: none; mask-image: none; }
+html[data-no3d="1"]:has(.arhan) [data-reactor-slot] { background: none; }
+html[data-no3d="1"]:has(.arhan) [data-reactor-slot]::before {
+  content: ""; position: absolute; inset: 8%; background: url("/arhan-icon.svg") center / contain no-repeat;
 }
 
-/* Panel: Saachi's HUD panel shape with an indigo bracket pair */
-.a-panel {
-  position: relative; background: var(--a-panel); border: 1px solid var(--a-red);
-  box-shadow: inset 0 0 28px rgba(116,5,5,0.45);
+/* Service counter: ticks fill as it counts */
+.a-gauge {
+  display: block; height: 20px; margin-top: 0.9rem;
+  background: linear-gradient(90deg, #b80f2e, var(--accent-lit)) 0 0 / calc(var(--fill) * 100%) 100% no-repeat, rgba(255, 255, 255, 0.14);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 9px); mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 9px);
 }
-.a-panel::before, .a-panel::after {
-  content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none;
-  filter: drop-shadow(0 0 6px var(--a-indigo));
-}
-.a-panel::before { top: -2px; left: -2px; border-top: 3px solid var(--a-indigo); border-left: 3px solid var(--a-indigo); }
-.a-panel::after { bottom: -2px; right: -2px; border-bottom: 3px solid var(--a-indigo); border-right: 3px solid var(--a-indigo); }
-.a-solid { background: var(--a-red); box-shadow: 0 0 40px rgba(116,5,5,0.6); }
-.a-chip {
-  display: inline-block; background: var(--a-indigo); color: #fff; padding: 4px 9px;
-  font-family: var(--font-space-mono), monospace; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase;
-}
-
-/* Index: two columns on phones, a sticky rail beside the content on laptops */
-.a-body { display: grid; gap: 2.5rem; margin-top: 1rem; }
-.a-index a {
-  display: flex; gap: 0.75rem; align-items: center; min-height: 44px; padding: 0 0.75rem;
-  font-family: var(--font-space-mono), monospace; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: #fff;
-  border-left: 3px solid var(--a-red);
-}
-.a-index a:hover { background: var(--a-red); border-left-color: var(--a-indigo); }
-.a-index ol { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.arhan section { scroll-margin-top: 1rem; }
-@media (min-width: 1024px) {
-  .arhan { padding-left: 2rem; padding-right: 2rem; }
-  .a-body { grid-template-columns: 210px minmax(0, 1fr); gap: 2.5rem; }
-  .a-index { position: sticky; top: 1.5rem; align-self: start; }
-  .a-index ol { grid-template-columns: 1fr; }
-}
-@media (max-width: 399px) { .a-index a { padding: 0 0.5rem; gap: 0.5rem; font-size: 0.8rem; letter-spacing: 0; } }
-
-/* Dials: cells, machines, markets */
-.a-spin { transform-box: view-box; transform-origin: 100px 100px; animation: a-spin 40s linear infinite; }
-.a-spin-rev { animation-direction: reverse; animation-duration: 28s; }
-.a-gear { transform-box: fill-box; transform-origin: center; animation: a-spin 14s linear infinite; }
-.a-gear-small { animation-direction: reverse; animation-duration: 8.4s; }
-.a-drift { animation: a-drift 6s ease-in-out infinite alternate; }
-@keyframes a-spin { to { transform: rotate(360deg); } }
-@keyframes a-drift { to { transform: translate(5px, -4px); } }
-
-/* Photography: columns, each photo at its own shape */
-.a-photos { columns: 1; column-gap: 12px; }
-.a-photos > * { break-inside: avoid; margin-bottom: 12px; }
-@media (min-width: 640px) { .a-photos { columns: 2; } }
-@media (min-width: 1280px) { .a-photos { columns: 3; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .arhan *, .arhan *::before, .arhan *::after { animation: none !important; transition: none !important; }
-}
+.a-photos { columns: 2; column-gap: 8px; }
+.a-photos > * { break-inside: avoid; margin-bottom: 8px; }
+.a-spin { animation: dial-spin 60s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .a-spin { animation: none; } }

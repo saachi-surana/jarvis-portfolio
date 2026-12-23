@@ -16,5 +16,11 @@ export async function noWebGL(dir: string, fails: Failures) {
   await page.screenshot({ path: `${dir}/no3d-hud.png` });
   if (!(await page.getByText("// ACTIVE_PROJECTS").first().isVisible().catch(() => false))) fails.push("no WebGL: projects are not visible");
   if ((await page.title()) !== "Saachi Surana") fails.push("no WebGL: page crashed");
+  await page.goto(`${BASE}/arhan`);
+  await waitForBoot(page);
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${dir}/no3d-arhan.png` });
+  if ((await page.title()) !== "Arhan Surana") fails.push("no WebGL: /arhan crashed");
+  if (!(await page.locator(".scene-drawing svg").isVisible())) fails.push("no WebGL: /arhan has no drawn reactor");
   await b.close();
 }

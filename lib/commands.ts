@@ -10,10 +10,10 @@ import { selfDestruct } from "@/components/command/EasterEggs";
 export interface Command { id: string; group: string; label: string; hint?: string; run: () => void }
 
 const store = () => useJarvisStore.getState();
-const inHud = (then: () => void) => {
+export const inHud = (then: () => void) => {
   if (scrollStore.getState().p < 1) { scrollToHud(false); setTimeout(then, 120); } else then();
 };
-const scrollToSection = (sel: string) => inHud(() => {
+export const scrollToSection = (sel: string) => inHud(() => {
   const el = document.querySelector<HTMLElement>(sel);
   if (!el) return;
   const y = el.getBoundingClientRect().top + window.scrollY - 64;
@@ -45,12 +45,17 @@ export function buildCommands(router: { push: (href: string) => void }): Command
     { id: "github", group: "CONTACT", label: "GITHUB", hint: "github.com/saachi-surana", run: () => openTab(PERSON.github) },
     { id: "linkedin", group: "CONTACT", label: "LINKEDIN", hint: "linkedin.com/in/saachi-surana", run: () => openTab(PERSON.linkedin) },
   ];
+  const reactor = reactorCommands();
+  return [...nav, ...projects, ...pages, ...filters, ...contact, ...reactor];
+}
+
+export function reactorCommands(): Command[] {
   const modes: [ReactorMode, string][] = [["online", "ONLINE"], ["red-alert", "RED ALERT"], ["stealth", "STEALTH"], ["overdrive", "OVERDRIVE"]];
   const reactor: Command[] = modes.map(([m, l]) => ({
     id: `mode-${m}`, group: "REACTOR", label: `REACTOR // ${l}`, run: () => store().setReactorMode(m),
   }));
   reactor.push({ id: "self-destruct", group: "REACTOR", label: "SELF DESTRUCT", hint: "not recommended", run: () => inHud(selfDestruct) });
-  return [...nav, ...projects, ...pages, ...filters, ...contact, ...reactor];
+  return reactor;
 }
 
 export function matchCommands(cmds: Command[], q: string): Command[] {

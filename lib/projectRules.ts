@@ -33,7 +33,7 @@ function briefing(p: Project): string {
   if (p.built?.length) lines.push(`Saachi built: ${p.built.join("; ")}.`);
   if (p.award) lines.push(`Awards: ${p.award}`);
   if (p.stack.length) lines.push(`Stack: ${p.stack.join(", ")}.`);
-  lines.push(`[LINK: ${stripProtocol(p.github)}]`);
+  if (p.github) lines.push(`[LINK: ${stripProtocol(p.github)}]`);
   if (p.live) lines.push(`[LINK: ${stripProtocol(p.live)}]`);
   return lines.join("\n");
 }

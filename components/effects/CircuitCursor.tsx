@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { CircuitField } from "@/lib/circuitField";
+import { CircuitField, type CursorField } from "@/lib/circuitField";
+import { useProfile } from "@/lib/profile";
 import { scrollStore } from "@/lib/scrollProgress";
 
 // Full-screen overlay for the circuit field (lib/circuitField.ts). Strong on
@@ -12,8 +13,14 @@ const SPLASH = 0.78;
 const QUIET = 0.28;
 const QUIET_DENSITY = 0.4; // share of traces that appear over content
 
-export default function CircuitCursor({ page = "home" }: { page?: "home" | "project" }) {
+interface Props {
+  page?: "home" | "project";
+  Field?: new (accent?: string) => CursorField; // /arhan grows molecules instead
+}
+
+export default function CircuitCursor({ page = "home", Field = CircuitField }: Props) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const trace = useProfile()?.accent.trace;
 
   useEffect(() => {
     const canvas = ref.current;
@@ -21,7 +28,7 @@ export default function CircuitCursor({ page = "home" }: { page?: "home" | "proj
     if (!canvas || !ctx) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const field = new CircuitField();
+    const field = new Field(trace);
     let raf = 0, w = 0, h = 0;
     const resize = () => {
       const dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -59,7 +66,7 @@ export default function CircuitCursor({ page = "home" }: { page?: "home" | "proj
       window.removeEventListener("pointerup", onLeave);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [page]);
+  }, [page, trace, Field]);
 
   return <canvas ref={ref} aria-hidden className="circuit-cursor" />;
 }

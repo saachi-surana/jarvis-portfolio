@@ -9,6 +9,7 @@ const ROW = "flex items-center justify-between px-4 py-3 font-ui font-semibold t
 const stop = (e: React.MouseEvent) => e.stopPropagation();
 
 export default function ProjectLinks({ project, showPage = false }: { project: Project; showPage?: boolean }) {
+  if (!project.github) return null;
   return (
     <div className="flex flex-col gap-2">
       <a href={project.github} target="_blank" rel="noopener noreferrer" onClick={stop}

@@ -5,6 +5,7 @@ import ChatMessage from "./ChatMessage";
 import ChatSuggestions from "./ChatSuggestions";
 import type { Message } from "./ChatMessage";
 import { getResponse, GREETING, PROJECT_PING_MAP } from "./responses";
+import { useProfile } from "@/lib/profile";
 import { useJarvisStore } from "@/lib/store";
 import { DUR_CHAT_CHAR } from "@/lib/constants";
 
@@ -16,6 +17,7 @@ interface JarvisChatProps {
 }
 
 export default function JarvisChat({ booted }: JarvisChatProps) {
+  const me = useProfile();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input,    setInput]    = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -56,9 +58,9 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
   useEffect(() => {
     if (!booted || greetedRef.current) return;
     greetedRef.current = true;
-    const tid = setTimeout(() => typeMessage(GREETING), 350);
+    const tid = setTimeout(() => typeMessage(me?.greeting ?? GREETING), 350);
     return () => clearTimeout(tid);
-  }, [booted, typeMessage]);
+  }, [booted, typeMessage, me]);
 
   // Consume pending messages queued by ring clicks
   useEffect(() => {
@@ -67,9 +69,7 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
     typeMessage(pendingMessage);
   }, [pendingMessage, isTyping, clearMessage, typeMessage]);
 
-  // Scroll the chat list to the bottom on new messages — scroll the container
-  // itself (NOT scrollIntoView, which would also scroll the window/page and
-  // jump past the splash section into the HUD on load).
+  // Scroll the list itself, NOT scrollIntoView (that also scrolls the page).
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
@@ -92,19 +92,19 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
     ]);
     setInput("");
 
-    const { response, mode, showAbout } = getResponse(trimmed);
+    const { response, mode, showAbout } = (me?.reply ?? getResponse)(trimmed);
 
     if (mode) setReactorMode(mode);
     if (showAbout) setShowAbout(true);
 
     // Ping the matching project row if this response mentions a project
     const upper = response.toUpperCase();
-    const pingEntry = Object.entries(PROJECT_PING_MAP).find(([name]) => upper.includes(name));
+    const pingEntry = Object.entries(me?.pings ?? PROJECT_PING_MAP).find(([name]) => upper.includes(name));
     if (pingEntry) pingProject(pingEntry[1]);
 
     const responseDelay = setTimeout(() => typeMessage(response), 280);
     timerRef.current = responseDelay;
-  }, [isTyping, typeMessage, setReactorMode, pingProject, setShowAbout]);
+  }, [isTyping, typeMessage, setReactorMode, pingProject, setShowAbout, me]);
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") submit(input);

@@ -1,4 +1,3 @@
-import type { ReactorMode } from "@/lib/store";
 import { type Rule, PROJECT_RULES } from "@/lib/projectRules";
 import { PROJECTS } from "@/lib/projects";
 import { hasPhrase } from "@/lib/chatMatch";
@@ -136,11 +135,8 @@ const RULES: Rule[] = [
     response: GREETING },
 ];
 
-export interface JarvisResponse {
-  response: string;
-  mode?: ReactorMode;
-  showAbout?: boolean;
-}
+export const MODE_RULES = RULES.filter((r) => r.mode); // shared with /arhan
+export type JarvisResponse = Omit<Rule, "keywords">;
 
 export function getResponse(input: string): JarvisResponse {
   for (const rule of RULES) {

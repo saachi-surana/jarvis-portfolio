@@ -3,12 +3,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useProfile } from "@/lib/profile";
 import { scrollToTop } from "@/lib/scrollProgress";
 
 // Footer. The live clock lives in the Clock panel, so the footer shows only
 // the date (it used to duplicate the clock). Every label is nowrap and the
 // lower-priority ones drop out on narrow screens instead of wrapping.
 export default function BottomBar() {
+  const me = useProfile();
   const [date, setDate] = useState("");
 
   useEffect(() => {
@@ -33,12 +35,12 @@ export default function BottomBar() {
         >
           // RESTART
         </button>
-        <span className={label}>// OPERATOR: SAACHI SURANA</span>
-        <span className={`${label} hidden 2xl:inline`}>CS &amp; DATA SCIENCE @ UW</span>
+        <span className={label}>// OPERATOR: {me ? `${me.first} ${me.last}` : "SAACHI SURANA"}</span>
+        <span className={`${label} hidden 2xl:inline`}>{me?.footer ?? "CS & DATA SCIENCE @ UW"}</span>
       </div>
 
       <span className="font-mono text-[0.8rem] tracking-[0.2em] text-[#b3a3a7] uppercase whitespace-nowrap hidden xl:inline">
-        DESIGNED &amp; BUILT BY SAACHI SURANA
+        {!me && "DESIGNED & BUILT BY SAACHI SURANA"}
       </span>
 
       <div className="flex items-center justify-end flex-1">

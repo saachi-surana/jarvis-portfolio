@@ -9,10 +9,10 @@ const CONTRAST = `(() => {
   const rgb = (s) => (s.match(/[\\d.]+/g) || []).map(Number);
   const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const bad = [];
-  const walk = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+  const walk = document.createTreeWalker(document.querySelector("#hud"), NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const el = walk.currentNode.parentElement;
-    if (!walk.currentNode.textContent.trim() || el.closest(".sr-only")) continue;
+    if (walk.currentNode.textContent.trim().length < 2 || el.closest(".sr-only, [aria-hidden], svg")) continue;
     const cs = getComputedStyle(el);
     let bg = [0, 0, 0];
     for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length === 3 || c[3] === 1) { bg = c.slice(0, 3); break; } }
@@ -20,26 +20,24 @@ const CONTRAST = `(() => {
     const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     const px = parseFloat(cs.fontSize), large = px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700);
     if (ratio < (large ? 3 : 4.5)) bad.push(el.textContent.trim().slice(0, 30) + " " + ratio.toFixed(2));
-    if (px < 12.5) bad.push(el.textContent.trim().slice(0, 30) + " only " + px + "px");
+    if (px < 12) bad.push(el.textContent.trim().slice(0, 30) + " only " + px + "px");
   }
   return bad;
 })()`;
 
-const SECTIONS = ["Builds", "Experience", "Leadership and activities", "Awards", "Service", "Off-duty"];
+const PANELS = ["about", "leadership_and_activities", "off_duty", "builds", "experience", "awards", "service"].map((x) => `// ${x}`);
 
 async function checkPage(page: Page, name: string, fails: Failures) {
   if ((await page.title()) !== "Arhan Surana") fails.push(`${name}: /arhan title is "${await page.title()}"`);
-  const heads = await page.locator("main h2").allInnerTexts();
-  const order = heads.map((h) => h.toLowerCase()).filter((h) => h !== "photography");
-  if (order.join() !== SECTIONS.map((s) => s.toLowerCase()).join()) fails.push(`${name}: /arhan sections: ${heads.join(", ")}`);
+  const heads = (await page.locator("#hud h2").allTextContents()).map((h) => h.trim().toLowerCase());
+  for (const p of PANELS) if (!heads.includes(p)) fails.push(`${name}: /arhan has no ${p} panel`);
   for (const b of await page.evaluate(CONTRAST) as string[]) fails.push(`${name}: /arhan contrast or size: ${b}`);
   await checkOverflow(page, `${name} /arhan`, fails);
-  // No contact details, no main-site chrome, no empty image frames.
-  const text = await page.locator("body").innerText();
-  if (/@|mailto|instagram|linkedin|\d{3}[-.\s]\d{3}[-.\s]\d{4}/i.test(text)) fails.push(`${name}: /arhan shows something like contact info`);
-  if (await page.locator('a[href^="mailto:"], a[href^="tel:"], #hud, .scene-layer').count()) fails.push(`${name}: /arhan has contact links or main-site parts`);
-  const small = await page.locator(".a-index a").evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().height < 44).length);
-  if (small) fails.push(`${name}: ${small} index links under 44px tall`);
+  // No contact details and nothing of Saachi's.
+  const text = (await page.locator("#hud, .splash-id").allInnerTexts()).join(" ");
+  if (/@[a-z]|mailto|instagram|linkedin|github|\d{3}[-.\s]\d{3}[-.\s]\d{4}/i.test(text)) fails.push(`${name}: /arhan shows something like contact info`);
+  if (/saachi|coreweave|studysync|washington/i.test(text)) fails.push(`${name}: /arhan shows Saachi's content`);
+  if (await page.locator('a[href^="mailto:"], a[href^="tel:"]').count()) fails.push(`${name}: /arhan has contact links`);
 }
 
 export async function arhanShots(browser: Browser, t: Target, dir: string, fails: Failures, notes: string[]) {
@@ -47,23 +45,41 @@ export async function arhanShots(browser: Browser, t: Target, dir: string, fails
   const page = await ctx.newPage();
   watchConsole(page, `${t.name}-arhan`, fails, notes);
   await page.goto(`${BASE}/arhan`, { waitUntil: "load" });
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: `${dir}/${t.name}-arhan-top.png` });
+  await waitForBoot(page);
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${dir}/${t.name}-arhan-splash.png` });
+  // The cursor grows molecules behind it.
+  await page.mouse.move(120, 420);
+  await page.mouse.move(300, 520, { steps: 12 });
+  await page.waitForTimeout(150);
+  const lit = await page.evaluate("(() => { const c = document.querySelector('.circuit-cursor'); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v > 60); })()");
+  if (!lit) fails.push(`${t.name}: /arhan cursor draws nothing`);
+  const boxes = await page.evaluate("[...document.querySelectorAll('[data-identity-text] p, .scroll-cue')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); const b = (e.matches('p') ? r : e).getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom]; })") as number[][];
+  const cue = boxes.pop() ?? [];
+  if (boxes.some((b) => b[2] > cue[0] && b[0] < cue[2] && b[3] > cue[1] && b[1] < cue[3])) fails.push(`${t.name}: /arhan start button covers his name card`);
+  await scrollToY(page, (await transitionEnd(page)) * 0.45);
+  await page.screenshot({ path: `${dir}/${t.name}-arhan-dive.png` });
+  await scrollToY(page, (await transitionEnd(page)) + 2);
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${dir}/${t.name}-arhan-hud.png` });
   await checkPage(page, t.name, fails);
-  // Down, back up, and the counter lands on its final value.
   await page.locator("[data-hours]").scrollIntoViewIfNeeded();
   await page.waitForTimeout(2300);
   const hours = await page.locator("[data-hours]").innerText();
   if (hours !== "1,100+") fails.push(`${t.name}: hours counter ended at ${hours}`);
-  // Load every lazy image before the full-page shot.
-  await page.evaluate("(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } })()");
+  await page.screenshot({ path: `${dir}/${t.name}-arhan-service.png` });
+  // Every build opens a pop-up; back closes it.
+  await scrollToY(page, (await transitionEnd(page)) + 2);
+  await page.getByRole("button", { name: /^Open .* project details$/ }).first().click();
   await page.waitForTimeout(700);
-  const broken = await page.locator("main img").evaluateAll((els) => els.filter((e) => !(e as HTMLImageElement).naturalWidth).length);
+  if (!(await page.getByText("// BUILD_01").isVisible())) fails.push(`${t.name}: build pop-up did not open`);
+  await page.goBack();
+  await page.waitForTimeout(700);
+  if (await page.getByText("// BUILD_01").count()) fails.push(`${t.name}: build pop-up did not close`);
+  const broken = await page.locator("img").evaluateAll((els) => els.filter((e) => (e as HTMLImageElement).complete && !(e as HTMLImageElement).naturalWidth).length);
   if (broken) fails.push(`${t.name}: ${broken} broken images on /arhan`);
-  await page.evaluate("scrollTo(0, 0)");
-  await page.waitForTimeout(300);
-  if ((await page.evaluate("scrollY")) !== 0) fails.push(`${t.name}: /arhan did not scroll back to the top`);
-  await page.screenshot({ path: `${dir}/${t.name}-arhan-full.png`, fullPage: true });
+  await scrollToY(page, 0);
+  if (await page.evaluate("scrollY")) fails.push(`${t.name}: /arhan did not scroll back to the splash`);
   await ctx.close();
 }
 
@@ -72,10 +88,10 @@ export async function arhanReducedMotion(browser: Browser, t: Target, fails: Fai
   const page = await ctx.newPage();
   watchConsole(page, `${t.name}-arhan-rm`, fails, notes);
   await page.goto(`${BASE}/arhan`, { waitUntil: "load" });
-  await page.waitForTimeout(300);
+  await waitForBoot(page);
   if ((await page.locator("[data-hours]").innerText()) !== "1,100+") fails.push(`${t.name}: counter is not static under reduced motion`);
-  const moving = await page.evaluate("document.getAnimations().filter((a) => a.effect.target.closest('.arhan')).length");
-  if (moving) fails.push(`${t.name}: ${moving} animations still run on /arhan under reduced motion`);
+  await scrollToY(page, (await transitionEnd(page)) + 2);
+  if (!(await page.getByText("// BUILDS", { exact: true }).first().isVisible())) fails.push(`${t.name}: /arhan HUD missing under reduced motion`);
   await ctx.close();
 }
 

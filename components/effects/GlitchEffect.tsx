@@ -63,7 +63,7 @@ export function GlitchTitle({ text, className = "" }: GlitchTitleProps) {
               aria-hidden
               className="absolute inset-0 select-none"
               style={{
-                color: "#8e2a80",
+                color: "var(--accent, #8e2a80)",
                 clipPath: "inset(42% 0 22% 0)",
                 mixBlendMode: "screen",
               }}

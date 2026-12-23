@@ -1,4 +1,6 @@
 import type { Project } from "@/lib/projects";
+import Image from "next/image";
+import { useProfile } from "@/lib/profile";
 import ProjectShot from "@/components/project/ProjectShot";
 
 // Body of the project overlay: one-liner, synopsis, what Saachi built, awards,
@@ -17,7 +19,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
     <>
       <div>
         <p className="font-mono text-[0.8rem] tracking-[0.22em] text-[#c2a5ac] uppercase mb-2">
-          // PROJECT_{project.id}
+          {useProfile()?.itemLabel ?? "// PROJECT_"}{project.id}
         </p>
         <h2
           className="font-ui font-bold text-[2rem] tracking-[0.06em] text-white uppercase leading-none"
@@ -35,6 +37,10 @@ export default function ProjectDetails({ project }: { project: Project }) {
         )}
       </div>
 
+      {project.photos?.map((p) => (
+        <Image key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 640px) 560px, 92vw"
+          className="block w-full h-auto border border-[rgba(184,15,46,0.35)]" />
+      ))}
       <ProjectShot project={project} sizes="(min-width: 640px) 560px, 92vw" />
 
       <div>

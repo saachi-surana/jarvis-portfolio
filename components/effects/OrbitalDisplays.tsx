@@ -3,6 +3,7 @@
 import OrbitalDisplayItem from "./OrbitalDisplayItem";
 import type { OrbitalDisplay } from "./OrbitalDisplayItem";
 import { useJarvisStore } from "@/lib/store";
+import { useProfile, type Profile } from "@/lib/profile";
 import { CATEGORY_LABELS, type ProjectCategory } from "@/lib/projects";
 
 // The three dials double as project category filters for // ACTIVE_PROJECTS.
@@ -16,7 +17,7 @@ const DISPLAYS: OrbitalDisplay[] = [
   },
   {
     id: "quantum", label: "QUANTUM CORE", size: 90,
-    ringColor: "#b03aa0", centerColor: "#ffffff", glow: 0.5, glowColor: "rgba(176,52,158,0.95)",
+    ringColor: "var(--accent-lit, #b03aa0)", centerColor: "#ffffff", glow: 0.5, glowColor: "var(--accent-lit, rgba(176,52,158,0.95))",
     duration: "2.1s", centerPulse: false, centerOpacity: 1,
   },
   {
@@ -27,6 +28,8 @@ const DISPLAYS: OrbitalDisplay[] = [
 ];
 
 export default function OrbitalDisplays() {
+  const me = useProfile();
+  const labels = me?.categories ?? CATEGORY_LABELS;
   const filter = useJarvisStore((s) => s.projectFilter);
   const toggle = useJarvisStore((s) => s.toggleProjectFilter);
   return (
@@ -54,11 +57,11 @@ export default function OrbitalDisplays() {
         }} />
         <span aria-hidden style={{
           position: "absolute", bottom: -1, right: -1, width: 12, height: 12,
-          borderBottom: "2px solid #8e2a80", borderRight: "2px solid #8e2a80", pointerEvents: "none", filter: "drop-shadow(0 0 6px #b034a0)",
+          borderBottom: "2px solid var(--accent, #8e2a80)", borderRight: "2px solid var(--accent, #8e2a80)", pointerEvents: "none", filter: "drop-shadow(0 0 6px var(--accent-lit, #b034a0))",
         }} />
 
         {DISPLAYS.map((d) => {
-          const cat = CATEGORY[d.id];
+          const cat = (me?.dials ?? CATEGORY)[d.id as keyof Profile["dials"]];
           const on = filter === cat;
           return (
             <button
@@ -66,11 +69,11 @@ export default function OrbitalDisplays() {
               type="button"
               onClick={() => toggle(cat)}
               aria-pressed={on}
-              aria-label={`Filter projects: ${CATEGORY_LABELS[cat]}`}
+              aria-label={`Filter projects: ${labels[cat]}`}
               className="orbital-filter flex-1 min-w-0 bg-transparent border-0 p-1"
               style={{ opacity: filter && !on ? 0.45 : 1 }}
             >
-              <OrbitalDisplayItem d={d} sub={CATEGORY_LABELS[cat]} active={on} />
+              <OrbitalDisplayItem d={d} sub={labels[cat]} active={on} />
             </button>
           );
         })}

@@ -8,7 +8,7 @@ import { pose, reducedPose } from "@/lib/transitionCurves";
 import { splashLayout, hudLayout, placementToWorld, SCENE_Z, type ScreenBox } from "@/lib/reactorCamera";
 import { RINGS } from "@/components/reactor/ArcReactorRings";
 import { useMouseZone } from "@/lib/mouseZoneStore";
-import ReactorModel, { type ModelRefs } from "./ReactorModel";
+import ReactorModel, { type ModelRefs, type ReactorModelType } from "./ReactorModel";
 
 interface Props {
   reduced: boolean;
@@ -17,6 +17,7 @@ interface Props {
   particleCount: number;
   bloomRef: React.MutableRefObject<{ intensity: number } | null>;
   baseBloom: number;
+  Model?: ReactorModelType; // /arhan swaps in its gear reactor
 }
 
 type Labels = "none" | "splash" | "hud";
@@ -27,7 +28,7 @@ const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 
-export default function ReactorRig({ reduced, fx, caRef, particleCount, bloomRef, baseBloom }: Props) {
+export default function ReactorRig({ reduced, fx, caRef, particleCount, bloomRef, baseBloom, Model = ReactorModel }: Props) {
   const root = useRef<THREE.Group>(null);
   const refs: ModelRefs = {
     tilt: useRef(null), rings: useRef([]), particles: useRef(null),
@@ -123,7 +124,7 @@ export default function ReactorRig({ reduced, fx, caRef, particleCount, bloomRef
   });
 
   return (
-    <ReactorModel ref={root} refs={refs} navEnabled={nav} labels={labels}
+    <Model ref={root} refs={refs} navEnabled={nav} labels={labels}
       spinUp={spinUp} particleCount={particleCount} />
   );
 }

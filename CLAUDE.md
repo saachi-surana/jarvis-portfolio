@@ -87,18 +87,26 @@ stay as-is unless Saachi asks.
 ---
 
 ## Arhan's Page (/arhan) — on `main`, no photos yet
-Standalone page for Saachi's brother. Own layout, title, icon, share image, no main-site parts.
+His page IS the main site's interface (boot, splash, dive, HUD, chat, palette) running on his content, with his
+own gear reactor. Own title, icon, share image. Saachi asked for "more like mine" (Dec 23); don't redesign it apart.
+- How: `components/arhan/ArhanApp.tsx` wraps the shared components in `ProfileProvider` (`lib/profile.tsx`).
+  `useProfile()` is null on "/", so shared components fall back to Saachi's content. Keep that fallback intact.
+  His profile: `lib/arhanProfile.ts`, builds `lib/arhanBuilds.ts`, chat `lib/arhanChat.ts`, panels `components/arhan/Panels.tsx`.
 - Copy: `lib/arhan.ts` only, facts from Saachi. No contact info, major, career, or added claims.
   `SERVICE_HOURS` there is the one place to update his hours. (The "no class year" rule is
   Saachi's own; his page does say Class of 2028.)
 - Photos: `public/arhan/<folder>/`, found at build time by `lib/arhanPhotos.ts`; a missing file hides
   its slot. Filenames and sizes: `docs/ARHAN_PHOTOS.md`. Run `npx tsx scripts/arhan-photos.ts --fix`
   before committing photos (removes GPS data).
-- Style: `app/arhan/arhan.css`, scoped to `.arhan`. #740505 and #3820d8 are fills, borders and glows,
-  never text (1.8:1 and 2.4:1 on black). Text is #fff, #f3dada or #d6d0ff.
+- Reactor: `components/arhan/scene/GearModel.tsx` goes into the shared SceneCanvas/ReactorRig. Its molecules start
+  as a cell and re-form as the HUD scrolls (`lib/arhanShapes.ts`, `scene/stage.ts`). No WebGL: `ReactorDrawing.tsx`.
+  Cursor: never moves the particles (no push, no pull: Saachi asked), only brightens them, and grows molecules + small gears (`lib/moleculeField.ts`) where the main page
+  draws circuits. Ambient dust = the main page's `Particles` with his colors.
+- Style: `app/arhan/arhan.css` only sets `--accent*` (indigo #3820d8 instead of raspberry). #740505 and #3820d8
+  are borders and glows, never text. Reds stay deep (no coral).
 - Main site only gained: a chat rule (must stay FIRST in RULES, "saachi's" contains "hi"), a ⌘K entry,
   same-tab links in chat for URLs starting with "/", and a sitemap line.
-- Tests: `scripts/verify/arhanTest.ts`, part of `scripts/verify.ts`.
+- Tests: `scripts/verify/arhanTest.ts` (part of `scripts/verify.ts`) and `scripts/check-chat.ts`.
 
 ## Current Step
 LIVE SITE = burgundy theme on `main` (Dec 23, 2026). The cyan version is kept on `revamp-auto`.

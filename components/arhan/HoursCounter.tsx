@@ -32,10 +32,11 @@ export default function HoursCounter({ hours }: { hours: number }) {
   return (
     <p ref={ref}>
       <span className="sr-only">{hours.toLocaleString("en-US")}+ total community service hours</span>
-      <span aria-hidden data-hours className="block font-mono font-bold text-white tabular-nums leading-none text-[clamp(4rem,13vw,9rem)]">
+      <span aria-hidden data-hours className="block font-mono font-bold text-white tabular-nums leading-none text-[clamp(3.4rem,5.2vw,5rem)]">
         {n.toLocaleString("en-US")}+
       </span>
-      <span aria-hidden className="block mt-3 font-ui font-semibold text-white text-[1.35rem] leading-tight">total community service hours</span>
+      <span aria-hidden className="a-gauge" style={{ "--fill": n / hours } as React.CSSProperties} />
+      <span aria-hidden className="block mt-3 font-ui font-semibold text-white text-[1.2rem] leading-tight">total community service hours</span>
     </p>
   );
 }

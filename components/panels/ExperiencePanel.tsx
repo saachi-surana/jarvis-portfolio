@@ -4,13 +4,13 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Panel from "@/components/ui/Panel";
 
-interface Entry {
+export interface Entry {
   id: string;
   role: string;
   company: string;
   team?: string; // muted line under the title, e.g. CoreWeave's org
   date: string;
-  location: string;
+  location?: string;
   desc: string;
 }
 
@@ -59,10 +59,11 @@ const ENTRIES: Entry[] = [
 ];
 
 interface ExperiencePanelProps {
+  entries?: Entry[];
   shouldAnimate?: boolean;
 }
 
-export default function ExperiencePanel(_props: ExperiencePanelProps) {
+export default function ExperiencePanel({ entries = ENTRIES }: ExperiencePanelProps) {
   // The two most recent roles start open so their descriptions are seen.
   const [expanded, setExpanded] = useState<Set<string>>(new Set(["01", "02"]));
 
@@ -80,7 +81,7 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
         // EXPERIENCE
       </h2>
       <div className="pb-2">
-        {ENTRIES.map((e) => {
+        {entries.map((e) => {
           const isOpen = expanded.has(e.id);
           return (
             <div key={e.id} style={{ borderTop: "1px solid rgba(184,15,46,0.08)" }}>
@@ -131,9 +132,7 @@ export default function ExperiencePanel(_props: ExperiencePanelProps) {
                     style={{ overflow: "hidden" }}
                   >
                     <div className="px-4 pb-4 pl-[52px]">
-                      <p className="font-mono text-[0.8rem] tracking-[0.12em] text-[#b3a3a7] uppercase mb-[3px]">
-                        {e.location}
-                      </p>
+                      {e.location && <p className="font-mono text-[0.8rem] tracking-[0.12em] text-[#b3a3a7] uppercase mb-[3px]">{e.location}</p>}
                       <p className="font-ui font-normal text-[1.2rem] text-[#e9e0e2] leading-[1.6] tracking-[0.01em]">
                         {e.desc}
                       </p>

@@ -23,8 +23,8 @@ export default function CircularGauge({
   max = 100,
   sublabel,
 }: CircularGaugeProps) {
-  const strokeColor = color === "cyan" ? "#b80f2e" : "#8e2a80";
-  const glowColor   = color === "cyan" ? "rgba(184,15,46,0.5)" : "rgba(190,60,172,0.95)";
+  const strokeColor = color === "cyan" ? "#b80f2e" : "var(--accent, #8e2a80)";
+  const glowColor   = color === "cyan" ? "rgba(184,15,46,0.5)" : "var(--accent-lit, rgba(190,60,172,0.95))";
 
   const strokeW = 2;
   const radius  = (size - 12 - strokeW * 2) / 2;
@@ -80,7 +80,7 @@ export default function CircularGauge({
 
   return (
     <div className="flex flex-col items-center gap-[3px]">
-      <svg width={size} height={size} className="overflow-visible" style={color === "purple" ? { background: "radial-gradient(circle, rgba(142,42,128,0.38) 0%, transparent 68%)" } : undefined} aria-label={`${label}: ${value}${unit}`}>
+      <svg width={size} height={size} className="overflow-visible" style={color === "purple" ? { background: "radial-gradient(circle, var(--accent-haze, rgba(142,42,128,0.38)) 0%, transparent 68%)" } : undefined} aria-label={`${label}: ${value}${unit}`}>
         {/* Background track */}
         <circle
           cx={cx} cy={cy} r={radius}
@@ -124,7 +124,7 @@ export default function CircularGauge({
           x={cx} y={cy}
           textAnchor="middle"
           dominantBaseline="central"
-          fill={color === "purple" ? "#d3a3cf" : "#e3264a"}
+          fill={color === "purple" ? "var(--accent-text, #d3a3cf)" : "#e3264a"}
           fontSize="18"
           fontFamily="var(--font-space-mono), monospace"
           fontWeight="700"
