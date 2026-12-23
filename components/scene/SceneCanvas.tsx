@@ -18,15 +18,17 @@ const BLOOM = { intensity: 1.6, threshold: 1 };
 // transparent reactor slot. Stops rendering once the HUD reactor slot is off
 // screen (browsers also pause it in hidden tabs). Low-power devices (software
 // GL, reduced motion) render on demand with a lighter effect chain.
-interface Props { onReady: () => void; Model?: ReactorModelType; bloom?: typeof BLOOM }
+interface Props { onReady: () => void; Model?: ReactorModelType; bloom?: typeof BLOOM; fixedDpr?: number }
 
-export default function SceneCanvas({ onReady, Model, bloom = BLOOM }: Props) {
+export default function SceneCanvas({ onReady, Model, bloom = BLOOM, fixedDpr }: Props) {
   const bloomRef = useRef<{ intensity: number } | null>(null);
   const [active, setActive] = useState(true);
   const [cfg] = useState(sceneConfig);
   const caOffset = useRef(new THREE.Vector2(0.0008, 0.0008));
   // Adaptive quality: drop to DPR 1 if the frame rate declines, recover later.
-  const fullDpr = () => Math.min(window.devicePixelRatio || 1, cfg.maxDpr);
+  // The effect chain keeps its old size when that happens, so dots change size;
+  // `fixedDpr` (/arhan) opts out with one steady, lower resolution.
+  const fullDpr = () => Math.min(window.devicePixelRatio || 1, cfg.maxDpr, fixedDpr ?? cfg.maxDpr);
   const [dpr, setDpr] = useState<number>(fullDpr);
 
   useEffect(() => {
@@ -56,7 +58,7 @@ export default function SceneCanvas({ onReady, Model, bloom = BLOOM }: Props) {
     >
       {cfg.lowPower ? (
         <DemandDriver idleFps={cfg.reduced ? 0 : 4} />
-      ) : (
+      ) : fixedDpr ? null : (
         <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(fullDpr())} />
       )}
       <color attach="background" args={["#000000"]} />

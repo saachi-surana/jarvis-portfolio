@@ -5,7 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import GearRing from "./GearRing";
 import Pinion from "./Pinion";
-import type { StageState } from "./stage";
+import { SHAPES, type StageState } from "./stage";
 
 const RED: [number, number, number] = [1.25, 0.012, 0.03], INDIGO: [number, number, number] = [0.75, 0.55, 2.6];
 const TAU = Math.PI * 2;
@@ -49,11 +49,12 @@ export default function Reactor({ state, reduced, nav, onGear }: {
     const pulse = 1 + 0.05 * Math.sin(t.current * 2.4);
     core.current.scale.setScalar(Math.max(0.0001, on) * pulse); core.current.visible = on > 0.01;
     flare.uniforms.uA.value = on * s.dim; haze.uniforms.uA.value = s.dim * Math.min(1, 0.35 + s.size * 0.6);
+    const jet = Math.max(0, 1 - Math.abs(s.morph - SHAPES.indexOf("aircraft"))); // clear the rings off the jet
     orbits.current.children.forEach((o, i) => {
       const c = ORBITS[i];
       o.rotation.set(c.tilt[0] + t.current * c.speed, c.tilt[1] + t.current * c.speed * 0.6, 0);
       o.scale.setScalar(1 + s.away * (1.98 / c.r - 1)); // open up to frame the shape
-      ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = (0.9 - s.away * 0.62) * Math.min(1, s.dim);
+      ((o as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = (0.9 - s.away * 0.62) * (1 - 0.85 * jet) * Math.min(1, s.dim);
     });
   });
 

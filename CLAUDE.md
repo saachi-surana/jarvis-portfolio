@@ -102,6 +102,8 @@ own gear reactor. Own title, icon, share image. Saachi asked for "more like mine
   as a cell and re-form as the HUD scrolls (`lib/arhanShapes.ts`, `scene/stage.ts`). No WebGL: `ReactorDrawing.tsx`.
   Cursor: never moves the particles (no push, no pull: Saachi asked), only brightens them, and grows molecules + small gears (`lib/moleculeField.ts`) where the main page
   draws circuits. Ambient dust = the main page's `Particles` with his colors.
+  Fixed resolution (`fixedDpr` 1.5, no adaptive switch: it made dots change size) and fine dots: Saachi wants it clean, not busy.
+  `ReactorDrawing` only shows without WebGL or scripts, never while loading. The jet is `lib/arhanJet.ts`.
 - Style: `app/arhan/arhan.css` only sets `--accent*` (indigo #3820d8 instead of raspberry). #740505 and #3820d8
   are borders and glows, never text. Reds stay deep (no coral).
 - Main site only gained: a chat rule (must stay FIRST in RULES, "saachi's" contains "hi"), a ⌘K entry,

@@ -10,7 +10,10 @@
 }
 /* The shared red text is 4.47:1 on panels; this is 4.8:1. */
 :root:has(.arhan) .text-\[\#e3264a\]:not(:hover) { color: #ec2c50; }
-.scene-drawing { -webkit-mask-image: none; mask-image: none; }
+.scene-drawing { -webkit-mask-image: none; mask-image: none; opacity: 0; transition: none; }
+/* The drawn reactor is only for browsers without 3D (or without scripts). */
+html[data-no3d="1"] .scene-drawing { opacity: 1; }
+@media (scripting: none) { .scene-drawing { opacity: 1; } }
 html[data-no3d="1"]:has(.arhan) [data-reactor-slot] { background: none; }
 html[data-no3d="1"]:has(.arhan) [data-reactor-slot]::before {
   content: ""; position: absolute; inset: 8%; background: url("/arhan-icon.svg") center / contain no-repeat;

@@ -27,7 +27,7 @@ const GearModel = forwardRef<THREE.Group, ReactorModelProps>(function GearModel(
 ) {
   const state = useRef<StageState | null>(null);
   const cloud = useRef<THREE.Group>(null!);
-  const dust = useRef(1.8); // particle size: bold on the splash, fine in the HUD slot
+  const dust = useRef(0.9); // particle size: a little finer in the HUD slot
   const [calm] = useState(reduced);
   const mode = useJarvisStore((s) => s.reactorMode);
 
@@ -35,7 +35,7 @@ const GearModel = forwardRef<THREE.Group, ReactorModelProps>(function GearModel(
     const { p, hud } = scrollStore.getState();
     const ps = pose(p), morph = p < 1 ? 0 : morphAt(hud);
     cloud.current.getWorldScale(scale);
-    dust.current = 0.35 + 1.45 * Math.min(1, scale.x) ** 1.5;
+    dust.current = 0.35 + 0.55 * Math.min(1, scale.x);
     state.current = {
       shapes: SHAPES, morph, away: Math.min(1, morph), dive: calm || ps.swapped ? 0 : ps.dive,
       size: scale.x, speed: MODE_SPEED_MULT[mode] * (calm ? 1 : 1 + ps.spin), dim: DIM[mode],

@@ -1,5 +1,7 @@
 // Point clouds for /arhan: the particle field re-forms into one per section.
 // Pure functions, 4 floats per point: x, y, z, tint (0 red, 1 indigo).
+import { jet } from "./arhanJet";
+
 export type ShapeName = "cell" | "gears" | "market" | "aircraft" | "trophy" | "heart" | "aperture" | "soccer ball";
 type P = [number, number, number, number];
 type V3 = [number, number, number];
@@ -60,27 +62,6 @@ const market = (q: Rand): P => {
   return f === 0 ? [x + s * w, cy + a * h, b * w, up] : f === 1 ? [x + a * w, cy + b * h, s * w, up] : [x + a * w, cy + s * h, b * w, up];
 };
 
-// Airliner in its own axes (nose +x, up +y), then banked toward the viewer.
-const aircraft = (q: Rand): P => {
-  const u = q(), side = q() < 0.5 ? -1 : 1;
-  let p: V3, tint = 0;
-  if (u < 0.42) {
-    const x = q() * 2 - 1, r = 0.17 * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(x + 0.05), x > 0 ? 6 : 3))), a = q() * TAU;
-    p = [x * 1.7, Math.cos(a) * r + (x < -0.5 ? (-0.5 - x) * 0.12 : 0), Math.sin(a) * r];
-  } else if (u < 0.74) {
-    const s = q(), chord = 0.62 - 0.44 * s; tint = 1;
-    p = [0.42 - s * 0.85 - q() * chord, s * 0.12, side * (0.14 + s * 1.5)];
-  } else if (u < 0.83) {
-    const s = q(); tint = 1; p = [-1.28 - s * 0.32 - q() * (0.3 - 0.14 * s), 0.1, side * (0.05 + s * 0.55)];
-  } else if (u < 0.92) {
-    const s = q(); p = [-1.2 - s * 0.4 - q() * (0.4 - 0.18 * s), 0.14 + s * 0.58, 0];
-  } else {
-    const a = q() * TAU; p = [0.28 - q() * 0.36, -0.1 + Math.cos(a) * 0.085, side * 0.62 + Math.sin(a) * 0.085];
-  }
-  const [x, y, z] = p, c = Math.cos(0.95), s = Math.sin(0.95), y1 = y * c - z * s, z1 = y * s + z * c, d = Math.cos(0.42), e = Math.sin(0.42);
-  return [x * d - y1 * e, x * e + y1 * d, z1, tint];
-};
-
 const PROFILE: [number, number][] = [[0.02, 0.1], [0.4, 0.2], [0.66, 0.5], [0.76, 0.95], [0.8, 1.4], [0.8, 1.4], [0.13, 0.06], [0.1, -0.35], [0.2, -0.6], [0.55, -0.72], [0.55, -1], [0.72, -1], [0.72, -1.3]];
 const trophy = (q: Rand): P => {
   if (q() < 0.2) { // handles
@@ -115,7 +96,7 @@ const soccer = (q: Rand): P => {
   return u < 0.6 ? [...unit(edge, 1.5), 0] : [...unit(lerp3(unit(ICO[i], 1.75), edge, Math.sqrt(q()) * 0.94), 1.5), 1];
 };
 
-const MAKERS: Record<ShapeName, (q: Rand) => P> = { cell, gears, market, aircraft, trophy, heart, aperture, "soccer ball": soccer };
+const MAKERS: Record<ShapeName, (q: Rand) => P> = { cell, gears, market, aircraft: jet, trophy, heart, aperture, "soccer ball": soccer };
 
 export function shapePoints(name: ShapeName, n: number): Float32Array {
   let seed = 7;

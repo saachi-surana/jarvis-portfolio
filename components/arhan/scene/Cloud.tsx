@@ -60,8 +60,10 @@ export default function Cloud({ base, reduced, state, attract }: Props) {
       u.uKindFrom.value = KINDS.indexOf(from); u.uKindTo.value = KINDS.indexOf(to);
     }
     u.uMix.value = reduced ? Math.round(s.morph - i) : s.morph - i;
-    u.uAlpha.value += ((viewport.width < 5 ? 0.5 : 0.42) * s.dim - u.uAlpha.value) * (reduced ? 1 : Math.min(1, dt * 1.5));
-    u.uSize.value = (viewport.width < 5 ? 44 : 52) * dpr * Math.pow(s.size, 0.6);
+    const alpha = (viewport.width < 5 ? 0.5 : 0.42) * s.dim;
+    if (!u.uAlpha.value) u.uAlpha.value = alpha; // complete from the first frame
+    u.uAlpha.value += (alpha - u.uAlpha.value) * (reduced ? 1 : Math.min(1, dt * 1.5));
+    u.uSize.value = (viewport.width < 5 ? 30 : 26) * dpr * Math.pow(s.size, 0.1);
     u.uSwell.value = Math.min(1, s.size);
     if (reduced) return;
     u.uTime.value += Math.min(dt, 0.1) * Math.min(s.speed, 2.6);

@@ -48,6 +48,8 @@ export async function arhanShots(browser: Browser, t: Target, dir: string, fails
   await waitForBoot(page);
   await page.waitForTimeout(1200);
   await page.screenshot({ path: `${dir}/${t.name}-arhan-splash.png` });
+  const still = await page.evaluate("document.documentElement.dataset.no3d ? '0' : getComputedStyle(document.querySelector('.scene-drawing')).opacity");
+  if (still !== "0") fails.push(`${t.name}: /arhan shows the plain drawing while 3D works`);
   // The cursor grows molecules behind it.
   await page.mouse.move(120, 420);
   await page.mouse.move(300, 520, { steps: 12 });

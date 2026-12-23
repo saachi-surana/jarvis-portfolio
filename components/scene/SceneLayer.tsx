@@ -6,7 +6,8 @@ import { scrollStore } from "@/lib/scrollProgress";
 import { SceneBoundary, hasWebGL } from "./SceneBoundary";
 
 const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false, loading: () => null });
-const GearCanvas = dynamic(() => import("@/components/arhan/scene/GearCanvas"), { ssr: false, loading: () => null });
+const loadGears = () => import("@/components/arhan/scene/GearCanvas");
+const GearCanvas = dynamic(loadGears, { ssr: false, loading: () => null });
 
 // Fixed background layer: a static poster of the reactor paints first (no
 // JS needed). Three.js loads once the boot overlay is done (it hides the
@@ -33,6 +34,10 @@ export default function SceneLayer({ drawing }: { drawing?: ReactNode }) {
     return scrollStore.subscribe(sync);
   }, []);
 
+  // /arhan: fetch the 3D code during the boot text, so it is ready right after.
+  const own = !!drawing;
+  useEffect(() => { if (own && hasWebGL()) loadGears().catch(() => {}); }, [own]);
+
   useEffect(() => {
     const w = window as unknown as {
       requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number;
@@ -53,7 +58,7 @@ export default function SceneLayer({ drawing }: { drawing?: ReactNode }) {
 
   return (
     <div aria-hidden className="scene-layer fixed inset-x-0 top-0 z-0 isolate bg-black pointer-events-none">
-      {drawing ? <div ref={poster} className="scene-poster scene-drawing" style={{ opacity: ready ? 0 : 1 }}>{drawing}</div> : (
+      {drawing ? <div ref={poster} className="scene-poster scene-drawing">{drawing}</div> : (
       /* eslint-disable-next-line @next/next/no-img-element */
       <img
         ref={poster}
@@ -67,7 +72,9 @@ export default function SceneLayer({ drawing }: { drawing?: ReactNode }) {
       />)}
       {load && (
         <SceneBoundary onFail={() => { setReady(false); showStill(); }}>
-          <Canvas onReady={() => setReady(true)} />
+          <div className="absolute inset-0" style={own ? { opacity: ready ? 1 : 0, transition: "opacity 0.6s ease" } : undefined}>
+            <Canvas onReady={() => setReady(true)} />
+          </div>
         </SceneBoundary>
       )}
     </div>
