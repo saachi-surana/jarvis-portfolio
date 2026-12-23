@@ -65,9 +65,10 @@ export default function ChatMessage({ message }: ChatMessageProps) {
           seg.kind === "link" ? (
             <a
               key={i}
-              href={seg.url.startsWith("http") ? seg.url : `https://${seg.url}`}
-              target="_blank"
-              rel="noopener noreferrer"
+              // "/arhan" style links stay on this site; the rest open a new tab.
+              {...(seg.url.startsWith("/")
+                ? { href: seg.url }
+                : { href: seg.url.startsWith("http") ? seg.url : `https://${seg.url}`, target: "_blank", rel: "noopener noreferrer" })}
               className="transition-colors duration-150 hover:text-white"
               style={{
                 color: "#e3264a",

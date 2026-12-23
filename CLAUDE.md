@@ -86,6 +86,20 @@ stay as-is unless Saachi asks.
 
 ---
 
+## Arhan's Page (/arhan) — on `main`, no photos yet
+Standalone page for Saachi's brother. Own layout, title, icon, share image, no main-site parts.
+- Copy: `lib/arhan.ts` only, facts from Saachi. No contact info, major, career, or added claims.
+  `SERVICE_HOURS` there is the one place to update his hours. (The "no class year" rule is
+  Saachi's own; his page does say Class of 2028.)
+- Photos: `public/arhan/<folder>/`, found at build time by `lib/arhanPhotos.ts`; a missing file hides
+  its slot. Filenames and sizes: `docs/ARHAN_PHOTOS.md`. Run `npx tsx scripts/arhan-photos.ts --fix`
+  before committing photos (removes GPS data).
+- Style: `app/arhan/arhan.css`, scoped to `.arhan`. #740505 and #3820d8 are fills, borders and glows,
+  never text (1.8:1 and 2.4:1 on black). Text is #fff, #f3dada or #d6d0ff.
+- Main site only gained: a chat rule (must stay FIRST in RULES, "saachi's" contains "hi"), a ⌘K entry,
+  same-tab links in chat for URLs starting with "/", and a sitemap line.
+- Tests: `scripts/verify/arhanTest.ts`, part of `scripts/verify.ts`.
+
 ## Current Step
 LIVE SITE = burgundy theme on `main` (Dec 23, 2026). The cyan version is kept on `revamp-auto`.
 Colors: see DESIGN.md. HUD stats around the reactor = components/reactor/ReactorReadouts.tsx.

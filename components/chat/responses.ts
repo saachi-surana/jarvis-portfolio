@@ -116,6 +116,10 @@ const GENERAL_RULES: Rule[] = [
 ];
 
 const RULES: Rule[] = [
+  // First on purpose: matching is by substring, and "saachi's" contains "hi",
+  // which would otherwise trigger the greeting.
+  { keywords: ["arhan", "brother"],
+    response: `Arhan Surana is Saachi's brother. His page: [LINK: /arhan]` },
   { keywords: ["red alert", "emergency", "threat detected", "lockdown", "red mode"],
     response: `RED ALERT PROTOCOL ENGAGED.\nReactor switching to emergency configuration. All systems on heightened standby.`, mode: "red-alert" },
   { keywords: ["stealth", "dark mode", "go dark", "silent mode", "quiet mode"],

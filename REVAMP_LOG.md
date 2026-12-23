@@ -235,3 +235,12 @@ The parameter only works in dev; production always uses the dive.
 - Final Lighthouse (mobile): perf 99, a11y 100, best practices 100, SEO 100
   (LCP 2.3 s, TBT 40 ms, CLS 0).
 - Checked: verify `polish-a`, `polish-b` pass.
+
+## Arhan's page (Dec 23, branch `arhan-page`)
+- New static page at /arhan, sections in the requested order. See CLAUDE.md for where things live.
+- The three dials in the ID card illustrate the tagline: a cell, gears, a market chart.
+- Added `sharp` (dev) to read photo sizes at build time and clean photos.
+- Tested: all sizes + WebKit iPhone, contrast of every text node, 44px tap targets, counter (and static
+  under reduced motion), chat phrases, ⌘K, back button. Also with sample photos in a throwaway copy,
+  including a sideways phone photo. Lighthouse mobile: 100/100/100/100.
+- `scripts/lighthouse.sh` takes `URL_PATH=/arhan`.

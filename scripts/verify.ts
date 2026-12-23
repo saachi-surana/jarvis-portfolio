@@ -9,6 +9,7 @@ import { scrollCycle } from "./verify/scrollTest";
 import { overlayTest } from "./verify/overlayTest";
 import { widgetTest } from "./verify/widgetTest";
 import { paletteTest } from "./verify/paletteTest";
+import { arhanShots, arhanReducedMotion, arhanLinks } from "./verify/arhanTest";
 import { watchConsole, waitForBoot } from "./verify/helpers";
 
 const args = process.argv.slice(2);
@@ -42,6 +43,8 @@ async function main() {
       });
       for (const t of DESKTOP) await takeShots(b, t, dir, fails, notes, query);
       await reducedMotion(b, DESKTOP[0], dir, fails, notes);
+      for (const t of DESKTOP) await arhanShots(b, t, dir, fails, notes);
+      await arhanReducedMotion(b, DESKTOP[0], fails, notes);
       const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
       watchConsole(page, "c1440-scroll", fails, notes);
@@ -51,6 +54,7 @@ async function main() {
       for (const m of ["wheel-fast", "wheel-slow", "keyboard"] as const) await scrollCycle(page, m, "chromium", fails);
       await widgetTest(page, fails, notes);
       await paletteTest(page, fails);
+      await arhanLinks(page, fails);
       await ctx.close();
       await b.close();
     }
@@ -58,6 +62,8 @@ async function main() {
       const b = await webkit.launch();
       await takeShots(b, IPHONE, dir, fails, notes, query);
       await reducedMotion(b, IPHONE, dir, fails, notes);
+      await arhanShots(b, IPHONE, dir, fails, notes);
+      await arhanReducedMotion(b, IPHONE, fails, notes);
       const ctx = await b.newContext(IPHONE.options);
       const page = await ctx.newPage();
       watchConsole(page, "wk-scroll", fails, notes);

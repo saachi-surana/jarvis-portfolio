@@ -19,9 +19,9 @@ lsof -ti tcp:"$PORT" | xargs kill 2>/dev/null || true
 npx next start -p "$PORT" >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER 2>/dev/null || true' EXIT
-for _ in $(seq 1 60); do curl -sf "http://localhost:$PORT" >/dev/null && break; sleep 1; done
+for _ in $(seq 1 60); do curl -sf "http://localhost:$PORT${URL_PATH:-/}" >/dev/null && break; sleep 1; done
 
-npx --yes lighthouse@13 "http://localhost:$PORT/" --quiet \
+npx --yes lighthouse@13 "http://localhost:$PORT${URL_PATH:-/}" --quiet \
   --chrome-flags="--headless=new ${GL_FLAGS:---use-angle=metal --enable-gpu --ignore-gpu-blocklist}" \
   --only-categories=performance,accessibility,best-practices,seo \
   --output=json --output-path="$OUT/$LABEL.json"

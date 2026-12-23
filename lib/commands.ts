@@ -1,5 +1,6 @@
 import { PROJECTS, projectSlug, CATEGORY_LABELS, type ProjectCategory } from "./projects";
 import { PERSON } from "./site";
+import { ARHAN } from "./arhan";
 import { useJarvisStore, type ReactorMode } from "./store";
 import { scrollStore, scrollToHud, scrollToTop } from "./scrollProgress";
 import { selfDestruct } from "@/components/command/EasterEggs";
@@ -28,6 +29,7 @@ export function buildCommands(router: { push: (href: string) => void }): Command
     { id: "experience", group: "NAVIGATE", label: "EXPERIENCE", run: () => scrollToSection('[data-section="experience"]') },
     { id: "skills", group: "NAVIGATE", label: "SKILLS", run: () => scrollToSection('[data-section="skills"]') },
     { id: "about", group: "NAVIGATE", label: "ABOUT // OPERATOR PROFILE", run: () => inHud(() => store().setShowAbout(true)) },
+    { id: "arhan", group: "NAVIGATE", label: "ARHAN SURANA", hint: "Saachi's brother", run: () => router.push(ARHAN.path) },
   ];
   const projects: Command[] = PROJECTS.map((p) => (
     { id: `open-${p.id}`, group: "PROJECTS", label: `OPEN ${p.name}`, hint: p.summary, run: () => inHud(() => store().openProject(p.id)) }));
