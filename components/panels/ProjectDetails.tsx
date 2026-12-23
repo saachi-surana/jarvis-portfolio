@@ -1,4 +1,5 @@
 import type { Project } from "@/lib/projects";
+import ProjectShot from "@/components/project/ProjectShot";
 
 // Body of the project overlay: one-liner, synopsis, what Saachi built, awards,
 // screenshot and stack. The shell (slide-in, links, ESC) is ProjectOverlay.
@@ -34,16 +35,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
         )}
       </div>
 
-      {project.image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={project.image}
-          alt={`${project.name} screenshot`}
-          loading="lazy"
-          className="w-full h-auto"
-          style={{ border: "1px solid rgba(184,15,46,0.22)" }}
-        />
-      )}
+      <ProjectShot project={project} sizes="(min-width: 640px) 560px, 92vw" />
 
       <div>
         <SectionLabel>// SYNOPSIS</SectionLabel>

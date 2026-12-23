@@ -1,6 +1,7 @@
 import type { ReactorMode } from "@/lib/store";
 import { type Rule, PROJECT_RULES } from "@/lib/projectRules";
 import { PROJECTS } from "@/lib/projects";
+import { hasPhrase } from "@/lib/chatMatch";
 
 const ringLine = (id: string) => {
   const p = PROJECTS.find((x) => x.id === id);
@@ -38,13 +39,19 @@ export const PROJECT_PING_MAP: Record<string, string> = {
   "BIN":       "09",
 };
 
+// Before the projects, or "what does she study" opens StudySync.
+const EDUCATION: Rule = {
+  keywords: ["does she study", "she studies", "studying", "major", "minor", "degree", "school", "college", "university", "uw", "education"],
+  response: `Saachi studies at the University of Washington: B.S. Computer Science & Data Science, with a Minor in Entrepreneurship.`,
+};
+
 const GENERAL_RULES: Rule[] = [
   {
     keywords: ["github", "open github", "source code", "code", "repos"],
     response: `Initiating external link — GitHub portal now open.\n[LINK: github.com/saachi-surana]`,
   },
   {
-    keywords: ["skills", "tech stack", "languages", "what do you know", "technologies", "stack"],
+    keywords: ["skills", "tech stack", "languages", "what do you know", "technologies", "stack", "machine learning", "python", "java", "typescript", "react", "pytorch", "supabase", "docker"],
     response:
       `Operator skill matrix:\n` +
       `PRIMARY: Python, Java, TypeScript, JavaScript, C/C++\n` +
@@ -54,7 +61,7 @@ const GENERAL_RULES: Rule[] = [
       `DATA: Pandas, NumPy, SciPy, HDF5, Prometheus, Grafana`,
   },
   {
-    keywords: ["experience", "work", "jobs", "internship", "employment", "career", "history", "coreweave", "biorobotics", "hsu lab", "c2s", "future is female"],
+    keywords: ["experience", "work", "jobs", "internship", "employment", "career", "history", "coreweave", "biorobotics", "hsu lab", "c2s", "future is female", "research", "intern", "internships"],
     response:
       `WORK HISTORY:\n` +
       `CoreWeave, Production Engineering — Software Engineering Intern (June 2026 – Sept 2026)\n` +
@@ -69,7 +76,7 @@ const GENERAL_RULES: Rule[] = [
     showAbout: true,
   },
   {
-    keywords: ["contact", "email", "reach", "hire", "linkedin", "get in touch"],
+    keywords: ["contact", "email", "reach", "hire", "linkedin", "get in touch", "hiring", "recruiter", "available", "availability"],
     response:
       `Direct contact: saachisurana@outlook.com\n` +
       `LinkedIn: [LINK: linkedin.com/in/saachi-surana]\n` +
@@ -117,15 +124,13 @@ const RULES: Rule[] = [
     response: `OVERDRIVE SEQUENCE INITIATED.\nReactor output at maximum. All ring velocities elevated. Power surging.`, mode: "overdrive" },
   { keywords: ["online", "reset", "normal mode", "stand down"],
     response: `RETURNING TO STANDARD OPERATING PARAMETERS.\nReactor normalized. All systems nominal.`, mode: "online" },
-  { keywords: ["hello", "hi", "hey", "good morning", "good evening", "good afternoon", "sup", "greetings"],
-    response: GREETING },
+  EDUCATION,
   ...PROJECT_RULES,
   ...GENERAL_RULES,
+  // Last, so "hi, show me your projects" shows the projects.
+  { keywords: ["hello", "hi", "hey", "good morning", "good evening", "good afternoon", "sup", "greetings"],
+    response: GREETING },
 ];
-
-function normalize(s: string): string {
-  return s.toLowerCase().replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
-}
 
 export interface JarvisResponse {
   response: string;
@@ -134,9 +139,8 @@ export interface JarvisResponse {
 }
 
 export function getResponse(input: string): JarvisResponse {
-  const norm = normalize(input);
   for (const rule of RULES) {
-    if (rule.keywords.some((kw) => norm.includes(kw))) {
+    if (rule.keywords.some((kw) => hasPhrase(input, kw))) {
       return { response: rule.response, mode: rule.mode, showAbout: rule.showAbout };
     }
   }

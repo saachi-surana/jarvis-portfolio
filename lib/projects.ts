@@ -13,7 +13,7 @@ export interface Project {
   github: string;
   githubLabel?: string;
   live?: string;
-  image?: string;        // screenshot/GIF path under /public; omitted = no slot shown
+  image?: string;        // 16:10 screenshot under /public; omitted = no slot shown
   category: ProjectCategory; // HUD dial filter (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY)
 }
 
@@ -59,6 +59,7 @@ export const PROJECTS: Project[] = [
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Gemini API", "Tailwind CSS", "Playwright"],
     github: "https://github.com/saachi-surana/query",
     live: "https://query-dubhacks-next.vercel.app",
+    image: "/projects/query.jpg",
   },
   {
     id: "05", name: "SNIP", category: "systems",

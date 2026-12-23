@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium, webkit, devices } from "@playwright/test";
 import { startServer, stopServer, BASE } from "./verify/server";
 import { takeShots, reducedMotion, type Target } from "./verify/shots";
+import { noWebGL } from "./verify/noWebGL";
 import { scrollCycle } from "./verify/scrollTest";
 import { overlayTest } from "./verify/overlayTest";
 import { widgetTest } from "./verify/widgetTest";
@@ -34,6 +35,7 @@ async function main() {
   const server = await startServer(skipBuild, dev);
   try {
     if (only !== "webkit") {
+      await noWebGL(dir, fails);
       const b = await chromium.launch({
         // Real GPU via Metal (Apple Silicon). Software GL would take the low-power path.
         args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"],

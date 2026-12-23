@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { scrollStore } from "@/lib/scrollProgress";
+import { SceneBoundary, hasWebGL } from "./SceneBoundary";
 
 const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false, loading: () => null });
 
@@ -10,7 +11,10 @@ const SceneCanvas = dynamic(() => import("./SceneCanvas"), { ssr: false, loading
 // JS needed). Three.js loads once the boot overlay is done (it hides the
 // splash until then) or on the first scroll/pointer/key input, whichever is
 // first, and the live canvas fades in over the poster. Decorative only, so
-// hidden from assistive tech.
+// hidden from assistive tech. No WebGL: the poster stays, and also fills the
+// HUD reactor box.
+const showStill = () => { document.documentElement.dataset.no3d = "1"; };
+
 export default function SceneLayer() {
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
@@ -34,6 +38,7 @@ export default function SceneLayer() {
     const go = () => {
       if (done) return;
       done = true;
+      if (!hasWebGL()) { showStill(); return; }
       if (w.requestIdleCallback) w.requestIdleCallback(() => setLoad(true), { timeout: 600 });
       else setTimeout(() => setLoad(true), 100);
     };
@@ -56,7 +61,11 @@ export default function SceneLayer() {
         className="scene-poster"
         style={{ opacity: ready ? 0 : 1 }}
       />
-      {load && <SceneCanvas onReady={() => setReady(true)} />}
+      {load && (
+        <SceneBoundary onFail={() => { setReady(false); showStill(); }}>
+          <SceneCanvas onReady={() => setReady(true)} />
+        </SceneBoundary>
+      )}
     </div>
   );
 }

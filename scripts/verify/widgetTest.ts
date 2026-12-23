@@ -14,6 +14,10 @@ export async function widgetTest(page: Page, fails: Failures, notes: string[]) {
     else if (!j.ok) notes.push(`${path}: upstream unavailable, HUD defaults shown`);
   }
   await scrollToY(page, await transitionEnd(page));
+  // Real numbers only: the uplink panel shows a measured ping.
+  const uplink = page.locator('[data-section="network"]');
+  await uplink.getByText(/^\d+ ms$/).waitFor({ timeout: 6000 }).catch(() => fails.push("uplink: no measured ping"));
+  if (/783|BANDWIDTH/.test(await uplink.innerText())) fails.push("uplink: made-up numbers are back");
   const all = await page.locator(ROWS).count();
   const dial = page.locator('button[aria-label="Filter projects: ML / AI"]');
   await dial.click();

@@ -94,6 +94,8 @@ REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUE
 Step 0 iPhone fixes DONE. Chunk 3 DONE (dive only; Saachi picked it Dec 23, rings/charge prototypes deleted).
 Chunk 4 DONE except 27 (real devices). Chunk 6 keyless widgets DONE (32, 34, 37, 38). Chunk 5 DONE. Chunk 7 DONE (39/40 skipped, need accounts). Chunk 8 DONE (44, 46, 47; 45 sound + 48 /now skipped). Polish pass DONE. Left: 27 real devices, 33/35/36 (need keys), 39/40 (accounts), 41 /resume (needs PDF), 45, 48. See QUESTIONS.md. Verify every step with `npx tsx scripts/verify.ts <step>`.
 
+What is left, and who it is waiting on: docs/NEXT_STEPS.md.
+
 ## Revamp Plan (Dec 2026)
 
 Update status as you go: [ ] → [IN PROGRESS] → [DONE]
@@ -106,7 +108,7 @@ Update status as you go: [ ] → [IN PROGRESS] → [DONE]
 - [DONE] 5. OperatorPanel: MAJOR → Computer Science & Data Science
 - [DONE] 6. Add Entrepreneurship minor: MINOR row in AboutPanel and OperatorPanel; add to JARVIS greeting and "about" responses
 
-- Chunk 1 notes: Location panel row is QUARTER (not SEASON), from the UW registrar calendar hardcoded in lib/quarter.ts (2026–27 + 2027–28; quarter = instruction start → end of finals, breaks fill the gaps; outside the table falls back to meteorological season, named AUTUMN not FALL). Computed client-side after mount in Seattle time because "/" is statically prerendered. Dev-only `?date=YYYY-MM-DD` override (stripped from prod builds). Test: `npx tsx scripts/check-quarter.ts`. Add the 2028–29 calendar before Sep 2028. CoreWeave displays as SOFTWARE ENGINEERING INTERN // COREWEAVE // PRODUCTION ENGINEERING (chat reply: "CoreWeave, Production Engineering — Software Engineering Intern"). FloatingCardContent is dead code (FloatingCard not rendered) but kept in sync. Footer degree text is "CS & DATA SCIENCE @ UW". `npm run lint` has no ESLint config yet (prompts interactively).
+- Chunk 1 notes: Location panel row is QUARTER (not SEASON), from the UW registrar calendar hardcoded in lib/quarter.ts (2026–27 + 2027–28; quarter = instruction start → end of finals, breaks fill the gaps; outside the table falls back to meteorological season, named AUTUMN not FALL). Computed client-side after mount in Seattle time because "/" is statically prerendered. Dev-only `?date=YYYY-MM-DD` override (stripped from prod builds). Test: `npx tsx scripts/check-quarter.ts`. Add the 2028–29 calendar before Sep 2028. CoreWeave displays as SOFTWARE ENGINEERING INTERN // COREWEAVE // PRODUCTION ENGINEERING (chat reply: "CoreWeave, Production Engineering — Software Engineering Intern"). (FloatingCard files deleted Dec 23.) Footer degree text is "CS & DATA SCIENCE @ UW". `npm run lint` works and runs in CI. Chat matching is whole-word; test with `npx tsx scripts/check-chat.ts`.
 
 ### Chunk 2 — Recruiter essentials
 - [DONE] 7. Splash: "SAACHI SURANA" large and visible from the first frame (currently only small "BUILT BY" text after boot); brighten "JUST A RATHER VERY INTELLIGENT SYSTEM" subtitle (nearly invisible)
@@ -165,8 +167,8 @@ scrolling HTML, camera driven by scroll progress.
 - [DONE] 32. Location + Atmospheric: live Seattle weather/pressure from Open-Meteo (no key)
 - [ ] 33. VoicePanel: Spotify now playing; waveform animates while playing
 - [DONE] 34. DiagnosticsPanel: GitHub stats (commits this week, PRs, streak, repos)
-- [ ] 35. VitalsPanel: WakaTime coding hours or Lighthouse scores
-- [ ] 36. NetworkPanel: visitor's real ping to the API + city from Vercel request headers
+- [DONE] 35. VitalsPanel: real Lighthouse scores (lib/lighthouse.ts; re-measure after big changes)
+- [DONE] 36. NetworkPanel: visitor's real ping to the API + city from Vercel request headers
 - [DONE] 37. OrbitalDisplays (NEURAL LINK / QUANTUM CORE / STORAGE ARRAY): become project category filters (ML, systems, full-stack)
 - [DONE] 38. All fetching in cached server route handlers (revalidate) — keys never reach the client
 
