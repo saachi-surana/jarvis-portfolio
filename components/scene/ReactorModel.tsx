@@ -9,7 +9,7 @@ import { Core } from "@/components/reactor/ArcReactorCore";
 import { Particles, type Attract } from "@/components/reactor/ArcReactorParticles";
 import { BurstParticles } from "@/components/reactor/ArcReactorBurst";
 import { ReactorHaze } from "@/components/reactor/ReactorHaze";
-import { CasingRing, TickMarks, RadarSweep } from "@/components/reactor/ArcReactorSweep";
+import { CasingRing, TickMarks } from "@/components/reactor/ArcReactorSweep";
 import { DataLabels } from "@/components/reactor/ArcReactorLabels";
 import { useMouseZone } from "@/lib/mouseZoneStore";
 
@@ -67,7 +67,6 @@ const ReactorModel = forwardRef<THREE.Group, Props>(function ReactorModel(
       <group ref={refs.tilt}>
         <CasingRing />
         <TickMarks />
-        <RadarSweep />
         {labels === "splash" && <DataLabels />}
         {RINGS.map((spec, i) => (
           <group key={spec.sectionId} ref={(g) => { refs.rings.current[i] = g; }}>

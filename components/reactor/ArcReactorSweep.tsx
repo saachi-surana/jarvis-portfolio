@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useMemo } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useMemo } from "react";
 import * as THREE from "three";
 import {
   CASING_RADIUS, CASING_SEG, CASING_GAP,
@@ -67,63 +66,5 @@ export function TickMarks() {
     <lineSegments geometry={geo}>
       <lineBasicMaterial color={C_CYAN} toneMapped={false} />
     </lineSegments>
-  );
-}
-
-// ─── Radar sweep (shader) ────────────────────────────────────────────────────
-
-const VERT = `
-  varying float vAngle;
-  void main() {
-    vAngle = atan(position.y, position.x);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-  }
-`;
-const FRAG = `
-  varying float vAngle;
-  uniform float uTime;
-  void main() {
-    float speed = 0.1047197551; // 2π/60 = 1 RPM
-    float lead  = mod(uTime * speed, 6.28318);
-    float diff  = mod(lead - vAngle + 6.28318, 6.28318);
-    float fade  = diff < 1.5708 ? (1.0 - diff / 1.5708) : 0.0;
-    gl_FragColor = vec4(0.0, 0.898, 1.0, fade * 0.45);
-  }
-`;
-
-export function RadarSweep() {
-  const matRef = useRef<THREE.ShaderMaterial>(null!);
-
-  const geo = useMemo(() => {
-    const segs  = 128;
-    const verts = [0, 0, 0];
-    for (let i = 0; i <= segs; i++) {
-      const a = (i / segs) * Math.PI * 2;
-      verts.push(Math.cos(a) * TICK_RADIUS, Math.sin(a) * TICK_RADIUS, 0);
-    }
-    const indices: number[] = [];
-    for (let i = 1; i <= segs; i++) indices.push(0, i, i + 1);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
-    g.setIndex(indices);
-    return g;
-  }, []);
-
-  useFrame(({ clock }) => {
-    if (matRef.current) matRef.current.uniforms.uTime.value = clock.getElapsedTime();
-  });
-
-  return (
-    <mesh geometry={geo}>
-      <shaderMaterial
-        ref={matRef}
-        vertexShader={VERT}
-        fragmentShader={FRAG}
-        uniforms={{ uTime: { value: 0 } }}
-        transparent
-        depthWrite={false}
-        side={THREE.DoubleSide}
-      />
-    </mesh>
   );
 }
