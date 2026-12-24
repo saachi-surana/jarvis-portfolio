@@ -20,7 +20,7 @@ export default function DataRow({ label, value, valueColor = "white" }: DataRowP
         {label}
       </span>
       <span className={`font-ui font-semibold text-[1.2rem] text-right ${valueClass}`}
-        style={{ textShadow: valueColor === "white" ? "0 0 8px rgba(255,255,255,0.08)" : undefined }}
+        style={{ textShadow: valueColor === "white" ? "0 0 8px rgb(var(--c-white) / calc(0.08 * var(--glow)))" : undefined }}
       >
         {value}
       </span>

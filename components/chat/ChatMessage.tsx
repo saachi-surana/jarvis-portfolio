@@ -59,7 +59,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
 
       <p
         className="font-ui font-normal text-[1.2rem] leading-[1.6] whitespace-pre-wrap"
-        style={{ color: isJarvis ? "rgb(var(--c-body))" : "#ffffff" }}
+        style={{ color: isJarvis ? "rgb(var(--c-body))" : "rgb(var(--c-white))" }}
       >
         {segments.map((seg, i) =>
           seg.kind === "link" ? (

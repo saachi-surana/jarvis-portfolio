@@ -107,7 +107,7 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               <span className="min-w-0 flex-1">
               <span
                 className="block glitch-text font-ui font-semibold text-[1.2rem] tracking-[0.05em] text-white group-hover:text-[#e3264a] uppercase transition-colors duration-150 leading-tight"
-                style={{ textShadow: "0 0 8px rgba(255,255,255,0.08)" }}
+                style={{ textShadow: "0 0 8px rgb(var(--c-white) / calc(0.08 * var(--glow)))" }}
               >
                 {p.name}
               </span>

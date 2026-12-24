@@ -99,7 +99,7 @@ export default function ExperiencePanel({ entries = ENTRIES }: ExperiencePanelPr
                 <div className="flex-1 min-w-0">
                   <span
                     className="font-ui font-semibold text-[1.15rem] tracking-[0.04em] text-white group-hover:text-[#e3264a] uppercase transition-colors duration-150 leading-tight block"
-                    style={{ textShadow: "0 0 8px rgba(255,255,255,0.08)" }}
+                    style={{ textShadow: "0 0 8px rgb(var(--c-white) / calc(0.08 * var(--glow)))" }}
                   >
                     {e.role}
                     <span className="text-[#b3a3a7] mx-1">//</span>

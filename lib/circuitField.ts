@@ -29,7 +29,7 @@ export class CircuitField implements CursorField {
   private traces: Trace[] = [];
   private nodes: Node[] = [];
   private lastCell: Point | null = null;
-  constructor(private accent = "#9c3790", private main = "#d41233") {}
+  constructor(private accent = "#9c3790", private main = "#d41233", private head = "#ffffff") {}
 
   get alive() { return this.segments.length + this.traces.length + this.nodes.length > 0; }
 
@@ -106,7 +106,7 @@ export class CircuitField implements CursorField {
       ctx.globalAlpha = a * strength;
       ctx.fillRect(n.x * CELL - n.size / 2, n.y * CELL - n.size / 2, n.size, n.size);
     }
-    ctx.fillStyle = "#ffffff"; // bright trace heads
+    ctx.fillStyle = this.head; // bright trace heads
     ctx.globalAlpha = strength;
     for (const tr of this.traces) ctx.fillRect(tr.x * CELL - 1.5, tr.y * CELL - 1.5, 3, 3);
     ctx.globalAlpha = 1;

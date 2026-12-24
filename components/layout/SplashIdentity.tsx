@@ -34,7 +34,7 @@ const SplashIdentity = forwardRef<HTMLDivElement>(function SplashIdentity(_props
         </p>
         <h1
           className="font-ui font-semibold uppercase leading-[0.95] text-white tracking-[0.08em] text-[2.25rem] sm:text-[clamp(30px,3vw,44px)]"
-          style={{ textShadow: "0 0 18px rgb(var(--c-red) / calc(0.35 * var(--glow))), 0 0 2px rgba(255,255,255,0.4)" }}
+          style={{ textShadow: "0 0 18px rgb(var(--c-red) / calc(0.35 * var(--glow))), 0 0 2px rgb(var(--c-white) / calc(0.4 * var(--glow)))" }}
         >
           <span className="sm:block">{me?.first ?? "Saachi"}</span> <span className="sm:block">{me?.last ?? "Surana"}</span>
         </h1>

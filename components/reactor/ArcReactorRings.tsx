@@ -54,7 +54,7 @@ export function Ring({
   const curColor = useRef(new THREE.Color(color));
   const curEI    = useRef(intensity);
   const halo     = useMemo(() => look ? createGlowMaterial(look.color, look.strength, look.falloff) : null, [look]);
-  const haloTube = Math.min(0.2, 0.07 + radius * 0.06); // thinner near the core
+  const haloTube = Math.min(0.2, 0.07 + radius * 0.06) * (look?.width ?? 1); // thinner near the core
 
   useFrame((_, delta) => {
     const baseColor = (mode !== "online" && palette.mode.ring[mode]) || (diving && hot && palette.dive.ring) || (zoneAccent ?? color);
@@ -71,7 +71,7 @@ export function Ring({
 
   return (
     <mesh ref={meshRef} rotation={tilt}>
-      <torusGeometry args={[radius, tube, 8, tubeSeg]} />
+      <torusGeometry args={[radius, tube * (hot ? 1 : palette.thick), 8, tubeSeg]} />
       <meshStandardMaterial color={color} emissive={color} emissiveIntensity={intensity} toneMapped={false} />
       {halo && mode === "online" && !(diving && hot && palette.dive.ring) && (
         <mesh material={halo}>

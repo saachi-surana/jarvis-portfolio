@@ -1,4 +1,5 @@
 {
+  "white": ["#ffffff", "#ffffff", "#fff1de"],
   "red": ["#b80f2e", "#1af0ff", "#dc1538"],
   "red-text": ["#e3264a", "#4df5ff", "#f72c4f"],
   "red-dim": ["#7d0a22", "#00c8dc", "#a00f2d"],

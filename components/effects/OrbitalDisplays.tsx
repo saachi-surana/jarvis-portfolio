@@ -12,12 +12,12 @@ const CATEGORY: Record<string, ProjectCategory> = { neural: "ml", quantum: "syst
 const DISPLAYS: OrbitalDisplay[] = [
   {
     id: "neural", label: "NEURAL LINK", size: 82,
-    ringColor: "rgb(var(--c-red))", centerColor: "#ffffff", glowColor: "rgb(var(--c-red) / calc(0.45 * var(--glow)))",
+    ringColor: "rgb(var(--c-red))", centerColor: "rgb(var(--c-white))", glowColor: "rgb(var(--c-red) / calc(0.45 * var(--glow)))",
     duration: "2.8s", centerPulse: true, centerOpacity: 1,
   },
   {
     id: "quantum", label: "QUANTUM CORE", size: 90,
-    ringColor: "var(--accent-lit, rgb(var(--c-purple-lit2)))", centerColor: "#ffffff", glow: 0.5, glowColor: "var(--accent-lit, rgb(var(--c-purple-lit4) / calc(0.95 * var(--glow))))",
+    ringColor: "var(--accent-lit, rgb(var(--c-purple-lit2)))", centerColor: "rgb(var(--c-white))", glow: 0.5, glowColor: "var(--accent-lit, rgb(var(--c-purple-lit4) / calc(0.95 * var(--glow))))",
     duration: "2.1s", centerPulse: false, centerOpacity: 1,
   },
   {

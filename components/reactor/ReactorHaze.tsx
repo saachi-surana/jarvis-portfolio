@@ -22,7 +22,7 @@ export function ReactorHaze({ mode }: { mode: ReactorMode }) {
       float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
       void main() {
         float r = length(vP);
-        float a = 0.18 * exp(-max(0.0, r - 1.1) / 1.25);
+        float a = 0.17 * exp(-max(0.0, r - 1.1) / 1.25);
         a *= mix(0.12, 1.0, smoothstep(0.5, 2.2, r));
         a *= 1.0 - smoothstep(5.0, 7.0, r);
         a *= 0.94 + 0.12 * hash(gl_FragCoord.xy); // dither: no visible bands

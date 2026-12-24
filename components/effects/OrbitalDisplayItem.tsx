@@ -73,7 +73,7 @@ export default function OrbitalDisplayItem({ d, sub, active = false }: { d: Orbi
       {sub && (
         <span style={{
           fontFamily: "var(--font-space-mono), monospace", fontSize: "0.8rem", letterSpacing: "0.04em",
-          color: active ? "#ffffff" : "rgb(var(--c-second))", textTransform: "uppercase", whiteSpace: "nowrap",
+          color: active ? "rgb(var(--c-white))" : "rgb(var(--c-second))", textTransform: "uppercase", whiteSpace: "nowrap",
           marginTop: -4, borderBottom: `1px solid ${active ? "rgb(var(--c-red))" : "transparent"}`,
         }}>
           {sub}

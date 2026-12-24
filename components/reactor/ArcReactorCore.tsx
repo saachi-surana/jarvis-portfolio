@@ -26,7 +26,7 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
   // Custom GLSL plasma core; `emissive` / `emissiveIntensity` below map onto
   // its uColor / uIntensity uniforms so the mode logic stays the same.
   const coreMat     = useMemo(createCoreMaterial, []);
-  const coreGlow    = useMemo(() => createGlowMaterial("#ffffff", palette.coreGlow?.strength ?? 0, 4), [palette]);
+  const coreGlow    = useMemo(() => createGlowMaterial(palette.coreGlow?.color ?? "#ffffff", palette.coreGlow?.strength ?? 0, 4), [palette]);
   const coreLink    = useMemo(() => ({
     get emissive() { return coreMat.uniforms.uColor.value as THREE.Color; },
     get emissiveIntensity() { return coreMat.uniforms.uIntensity.value as number; },

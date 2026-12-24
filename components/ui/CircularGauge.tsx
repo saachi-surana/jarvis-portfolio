@@ -85,7 +85,7 @@ export default function CircularGauge({
         <circle
           cx={cx} cy={cy} r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.06)"
+          stroke="rgb(var(--c-white) / calc(0.06 * var(--glow)))"
           strokeWidth={strokeW}
         />
 
@@ -114,7 +114,7 @@ export default function CircularGauge({
           <line
             key={i}
             x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2}
-            stroke={t.major ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.07)"}
+            stroke={t.major ? "rgb(var(--c-white) / calc(0.18 * var(--glow)))" : "rgb(var(--c-white) / calc(0.07 * var(--glow)))"}
             strokeWidth={t.major ? 1.2 : 0.7}
           />
         ))}

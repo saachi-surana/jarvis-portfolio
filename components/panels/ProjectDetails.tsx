@@ -23,7 +23,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
         </p>
         <h2
           className="font-ui font-bold text-[2rem] tracking-[0.06em] text-white uppercase leading-none"
-          style={{ textShadow: "0 0 12px rgba(255,255,255,0.1)" }}
+          style={{ textShadow: "0 0 12px rgb(var(--c-white) / calc(0.1 * var(--glow)))" }}
         >
           {project.name}
         </h2>

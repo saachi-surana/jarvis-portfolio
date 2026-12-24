@@ -16,7 +16,7 @@ const QUIET_DENSITY = 0.4; // share of traces that appear over content
 
 interface Props {
   page?: "home" | "project";
-  Field?: new (accent?: string, main?: string) => CursorField; // /arhan grows molecules instead
+  Field?: new (accent?: string, main?: string, head?: string) => CursorField; // /arhan grows molecules instead
 }
 
 export default function CircuitCursor({ page = "home", Field = CircuitField }: Props) {
@@ -25,6 +25,7 @@ export default function CircuitCursor({ page = "home", Field = CircuitField }: P
   const blue = useTheme() === "blue";
   const trace = own ?? (blue ? "#1af0ff" : "#b8429f");
   const main = blue ? "#12b85a" : own ? undefined : "#ee1a3e";
+  const head = blue || own ? undefined : "#fff1de"; // warm white in the red theme
 
   useEffect(() => {
     const canvas = ref.current;
@@ -32,7 +33,7 @@ export default function CircuitCursor({ page = "home", Field = CircuitField }: P
     if (!canvas || !ctx) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const field = new Field(trace, main);
+    const field = new Field(trace, main, head);
     let raf = 0, w = 0, h = 0;
     const resize = () => {
       const dpr = Math.min(1.5, window.devicePixelRatio || 1);
@@ -70,7 +71,7 @@ export default function CircuitCursor({ page = "home", Field = CircuitField }: P
       window.removeEventListener("pointerup", onLeave);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
-  }, [page, trace, main, Field]);
+  }, [page, trace, main, head, Field]);
 
   return <canvas ref={ref} aria-hidden className="circuit-cursor" />;
 }
