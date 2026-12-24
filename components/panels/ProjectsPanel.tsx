@@ -63,11 +63,11 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
         className="panel-scan relative bg-[#090304]"
         data-section="projects"
         animate={isHighlighted
-          ? { boxShadow: ["inset 0 0 8px rgb(var(--c-red) / 0.05)", "0 0 20px rgb(var(--c-red) / 0.5)", "inset 0 0 8px rgb(var(--c-red) / 0.05)"] }
-          : { boxShadow: "inset 0 0 8px rgb(var(--c-red) / 0.05)" }
+          ? { boxShadow: ["inset 0 0 8px rgb(var(--c-red) / calc(0.05 * var(--glow)))", "0 0 20px rgb(var(--c-red) / calc(0.5 * var(--glow)))", "inset 0 0 8px rgb(var(--c-red) / calc(0.05 * var(--glow)))"] }
+          : { boxShadow: "inset 0 0 8px rgb(var(--c-red) / calc(0.05 * var(--glow)))" }
         }
         transition={{ duration: 0.8 }}
-        style={{ border: `1px solid ${isHighlighted ? "rgb(var(--c-red))" : "rgb(var(--c-red) / 0.25)"}` }}
+        style={{ border: `1px solid ${isHighlighted ? "rgb(var(--c-red))" : "rgb(var(--c-red) / calc(0.25 * var(--glow)))"}` }}
       >
         <span
           aria-hidden
@@ -99,7 +99,7 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               onClick={() => setSelected(p)}
               aria-label={`Open ${p.name} project details`}
               className="glitch-hover w-full flex items-center gap-3 px-4 py-[10px] text-left group transition-colors duration-150 hover:bg-[rgba(184,15,46,0.07)] focus-visible:bg-[rgba(184,15,46,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e] focus-visible:-outline-offset-1"
-              style={{ borderTop: "1px solid rgb(var(--c-red) / 0.08)" }}
+              style={{ borderTop: "1px solid rgb(var(--c-red) / calc(0.08 * var(--glow)))" }}
             >
               <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#c2a5ac] shrink-0 w-6 tabular-nums self-start mt-[3px]">
                 {p.id}

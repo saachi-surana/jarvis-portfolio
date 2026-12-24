@@ -27,7 +27,7 @@ export default function OrbitalDisplayItem({ d, sub, active = false }: { d: Orbi
 
         {/* Static outer border */}
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", inset: 0 }}>
-          <circle cx={half} cy={half} r={rOuter} fill="none" stroke="rgb(var(--c-red) / 0.12)" strokeWidth="1" />
+          <circle cx={half} cy={half} r={rOuter} fill="none" stroke="rgb(var(--c-red) / calc(0.12 * var(--glow)))" strokeWidth="1" />
           <circle cx={half} cy={half} r={rOuter} fill="none" stroke={ringColor} strokeWidth="0.5" opacity="0.25" />
         </svg>
 

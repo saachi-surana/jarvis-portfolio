@@ -63,7 +63,7 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
             <OverlayDataRow label="ROLE"        value="STUDENT // DEVELOPER"         valueColor="cyan"  />
           </div>
 
-          <div className="flex flex-col gap-0 mb-5" style={{ borderTop: "1px solid rgb(var(--c-red) / 0.1)" }}>
+          <div className="flex flex-col gap-0 mb-5" style={{ borderTop: "1px solid rgb(var(--c-red) / calc(0.1 * var(--glow)))" }}>
             <OverlayLinkRow label="EMAIL"            display="saachisurana@outlook.com"      href="mailto:saachisurana@outlook.com" />
             <OverlayLinkRow label="LINKEDIN"         display="saachi-surana"                 href="https://linkedin.com/in/saachi-surana" external />
             <OverlayLinkRow label="GITHUB"           display="saachi-surana"                 href="https://github.com/saachi-surana" external />

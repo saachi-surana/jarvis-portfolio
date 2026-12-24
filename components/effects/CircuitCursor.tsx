@@ -23,8 +23,8 @@ export default function CircuitCursor({ page = "home", Field = CircuitField }: P
   const ref = useRef<HTMLCanvasElement>(null);
   const own = useProfile()?.accent.trace;
   const blue = useTheme() === "blue";
-  const trace = own ?? (blue ? "#1af0ff" : undefined);
-  const main = blue ? "#12b85a" : undefined;
+  const trace = own ?? (blue ? "#1af0ff" : "#b8429f");
+  const main = blue ? "#12b85a" : own ? undefined : "#ee1a3e";
 
   useEffect(() => {
     const canvas = ref.current;

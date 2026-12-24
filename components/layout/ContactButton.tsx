@@ -75,7 +75,7 @@ export default function ContactButton() {
         onClick={copy}
         aria-label={`Copy email address ${CONTACT_EMAIL}`}
         className="font-mono text-[0.85rem] tracking-[0.06em] sm:tracking-[0.2em] whitespace-nowrap uppercase text-[#e3264a] px-2 py-1 transition-colors duration-150 hover:bg-[rgba(184,15,46,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e]"
-        style={{ border: "1px solid rgb(var(--c-red) / 0.35)", background: "transparent" }}
+        style={{ border: "1px solid rgb(var(--c-red) / calc(0.35 * var(--glow)))", background: "transparent" }}
       >
         <span className="max-[374px]:hidden">// </span>CONTACT
       </button>
@@ -91,7 +91,7 @@ export default function ContactButton() {
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               onMouseEnter={holdOn} onMouseLeave={holdOff} onFocus={holdOn} onBlur={holdOff}
               className="relative pointer-events-auto px-4 py-3 bg-[#0e0407] min-w-[230px]"
-              style={{ border: "1px solid rgb(var(--c-red) / 0.45)", boxShadow: "0 0 12px rgb(var(--c-red) / 0.25)" }}
+              style={{ border: "1px solid rgb(var(--c-red) / calc(0.45 * var(--glow)))", boxShadow: "0 0 12px rgb(var(--c-red) / calc(0.25 * var(--glow)))" }}
             >
               <span aria-hidden className="absolute top-[-1px] left-[-1px] w-3 h-3" style={{ borderTop: "2px solid rgb(var(--c-red))", borderLeft: "2px solid rgb(var(--c-red))" }} />
               <p className="font-mono text-[0.85rem] tracking-[0.2em] text-[#e3264a] uppercase">
@@ -102,7 +102,7 @@ export default function ContactButton() {
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="font-mono text-[0.8rem] tracking-[0.18em] uppercase text-[#c2a5ac] hover:text-white focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e]"
-                  style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / 0.35)" }}
+                  style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / calc(0.35 * var(--glow)))" }}
                 >
                   OPEN MAIL APP
                 </a>

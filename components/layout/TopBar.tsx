@@ -24,13 +24,13 @@ export default function TopBar() {
   return (
     <header
       className="flex items-center justify-between gap-3 px-4 sm:px-6 bg-[#0e0407] shrink-0 overflow-hidden relative"
-      style={{ borderBottom: "1px solid rgb(var(--c-red) / 0.25)", height: 52 }}
+      style={{ borderBottom: "1px solid rgb(var(--c-red) / calc(0.25 * var(--glow)))", height: 52 }}
     >
         {/* Horizontal scan line sweeping left to right */}
         <div
           className="topbar-scan"
           aria-hidden
-          style={{ position: "absolute", top: 0, left: "-4px", width: 4, height: "100%", background: "rgb(var(--c-red) / 0.15)", pointerEvents: "none", zIndex: 10 }}
+          style={{ position: "absolute", top: 0, left: "-4px", width: 4, height: "100%", background: "rgb(var(--c-red) / calc(0.15 * var(--glow)))", pointerEvents: "none", zIndex: 10 }}
         />
 
         <div className="flex items-center gap-4 sm:gap-6 relative z-0 min-w-0">

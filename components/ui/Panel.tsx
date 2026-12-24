@@ -38,14 +38,14 @@ export default function Panel({
   return (
     <motion.div
       animate={isHighlighted
-        ? { boxShadow: ["inset 0 0 12px rgb(var(--c-red) / 0.04)", "0 0 20px rgb(var(--c-red) / 0.5)", "inset 0 0 12px rgb(var(--c-red) / 0.04)"] }
-        : { boxShadow: "inset 0 0 12px rgb(var(--c-red) / 0.04)" }
+        ? { boxShadow: ["inset 0 0 12px rgb(var(--c-red) / calc(0.04 * var(--glow)))", "0 0 20px rgb(var(--c-red) / calc(0.5 * var(--glow)))", "inset 0 0 12px rgb(var(--c-red) / calc(0.04 * var(--glow)))"] }
+        : { boxShadow: "inset 0 0 12px rgb(var(--c-red) / calc(0.04 * var(--glow)))" }
       }
       transition={{ duration: 0.8 }}
       data-operator-target={dataOperatorTarget || undefined}
       data-section={sectionId}
       style={{
-        border: `1px solid ${isHighlighted ? "rgb(var(--c-red))" : "rgb(var(--c-red) / 0.25)"}`,
+        border: `1px solid ${isHighlighted ? "rgb(var(--c-red))" : "rgb(var(--c-red) / calc(0.25 * var(--glow)))"}`,
         ...style,
       }}
       className={`panel-scan relative bg-[#0e0407] ${noPadding ? "" : "p-4"} ${className}`}

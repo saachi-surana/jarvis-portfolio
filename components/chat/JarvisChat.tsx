@@ -122,7 +122,7 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
 
       <div
         className="flex items-center gap-2 px-4 py-3 shrink-0"
-        style={{ borderTop: "1px solid rgb(var(--c-red) / 0.12)" }}
+        style={{ borderTop: "1px solid rgb(var(--c-red) / calc(0.12 * var(--glow)))" }}
       >
         <span
           className="font-mono text-[1rem] shrink-0 select-none"

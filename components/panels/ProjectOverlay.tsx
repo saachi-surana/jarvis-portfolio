@@ -68,8 +68,8 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         className="absolute top-0 right-0 h-full w-full sm:w-[min(600px,80vw)] overflow-y-auto"
         style={{
           background: "rgb(var(--c-panel))",
-          borderLeft: "1px solid rgb(var(--c-red) / 0.4)",
-          boxShadow: "inset 4px 0 24px rgb(var(--c-red) / 0.03)",
+          borderLeft: "1px solid rgb(var(--c-red) / calc(0.4 * var(--glow)))",
+          boxShadow: "inset 4px 0 24px rgb(var(--c-red) / calc(0.03 * var(--glow)))",
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -91,7 +91,7 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
             onClick={requestClose}
             aria-label="Close project details"
             className="min-w-[44px] min-h-[44px] px-3 font-mono text-[0.8rem] tracking-[0.2em] uppercase text-[#e3264a] bg-[#0e0407] hover:bg-[rgba(184,15,46,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e]"
-            style={{ border: "1px solid rgb(var(--c-red) / 0.35)" }}
+            style={{ border: "1px solid rgb(var(--c-red) / calc(0.35 * var(--glow)))" }}
           >
             [&times;] CLOSE
           </button>

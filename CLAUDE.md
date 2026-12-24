@@ -114,7 +114,9 @@ own gear reactor. Own title, icon, share image. Saachi asked for "more like mine
 LIVE SITE = burgundy theme on `main` (Dec 23, 2026). The original cyan site is also on branch `revamp-auto`.
 RED/BLUE SWITCH: top-right corner (`components/ui/ThemeSwitch.tsx`), red is the default, choice kept in localStorage.
   Blue mode = bright cyan + dark circuit-board green, green cursor circuits (Saachi's pick Dec 23; not deep blue, no purple).
-- Write colors in the source as their RED value. `postcss-theme.cjs` turns the ones in `lib/themeTokens.json` into CSS variables; a new
+- Table rows are [as written, blue theme, brighter red]. The red theme shows the third value; `/arhan` shows the first. See-through reds are
+  also multiplied by `--glow` (1.8) because red looks dimmer than cyan (Saachi asked Dec 23 for red to glow like blue; no coral, no hot pink).
+- Write colors in the source as their first (original red) value. `postcss-theme.cjs` turns the ones in `lib/themeTokens.json` into CSS variables; a new
   color needs a pair there or it stays red in the blue theme. Inline styles: `rgb(var(--c-red) / 0.35)`. Canvas: `useRgb()` in `lib/theme.ts`.
 - Reactor colors per theme: `components/reactor/palette.ts`. `/arhan` never turns blue. Test: `scripts/verify/themeTest.ts`.
 Colors: see DESIGN.md. HUD stats around the reactor = components/reactor/ReactorReadouts.tsx.

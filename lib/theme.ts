@@ -42,8 +42,10 @@ export function useTheme(): Theme {
   return useProfile() ? "red" : theme;
 }
 
-// "184, 15, 46" for canvas drawing, which can't read CSS variables.
+// "220, 21, 56" for canvas drawing, which can't read CSS variables.
 export function useRgb(name: keyof typeof tokens): string {
-  const hex = tokens[name][useTheme() === "blue" ? 1 : 0];
+  const [written, blue, bright = written] = tokens[name] as string[];
+  const theme = useTheme();
+  const hex = useProfile() ? written : theme === "blue" ? blue : bright;
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
 }

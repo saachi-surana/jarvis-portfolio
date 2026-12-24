@@ -19,7 +19,7 @@ export default function NetworkPanel({ shouldAnimate = false }: NetworkPanelProp
       {/* Header row */}
       <div
         className="px-4 pt-4 pb-3"
-        style={{ borderBottom: "1px solid rgb(var(--c-red) / 0.08)" }}
+        style={{ borderBottom: "1px solid rgb(var(--c-red) / calc(0.08 * var(--glow)))" }}
       >
         <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase">
           // GLOBAL_UPLINK

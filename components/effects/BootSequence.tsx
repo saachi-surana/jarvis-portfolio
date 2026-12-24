@@ -20,7 +20,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
           transition={{ duration: 0.85, ease: "easeOut" }}
         >
           <div className="absolute inset-0 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse 60% 40% at 50% 50%, rgb(var(--c-red) / 0.055) 0%, transparent 70%)" }} />
+            style={{ background: "radial-gradient(ellipse 60% 40% at 50% 50%, rgb(var(--c-red) / calc(0.055 * var(--glow))) 0%, transparent 70%)" }} />
 
           <AnimatePresence>
             {showTitle && (
@@ -29,9 +29,9 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
                 animate={{
                   opacity: [0, 1, 0.25, 0.9, 0.5, 1],
                   textShadow: [
-                    "0 0 0px transparent", "0 0 30px rgb(var(--c-red) / 0.6)",
-                    "0 0 6px rgb(var(--c-red) / 0.3)", "0 0 24px rgb(var(--c-red) / 0.5)",
-                    "0 0 10px rgb(var(--c-red) / 0.3)", "0 0 20px rgb(var(--c-red) / 0.45)",
+                    "0 0 0px transparent", "0 0 30px rgb(var(--c-red) / calc(0.6 * var(--glow)))",
+                    "0 0 6px rgb(var(--c-red) / calc(0.3 * var(--glow)))", "0 0 24px rgb(var(--c-red) / calc(0.5 * var(--glow)))",
+                    "0 0 10px rgb(var(--c-red) / calc(0.3 * var(--glow)))", "0 0 20px rgb(var(--c-red) / calc(0.45 * var(--glow)))",
                   ],
                 }}
                 transition={{ duration: 0.75, times: [0, 0.12, 0.3, 0.52, 0.72, 1], ease: "linear" }}

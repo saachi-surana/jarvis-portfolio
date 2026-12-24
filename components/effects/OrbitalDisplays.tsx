@@ -12,17 +12,17 @@ const CATEGORY: Record<string, ProjectCategory> = { neural: "ml", quantum: "syst
 const DISPLAYS: OrbitalDisplay[] = [
   {
     id: "neural", label: "NEURAL LINK", size: 82,
-    ringColor: "rgb(var(--c-red))", centerColor: "#ffffff", glowColor: "rgb(var(--c-red) / 0.45)",
+    ringColor: "rgb(var(--c-red))", centerColor: "#ffffff", glowColor: "rgb(var(--c-red) / calc(0.45 * var(--glow)))",
     duration: "2.8s", centerPulse: true, centerOpacity: 1,
   },
   {
     id: "quantum", label: "QUANTUM CORE", size: 90,
-    ringColor: "var(--accent-lit, rgb(var(--c-purple-lit2)))", centerColor: "#ffffff", glow: 0.5, glowColor: "var(--accent-lit, rgb(var(--c-purple-lit4) / 0.95))",
+    ringColor: "var(--accent-lit, rgb(var(--c-purple-lit2)))", centerColor: "#ffffff", glow: 0.5, glowColor: "var(--accent-lit, rgb(var(--c-purple-lit4) / calc(0.95 * var(--glow))))",
     duration: "2.1s", centerPulse: false, centerOpacity: 1,
   },
   {
     id: "storage", label: "STORAGE ARRAY", size: 82,
-    ringColor: "rgb(var(--c-red-dim))", centerColor: "rgb(var(--c-red-dim))", glowColor: "rgb(var(--c-red-dim) / 0.3)",
+    ringColor: "rgb(var(--c-red-dim))", centerColor: "rgb(var(--c-red-dim))", glowColor: "rgb(var(--c-red-dim) / calc(0.3 * var(--glow)))",
     duration: "4.5s", centerPulse: false, centerOpacity: 0.35,
   },
 ];
@@ -46,8 +46,8 @@ export default function OrbitalDisplays() {
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "center",
         gap: 4, padding: "10px 8px",
-        borderTop:    "1px solid rgb(var(--c-red) / 0.25)",
-        borderBottom: "1px solid rgb(var(--c-red) / 0.25)",
+        borderTop:    "1px solid rgb(var(--c-red) / calc(0.25 * var(--glow)))",
+        borderBottom: "1px solid rgb(var(--c-red) / calc(0.25 * var(--glow)))",
         background: "rgba(0,0,0,0.6)",
         position: "relative", flexShrink: 0,
       }}>

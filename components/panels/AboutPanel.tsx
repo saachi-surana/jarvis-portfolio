@@ -28,7 +28,7 @@ export default function AboutPanel(_props: AboutPanelProps) {
           <a
             href="mailto:saachisurana@outlook.com"
             className="font-ui font-semibold text-[1.05rem] text-[#e3264a] hover:text-white transition-colors duration-150 text-right"
-            style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / 0.35)" }}
+            style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / calc(0.35 * var(--glow)))" }}
           >
             saachisurana@outlook.com
           </a>
@@ -44,7 +44,7 @@ export default function AboutPanel(_props: AboutPanelProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="font-ui font-semibold text-[1.1rem] text-[#e3264a] hover:text-white transition-colors duration-150 text-right"
-            style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / 0.35)" }}
+            style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / calc(0.35 * var(--glow)))" }}
           >
             saachi-surana
           </a>

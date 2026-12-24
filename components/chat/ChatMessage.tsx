@@ -52,7 +52,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
     >
       <span
         className="font-mono text-[0.8rem] tracking-[0.25em] uppercase select-none"
-        style={{ color: isJarvis ? "var(--accent-text, rgb(var(--c-purple-text)))" : "rgb(var(--c-second))", textShadow: isJarvis ? "0 0 10px var(--accent-lit, rgb(var(--c-purple-lit4) / 0.95))" : undefined }}
+        style={{ color: isJarvis ? "var(--accent-text, rgb(var(--c-purple-text)))" : "rgb(var(--c-second))", textShadow: isJarvis ? "0 0 10px var(--accent-lit, rgb(var(--c-purple-lit4) / calc(0.95 * var(--glow))))" : undefined }}
       >
         {isJarvis ? "J.A.R.V.I.S" : "YOU"}
       </span>
@@ -73,7 +73,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
               style={{
                 color: "rgb(var(--c-red-text))",
                 textDecoration: "underline",
-                textDecorationColor: "rgb(var(--c-red) / 0.35)",
+                textDecorationColor: "rgb(var(--c-red) / calc(0.35 * var(--glow)))",
               }}
             >
               {seg.url}

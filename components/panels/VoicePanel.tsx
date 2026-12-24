@@ -17,7 +17,7 @@ export default function VoicePanel(_props: VoicePanelProps) {
           </span>
           <span
             className="font-mono text-[0.8rem] tracking-[0.15em] text-[#e9e0e2] uppercase px-1.5 py-0.5"
-            style={{ border: "1px solid rgb(var(--c-red) / 0.35)" }}
+            style={{ border: "1px solid rgb(var(--c-red) / calc(0.35 * var(--glow)))" }}
           >
             NOMINAL
           </span>

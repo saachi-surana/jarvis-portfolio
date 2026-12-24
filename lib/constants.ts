@@ -15,10 +15,10 @@ export const C_BG_PANEL   = "#0e0407";
 export const C_BG_OVERLAY = "#060203";
 
 // ─── Border / shadow ─────────────────────────────────────────────────────────
-export const CYAN_BORDER     = "rgb(var(--c-red) / 0.25)";
-export const CYAN_BORDER_DIM = "rgb(var(--c-red) / 0.12)";
-export const CYAN_GHOST      = "rgb(var(--c-red) / 0.08)";
-export const GLOW_INSET      = "inset 0 0 12px rgb(var(--c-red) / 0.04)";
+export const CYAN_BORDER     = "rgb(var(--c-red) / calc(0.25 * var(--glow)))";
+export const CYAN_BORDER_DIM = "rgb(var(--c-red) / calc(0.12 * var(--glow)))";
+export const CYAN_GHOST      = "rgb(var(--c-red) / calc(0.08 * var(--glow)))";
+export const GLOW_INSET      = "inset 0 0 12px rgb(var(--c-red) / calc(0.04 * var(--glow)))";
 
 // ─── Animation timing ────────────────────────────────────────────────────────
 export const DUR_CHAT_CHAR    = 25;   // ms — JarvisChat typewriter

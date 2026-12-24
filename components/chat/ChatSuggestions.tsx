@@ -30,7 +30,7 @@ export default function ChatSuggestions({ onSelect, disabled }: ChatSuggestionsP
           disabled={disabled}
           onClick={() => onSelect(s.command)}
           className="font-mono text-[0.8rem] tracking-[0.04em] uppercase text-[#e9e0e2] px-[7px] py-[7px] transition-colors duration-150 hover:bg-[rgba(184,15,46,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e] disabled:opacity-70 disabled:cursor-not-allowed"
-          style={{ border: "1px solid rgb(var(--c-red) / 0.3)" }}
+          style={{ border: "1px solid rgb(var(--c-red) / calc(0.3 * var(--glow)))" }}
         >
           {s.label}
         </button>

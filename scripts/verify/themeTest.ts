@@ -4,7 +4,7 @@ import { type Failures, watchConsole, checkOverflow, waitForBoot, transitionEnd,
 import { CONTRAST } from "./arhanTest";
 
 const BRACKET = "getComputedStyle(document.querySelector('.splash-id span')).borderTopColor";
-const RED = "rgb(184, 15, 46)", BLUE = "rgb(26, 240, 255)";
+const RED = "rgb(220, 21, 56)", ARHAN = "rgb(184, 15, 46)", BLUE = "rgb(26, 240, 255)";
 
 // Red / blue switch: starts red, switches both ways, is remembered (and set
 // before first paint), fits small phones, and never reaches /arhan.
@@ -29,7 +29,7 @@ export async function themeTest(browser: Browser, dir: string, fails: Failures, 
   for (const b of await page.evaluate(CONTRAST) as string[]) notes.push(`blue contrast or size: ${b}`);
   await page.goto(`${BASE}/arhan`);
   if (await page.locator(".theme-switch").count()) fails.push("theme: /arhan has the switch");
-  if ((await page.evaluate(BRACKET)) !== RED) fails.push("theme: /arhan turned blue");
+  if ((await page.evaluate(BRACKET)) !== ARHAN) fails.push("theme: /arhan changed color");
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(`${BASE}/`, { waitUntil: "commit" });
   await page.waitForSelector(".splash-id", { state: "attached" });

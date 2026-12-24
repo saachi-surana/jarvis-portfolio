@@ -84,7 +84,7 @@ export default function ExperiencePanel({ entries = ENTRIES }: ExperiencePanelPr
         {entries.map((e) => {
           const isOpen = expanded.has(e.id);
           return (
-            <div key={e.id} style={{ borderTop: "1px solid rgb(var(--c-red) / 0.08)" }}>
+            <div key={e.id} style={{ borderTop: "1px solid rgb(var(--c-red) / calc(0.08 * var(--glow)))" }}>
               <button
                 onClick={() => toggle(e.id)}
                 aria-expanded={isOpen}
