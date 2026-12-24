@@ -4,6 +4,7 @@ import Panel from "@/components/ui/Panel";
 import DataRow from "@/components/ui/DataRow";
 import CircularGauge from "@/components/ui/CircularGauge";
 import ExperiencePanel from "@/components/panels/ExperiencePanel";
+import ProfileButton from "@/components/panels/ProfileButton";
 import { ACTIVITIES, ARHAN, AWARDS, INTERNSHIP, OFF_DUTY, SERVICE, SERVICE_HOURS } from "@/lib/arhan";
 import { ARHAN_BUILDS } from "@/lib/arhanBuilds";
 import HoursCounter from "./HoursCounter";
@@ -16,6 +17,7 @@ const LINE = { borderTop: "1px solid rgba(184,15,46,0.12)" };
 export function IdPanel({ target }: { target?: boolean }) {
   return (
     <Panel corner="both" sectionId="operator-id" dataOperatorTarget={target}>
+      <ProfileButton />
       <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase mb-3">// OPERATOR_ID</h2>
       <p className="font-ui font-bold text-[2rem] tracking-[0.06em] text-white uppercase leading-none mb-1">{ARHAN.name}</p>
       <p className="font-mono text-[0.9rem] tracking-[0.12em] text-[#e3264a] uppercase">{ARHAN.school}</p>

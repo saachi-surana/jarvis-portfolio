@@ -1,6 +1,7 @@
 "use client";
 
 import Panel from "@/components/ui/Panel";
+import ProfileButton from "./ProfileButton";
 
 interface OperatorIDPanelProps {
   shouldAnimate?: boolean;
@@ -10,6 +11,7 @@ interface OperatorIDPanelProps {
 export default function OperatorIDPanel({ target }: OperatorIDPanelProps) {
   return (
     <Panel corner="both" sectionId="operator-id" dataOperatorTarget={target}>
+      <ProfileButton />
       <h2 className="font-mono text-[0.85rem] tracking-[0.2em] text-[#c2a5ac] uppercase mb-3">
         // OPERATOR_ID
       </h2>

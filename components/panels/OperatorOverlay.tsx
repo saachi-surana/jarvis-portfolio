@@ -13,9 +13,15 @@ interface OperatorOverlayProps {
 export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
   const about = useProfile()?.about;
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
+    // Capture phase, so Escape only closes this and doesn't also reach the top
+    // bar's "Escape goes back to the start".
+    const handler = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopImmediatePropagation();
+      onClose();
+    };
+    window.addEventListener("keydown", handler, true);
+    return () => window.removeEventListener("keydown", handler, true);
   }, [onClose]);
 
   return (

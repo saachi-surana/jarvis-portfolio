@@ -245,7 +245,7 @@ scrolling HTML, camera driven by scroll progress.
 - Reactor mode keywords: "red alert"/"stealth"/"overdrive"/"online"/"reset" in chat → setReactorMode in store
 - Ring click → queueMessage(RING_MESSAGES[sectionId]) → JarvisChat watches pendingMessage → types it out
 - Panel ping: JarvisChat scans responses for project names via PROJECT_PING_MAP → pingProject(id) → ProjectsPanel flashes .pinged for 700ms
-- OperatorOverlay: slides up from bottom of CenterPanel; triggered by ArcReactor "// OPERATOR" button OR "about" keyword in chat; ESC/click-outside closes
+- OperatorOverlay: slides up from bottom of CenterPanel; triggered by "View profile" in the OPERATOR_ID card (ProfileButton.tsx; the old "// OPERATOR" label on the reactor was removed, Saachi disliked it) OR "about" keyword in chat; ESC/click-outside closes
 - Projects: 9 entries (01–09) in lib/projects.ts; rules in lib/projectRules.ts; responses in components/chat/responses.ts
 - Right sidebar order: OperatorID → Projects → Experience → Vitals → Network
 - Column widths live in `.hud-grid` (globals.css): content is wider than the center by request (Dec 23); phones show projects + experience first

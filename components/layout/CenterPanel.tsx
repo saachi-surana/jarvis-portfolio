@@ -6,7 +6,6 @@ import JarvisChat from "@/components/chat/JarvisChat";
 import OperatorOverlay from "@/components/panels/OperatorOverlay";
 import OrbitalDisplays from "@/components/effects/OrbitalDisplays";
 import ChevronHints from "@/components/effects/ChevronHints";
-import ArcReactorOperatorButton from "@/components/reactor/ArcReactorOperatorButton";
 import ReactorReadouts from "@/components/reactor/ReactorReadouts";
 import { useJarvisStore } from "@/lib/store";
 import { useMouseZoneStore, useMouseZone, useMouseZoneTracker } from "@/lib/mouseZoneStore";
@@ -59,7 +58,6 @@ export default function CenterPanel({ booted }: CenterPanelProps) {
     >
       <h2 className="sr-only">Arc reactor and JARVIS chat</h2>
       <div className="reactor-section" ref={slotRef} data-reactor-slot>
-        <ArcReactorOperatorButton onOpen={() => setShowAbout(true)} />
         <ReactorReadouts />
         <ChevronHints zone={zone} />
       </div>

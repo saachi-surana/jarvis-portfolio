@@ -27,6 +27,16 @@ export async function themeTest(browser: Browser, dir: string, fails: Failures, 
   await page.waitForTimeout(1200);
   await page.screenshot({ path: `${dir}/theme-blue-hud.png` });
   for (const b of await page.evaluate(CONTRAST) as string[]) notes.push(`blue contrast or size: ${b}`);
+  // Nothing sits on the reactor; the profile opens from the name card and
+  // Escape closes only the profile.
+  if (await page.locator("[data-reactor-slot] button").count()) fails.push("HUD: a button covers the reactor");
+  await page.locator("button:visible", { hasText: "View profile" }).first().click();
+  const profile = page.getByText("// OPERATOR_PROFILE");
+  await profile.waitFor({ timeout: 3000 }).catch(() => fails.push("profile: did not open from the name card"));
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(1800);
+  if (await profile.count()) fails.push("profile: Escape did not close it");
+  if ((await page.evaluate("scrollY") as number) < 200) fails.push("profile: Escape also jumped to the start");
   await page.goto(`${BASE}/arhan`);
   if (await page.locator(".theme-switch").count()) fails.push("theme: /arhan has the switch");
   if ((await page.evaluate(BRACKET)) !== ARHAN) fails.push("theme: /arhan changed color");
