@@ -491,10 +491,10 @@ html[data-no3d="1"] [data-reactor-slot] {
   font: 400 0.8rem var(--font-space-mono), monospace; letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap;
 }
 .theme-switch:hover { color: #ffffff; }
-.theme-cells { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid rgba(184,15,46,0.45); background: #060203; }
+.theme-cells { display: inline-flex; gap: 7px; padding: 5px; border: 1px solid rgba(184,15,46,0.45); background: #060203; }
 .theme-switch:hover .theme-cells { border-color: #b80f2e; }
-.theme-cells i { width: 13px; height: 13px; background: currentColor; opacity: 0.28; transition: opacity 0.3s, box-shadow 0.3s; }
-.theme-cells i[data-on="true"] { opacity: 1; box-shadow: 0 0 9px currentColor; }
+.theme-cells i { width: 13px; height: 13px; outline: 1px solid transparent; outline-offset: 2px; transition: outline-color 0.3s, box-shadow 0.3s; }
+.theme-cells i[data-on="true"] { outline-color: #ffffff; box-shadow: 0 0 9px currentColor; }
 /* Colors glide for half a second when the theme changes. */
 @media (prefers-reduced-motion: no-preference) {
   .theme-fade body *, .theme-fade body *::before, .theme-fade body *::after {

@@ -38,7 +38,7 @@ export async function themeTest(browser: Browser, dir: string, fails: Failures, 
   await scrollToY(page, (await transitionEnd(page)) + 2);
   await page.waitForTimeout(700);
   await checkOverflow(page, "theme 320px", fails);
-  for (const width of [320, 360, 375, 393]) {
+  for (const width of [320, 350, 360, 375, 390, 393]) {
     await page.setViewportSize({ width, height: 640 });
     await page.waitForTimeout(300);
     const clash = await page.evaluate(`(() => {

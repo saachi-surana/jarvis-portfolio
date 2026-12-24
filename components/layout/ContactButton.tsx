@@ -77,7 +77,7 @@ export default function ContactButton() {
         className="font-mono text-[0.85rem] tracking-[0.06em] sm:tracking-[0.2em] whitespace-nowrap uppercase text-[#e3264a] px-2 py-1 transition-colors duration-150 hover:bg-[rgba(184,15,46,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e]"
         style={{ border: "1px solid rgb(var(--c-red) / calc(0.35 * var(--glow)))", background: "transparent" }}
       >
-        <span className="max-[374px]:hidden">// </span>CONTACT
+        <span className="max-[389px]:hidden">// </span>CONTACT
       </button>
 
       {mounted && createPortal(
