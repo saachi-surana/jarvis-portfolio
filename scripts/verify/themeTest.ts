@@ -4,7 +4,7 @@ import { type Failures, watchConsole, checkOverflow, waitForBoot, transitionEnd,
 import { CONTRAST } from "./arhanTest";
 
 const BRACKET = "getComputedStyle(document.querySelector('.splash-id span')).borderTopColor";
-const RED = "rgb(184, 15, 46)", BLUE = "rgb(0, 229, 255)";
+const RED = "rgb(184, 15, 46)", BLUE = "rgb(26, 240, 255)";
 
 // Red / blue switch: starts red, switches both ways, is remembered (and set
 // before first paint), fits small phones, and never reaches /arhan.

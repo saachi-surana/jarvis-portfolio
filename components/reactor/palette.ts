@@ -2,7 +2,7 @@ import type { ReactorMode } from "@/lib/store";
 import { useThemeStore, type Theme } from "@/lib/theme";
 
 // Reactor colors per theme. Deep red is too dark for the bloom pass, so the red
-// set draws its own glow (halos, haze); the original blue blooms by itself.
+// set draws its own glow (halos, haze).
 interface RingLook { color: string; intensity: number; halo?: { color: string; strength: number; falloff: number } }
 type Modes = Record<Exclude<ReactorMode, "online">, string>;
 export interface Palette {
@@ -18,6 +18,8 @@ export interface Palette {
 
 const RASPBERRY = { color: "#a02c8c", strength: 0.45, falloff: 4 };
 const BLOOD = { color: "#d00a1e", strength: 0.4, falloff: 6 };
+
+const CIRCUIT = { color: "#009a3a", strength: 0.6, falloff: 4 };
 
 const PALETTES: Record<Theme, Palette> = {
   red: {
@@ -42,24 +44,26 @@ const PALETTES: Record<Theme, Palette> = {
     // Lighter than the UI palette: single-pixel dots in dark red vanish on black.
     dots: ["#ff3350", "#c25ab4", "#c4142e"],
   },
+  // Bright cyan, which blooms by itself, and dark circuit-board green, which
+  // needs a halo.
   blue: {
     rings: [
-      { color: "#00e5ff", intensity: 2.5 }, { color: "#00b8cc", intensity: 2.0 },
-      { color: "#c084fc", intensity: 2.0 }, { color: "#00e5ff", intensity: 2.5 },
-      { color: "#9b5fd4", intensity: 1.8 }, { color: "#5cddf0", intensity: 2.5 },
-      { color: "#a8ecff", intensity: 3.0 }, { color: "#c8f4ff", intensity: 3.5 },
-      { color: "#e0f7ff", intensity: 4.5 }, { color: "#f0faff", intensity: 6.0 },
+      { color: "#1af0ff", intensity: 2.7 }, { color: "#00c8dc", intensity: 2.3 },
+      { color: "#00852f", intensity: 1.7, halo: CIRCUIT }, { color: "#1af0ff", intensity: 2.7 },
+      { color: "#007a2c", intensity: 1.7, halo: CIRCUIT }, { color: "#66ecfb", intensity: 2.7 },
+      { color: "#a8f3ff", intensity: 3.0 }, { color: "#c8f8ff", intensity: 3.5 },
+      { color: "#e0fbff", intensity: 4.5 }, { color: "#f0fdff", intensity: 6.0 },
     ],
-    zone: { experience: "#00ccaa", projects: "#20f0ff" },
+    zone: { experience: "#12a150", projects: "#4df5ff" },
     mode: {
-      ring:  { "red-alert": "#ff3333", stealth: "#1a0a2e", overdrive: "" },
-      core:  { "red-alert": "#ff2222", stealth: "#220840", overdrive: "#ffffff" },
-      burst: { "red-alert": "#ff4444", stealth: "#4a2080", overdrive: "#ffffff" },
+      ring:  { "red-alert": "#ff3333", stealth: "#06281a", overdrive: "" },
+      core:  { "red-alert": "#ff2222", stealth: "#04351f", overdrive: "#ffffff" },
+      burst: { "red-alert": "#ff4444", stealth: "#0f8a48", overdrive: "#ffffff" },
     },
-    core: "#e0f8ff", line: "#00e5ff",
+    core: "#e0fbff", line: "#1af0ff",
     dive: { core: "#ffffff", intensity: 14 },
     coreGlow: false,
-    dots: ["#00e5ff", "#c084fc", "#00b8cc"],
+    dots: ["#1af0ff", "#1fb866", "#00c8dc"],
   },
 };
 

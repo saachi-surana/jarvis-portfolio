@@ -502,6 +502,6 @@ html[data-no3d="1"] [data-reactor-slot] {
   }
 }
 /* The blue core is bright enough to hide the // OPERATOR label. */
-:root[data-theme="blue"] { --operator-plate: rgba(2,8,8,0.8); }
+:root[data-theme="blue"] { --operator-plate: rgba(3,10,7,0.8); }
 [data-theme="blue"]:not(:has(.arhan)) img.scene-poster { content: url("/reactor-poster-blue.jpg"); }
 [data-theme="blue"][data-no3d="1"]:not(:has(.arhan)) [data-reactor-slot] { background-image: url("/reactor-poster-blue.jpg"); }

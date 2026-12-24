@@ -4,7 +4,7 @@ import { create } from "zustand";
 import { useProfile } from "./profile";
 import tokens from "./themeTokens.json";
 
-// Red (default) or the site's original blue. CSS follows html[data-theme]
+// Red (default) or blue and green. CSS follows html[data-theme]
 // (see postcss-theme.cjs); canvas and 3D code reads the hooks below. The choice
 // is remembered in localStorage and applied before first paint by
 // THEME_SCRIPT, so a returning visitor never sees the other theme flash.

@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { loadTheme, toggleTheme, useThemeStore } from "@/lib/theme";
 
-// Top-corner switch between the red theme and the original blue one. Two color
+// Top-corner switch between the red theme and the cyan and green one. Two color
 // cells, the active one lit; `label` adds the // THEME text beside them.
 export default function ThemeSwitch({ label = false, className = "" }: { label?: boolean; className?: string }) {
   const blue = useThemeStore((s) => s.theme === "blue");
@@ -21,7 +21,7 @@ export default function ThemeSwitch({ label = false, className = "" }: { label?:
       {label && <span>// Theme</span>}
       <span aria-hidden className="theme-cells">
         <i data-on={!blue} style={{ color: "#ff2c4c" }} />
-        <i data-on={blue} style={{ color: "#00e5ff" }} />
+        <i data-on={blue} style={{ color: "#1af0ff" }} />
       </span>
     </button>
   );
