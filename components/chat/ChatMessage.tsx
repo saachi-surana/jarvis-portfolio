@@ -52,14 +52,14 @@ export default function ChatMessage({ message }: ChatMessageProps) {
     >
       <span
         className="font-mono text-[0.8rem] tracking-[0.25em] uppercase select-none"
-        style={{ color: isJarvis ? "var(--accent-text, #ba84b8)" : "#b3a3a7", textShadow: isJarvis ? "0 0 10px var(--accent-lit, rgba(176,52,158,0.95))" : undefined }}
+        style={{ color: isJarvis ? "var(--accent-text, rgb(var(--c-purple-text)))" : "rgb(var(--c-second))", textShadow: isJarvis ? "0 0 10px var(--accent-lit, rgb(var(--c-purple-lit4) / 0.95))" : undefined }}
       >
         {isJarvis ? "J.A.R.V.I.S" : "YOU"}
       </span>
 
       <p
         className="font-ui font-normal text-[1.2rem] leading-[1.6] whitespace-pre-wrap"
-        style={{ color: isJarvis ? "#e9e0e2" : "#ffffff" }}
+        style={{ color: isJarvis ? "rgb(var(--c-body))" : "#ffffff" }}
       >
         {segments.map((seg, i) =>
           seg.kind === "link" ? (
@@ -71,9 +71,9 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                 : { href: seg.url.startsWith("http") ? seg.url : `https://${seg.url}`, target: "_blank", rel: "noopener noreferrer" })}
               className="transition-colors duration-150 hover:text-white"
               style={{
-                color: "#e3264a",
+                color: "rgb(var(--c-red-text))",
                 textDecoration: "underline",
-                textDecorationColor: "rgba(184,15,46,0.35)",
+                textDecorationColor: "rgb(var(--c-red) / 0.35)",
               }}
             >
               {seg.url}
@@ -85,7 +85,7 @@ export default function ChatMessage({ message }: ChatMessageProps) {
         {isJarvis && !message.done && (
           <span
             className="animate-pulse inline-block ml-[1px]"
-            style={{ color: "var(--accent-text, #ba84b8)" }}
+            style={{ color: "var(--accent-text, rgb(var(--c-purple-text)))" }}
             aria-hidden
           >
             &#x2588;

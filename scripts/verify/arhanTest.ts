@@ -4,8 +4,8 @@ import { type Failures, watchConsole, checkOverflow, waitForBoot, transitionEnd,
 import type { Target } from "./shots";
 
 // WCAG contrast of every visible text node on /arhan against the solid color
-// behind it. Text needs 4.5:1, or 3:1 when large (24px, or 18.66px bold).
-const CONTRAST = `(() => {
+// behind it (also used by themeTest). Text needs 4.5:1, or 3:1 when large (24px, or 18.66px bold).
+export const CONTRAST = `(() => {
   const rgb = (s) => (s.match(/[\\d.]+/g) || []).map(Number);
   const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const bad = [];

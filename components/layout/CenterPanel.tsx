@@ -53,7 +53,7 @@ export default function CenterPanel({ booted }: CenterPanelProps) {
       id="main"
       className="relative h-full w-full flex flex-col overflow-hidden"
       style={{
-        backgroundImage: `radial-gradient(rgba(184,15,46,0.015) 1px, transparent 1px)`,
+        backgroundImage: `radial-gradient(rgb(var(--c-red) / 0.015) 1px, transparent 1px)`,
         backgroundSize: "40px 40px",
       }}
     >

@@ -12,16 +12,16 @@ const RINGS = [
 export default function ProjectDial({ id, total }: { id: string; total: number }) {
   return (
     <div aria-hidden className="relative aspect-square w-full">
-      <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full" style={{ filter: "drop-shadow(0 0 6px rgba(184,15,46,0.45))" }}>
+      <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full" style={{ filter: "drop-shadow(0 0 6px rgb(var(--c-red) / 0.45))" }}>
         {RINGS.map((k) => (
           <circle key={k.r} cx="200" cy="200" r={k.r} fill="none" strokeWidth={k.w} opacity={k.o}
-            stroke={k.purple ? "#8e2a80" : "#b80f2e"} strokeDasharray={k.dash || undefined}
+            stroke={k.purple ? "rgb(var(--c-purple))" : "rgb(var(--c-red))"} strokeDasharray={k.dash || undefined}
             className={k.dur ? "dial-ring" : undefined}
             style={k.dur ? { animationDuration: k.dur, animationDirection: k.rev ? "reverse" : "normal" } : undefined} />
         ))}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center font-mono text-[#e3264a]">
-        <span className="text-[clamp(2.5rem,5vw,4.5rem)] leading-none tabular-nums" style={{ textShadow: "0 0 18px rgba(184,15,46,0.5)" }}>{id}</span>
+        <span className="text-[clamp(2.5rem,5vw,4.5rem)] leading-none tabular-nums" style={{ textShadow: "0 0 18px rgb(var(--c-red) / 0.5)" }}>{id}</span>
         <span className="mt-2 text-[0.9rem] tracking-[0.2em] text-[#b3a3a7]">OF {String(total).padStart(2, "0")}</span>
       </div>
     </div>

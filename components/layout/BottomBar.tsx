@@ -24,7 +24,7 @@ export default function BottomBar() {
   const label = "font-mono text-[0.85rem] text-[#b3a3a7] tracking-[0.2em] uppercase whitespace-nowrap";
   return (
     <footer
-      style={{ borderTop: "1px solid rgba(184,15,46,0.18)", paddingBottom: "env(safe-area-inset-bottom)" }}
+      style={{ borderTop: "1px solid rgb(var(--c-red) / 0.18)", paddingBottom: "env(safe-area-inset-bottom)" }}
       className="flex items-center gap-6 px-4 sm:px-6 min-h-8 py-2 bg-[#090304] shrink-0 overflow-hidden"
     >
       <div className="flex items-center gap-6 min-w-0 flex-1">

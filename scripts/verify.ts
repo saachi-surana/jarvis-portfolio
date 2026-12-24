@@ -10,6 +10,7 @@ import { overlayTest } from "./verify/overlayTest";
 import { widgetTest } from "./verify/widgetTest";
 import { paletteTest } from "./verify/paletteTest";
 import { arhanShots, arhanReducedMotion, arhanLinks } from "./verify/arhanTest";
+import { themeTest } from "./verify/themeTest";
 import { watchConsole, waitForBoot } from "./verify/helpers";
 
 const args = process.argv.slice(2);
@@ -45,6 +46,7 @@ async function main() {
       await reducedMotion(b, DESKTOP[0], dir, fails, notes);
       for (const t of DESKTOP) await arhanShots(b, t, dir, fails, notes);
       await arhanReducedMotion(b, DESKTOP[0], fails, notes);
+      await themeTest(b, dir, fails, notes);
       const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
       const page = await ctx.newPage();
       watchConsole(page, "c1440-scroll", fails, notes);

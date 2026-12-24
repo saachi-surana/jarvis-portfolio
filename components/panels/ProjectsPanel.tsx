@@ -63,16 +63,16 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
         className="panel-scan relative bg-[#090304]"
         data-section="projects"
         animate={isHighlighted
-          ? { boxShadow: ["inset 0 0 8px rgba(184,15,46,0.05)", "0 0 20px rgba(184,15,46,0.5)", "inset 0 0 8px rgba(184,15,46,0.05)"] }
-          : { boxShadow: "inset 0 0 8px rgba(184,15,46,0.05)" }
+          ? { boxShadow: ["inset 0 0 8px rgb(var(--c-red) / 0.05)", "0 0 20px rgb(var(--c-red) / 0.5)", "inset 0 0 8px rgb(var(--c-red) / 0.05)"] }
+          : { boxShadow: "inset 0 0 8px rgb(var(--c-red) / 0.05)" }
         }
         transition={{ duration: 0.8 }}
-        style={{ border: `1px solid ${isHighlighted ? "#b80f2e" : "rgba(184,15,46,0.25)"}` }}
+        style={{ border: `1px solid ${isHighlighted ? "rgb(var(--c-red))" : "rgb(var(--c-red) / 0.25)"}` }}
       >
         <span
           aria-hidden
           className="absolute top-[-1px] left-[-1px] w-3 h-3 pointer-events-none"
-          style={{ borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e" }}
+          style={{ borderTop: "2px solid rgb(var(--c-red))", borderLeft: "2px solid rgb(var(--c-red))" }}
         />
 
         <div className="flex items-center justify-between pr-3">
@@ -99,7 +99,7 @@ export default function ProjectsPanel(_props: ProjectsPanelProps) {
               onClick={() => setSelected(p)}
               aria-label={`Open ${p.name} project details`}
               className="glitch-hover w-full flex items-center gap-3 px-4 py-[10px] text-left group transition-colors duration-150 hover:bg-[rgba(184,15,46,0.07)] focus-visible:bg-[rgba(184,15,46,0.07)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e] focus-visible:-outline-offset-1"
-              style={{ borderTop: "1px solid rgba(184,15,46,0.08)" }}
+              style={{ borderTop: "1px solid rgb(var(--c-red) / 0.08)" }}
             >
               <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#c2a5ac] shrink-0 w-6 tabular-nums self-start mt-[3px]">
                 {p.id}

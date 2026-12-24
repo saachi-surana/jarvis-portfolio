@@ -27,7 +27,7 @@ export default function OrbitalDisplayItem({ d, sub, active = false }: { d: Orbi
 
         {/* Static outer border */}
         <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ position: "absolute", inset: 0 }}>
-          <circle cx={half} cy={half} r={rOuter} fill="none" stroke="rgba(184,15,46,0.12)" strokeWidth="1" />
+          <circle cx={half} cy={half} r={rOuter} fill="none" stroke="rgb(var(--c-red) / 0.12)" strokeWidth="1" />
           <circle cx={half} cy={half} r={rOuter} fill="none" stroke={ringColor} strokeWidth="0.5" opacity="0.25" />
         </svg>
 
@@ -65,7 +65,7 @@ export default function OrbitalDisplayItem({ d, sub, active = false }: { d: Orbi
 
       <span style={{
         fontFamily: "var(--font-space-mono), monospace", fontSize: "0.8rem",
-        letterSpacing: "0.06em", color: active ? "#e3264a" : "#c2a5ac",
+        letterSpacing: "0.06em", color: active ? "rgb(var(--c-red-text))" : "rgb(var(--c-label))",
         textTransform: "uppercase", textAlign: "center", lineHeight: 1.25, userSelect: "none",
       }}>
         {label}
@@ -73,8 +73,8 @@ export default function OrbitalDisplayItem({ d, sub, active = false }: { d: Orbi
       {sub && (
         <span style={{
           fontFamily: "var(--font-space-mono), monospace", fontSize: "0.8rem", letterSpacing: "0.04em",
-          color: active ? "#ffffff" : "#b3a3a7", textTransform: "uppercase", whiteSpace: "nowrap",
-          marginTop: -4, borderBottom: `1px solid ${active ? "#b80f2e" : "transparent"}`,
+          color: active ? "#ffffff" : "rgb(var(--c-second))", textTransform: "uppercase", whiteSpace: "nowrap",
+          marginTop: -4, borderBottom: `1px solid ${active ? "rgb(var(--c-red))" : "transparent"}`,
         }}>
           {sub}
         </span>

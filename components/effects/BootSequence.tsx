@@ -20,7 +20,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
           transition={{ duration: 0.85, ease: "easeOut" }}
         >
           <div className="absolute inset-0 pointer-events-none"
-            style={{ background: "radial-gradient(ellipse 60% 40% at 50% 50%, rgba(184,15,46,0.055) 0%, transparent 70%)" }} />
+            style={{ background: "radial-gradient(ellipse 60% 40% at 50% 50%, rgb(var(--c-red) / 0.055) 0%, transparent 70%)" }} />
 
           <AnimatePresence>
             {showTitle && (
@@ -29,9 +29,9 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
                 animate={{
                   opacity: [0, 1, 0.25, 0.9, 0.5, 1],
                   textShadow: [
-                    "0 0 0px transparent", "0 0 30px rgba(184,15,46,0.6)",
-                    "0 0 6px rgba(184,15,46,0.3)", "0 0 24px rgba(184,15,46,0.5)",
-                    "0 0 10px rgba(184,15,46,0.3)", "0 0 20px rgba(184,15,46,0.45)",
+                    "0 0 0px transparent", "0 0 30px rgb(var(--c-red) / 0.6)",
+                    "0 0 6px rgb(var(--c-red) / 0.3)", "0 0 24px rgb(var(--c-red) / 0.5)",
+                    "0 0 10px rgb(var(--c-red) / 0.3)", "0 0 20px rgb(var(--c-red) / 0.45)",
                   ],
                 }}
                 transition={{ duration: 0.75, times: [0, 0.12, 0.3, 0.52, 0.72, 1], ease: "linear" }}
@@ -53,7 +53,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
             <motion.div initial={{ scaleX: 0, opacity: 0 }} animate={{ scaleX: 1, opacity: 0.25 }}
               transition={{ delay: 0.7, duration: 0.5 }}
               className="mt-8 mb-8 origin-left"
-              style={{ width: "min(320px, 60vw)", height: "1px", background: "#b80f2e" }} />
+              style={{ width: "min(320px, 60vw)", height: "1px", background: "rgb(var(--c-red))" }} />
           )}
 
           <div className="flex flex-col items-center gap-2 text-center">

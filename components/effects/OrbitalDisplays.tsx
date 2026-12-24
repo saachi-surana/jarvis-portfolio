@@ -12,17 +12,17 @@ const CATEGORY: Record<string, ProjectCategory> = { neural: "ml", quantum: "syst
 const DISPLAYS: OrbitalDisplay[] = [
   {
     id: "neural", label: "NEURAL LINK", size: 82,
-    ringColor: "#b80f2e", centerColor: "#ffffff", glowColor: "rgba(184,15,46,0.45)",
+    ringColor: "rgb(var(--c-red))", centerColor: "#ffffff", glowColor: "rgb(var(--c-red) / 0.45)",
     duration: "2.8s", centerPulse: true, centerOpacity: 1,
   },
   {
     id: "quantum", label: "QUANTUM CORE", size: 90,
-    ringColor: "var(--accent-lit, #b03aa0)", centerColor: "#ffffff", glow: 0.5, glowColor: "var(--accent-lit, rgba(176,52,158,0.95))",
+    ringColor: "var(--accent-lit, rgb(var(--c-purple-lit2)))", centerColor: "#ffffff", glow: 0.5, glowColor: "var(--accent-lit, rgb(var(--c-purple-lit4) / 0.95))",
     duration: "2.1s", centerPulse: false, centerOpacity: 1,
   },
   {
     id: "storage", label: "STORAGE ARRAY", size: 82,
-    ringColor: "#7d0a22", centerColor: "#7d0a22", glowColor: "rgba(125,10,34,0.3)",
+    ringColor: "rgb(var(--c-red-dim))", centerColor: "rgb(var(--c-red-dim))", glowColor: "rgb(var(--c-red-dim) / 0.3)",
     duration: "4.5s", centerPulse: false, centerOpacity: 0.35,
   },
 ];
@@ -46,18 +46,18 @@ export default function OrbitalDisplays() {
       <div style={{
         display: "flex", alignItems: "center", justifyContent: "center",
         gap: 4, padding: "10px 8px",
-        borderTop:    "1px solid rgba(184,15,46,0.25)",
-        borderBottom: "1px solid rgba(184,15,46,0.25)",
+        borderTop:    "1px solid rgb(var(--c-red) / 0.25)",
+        borderBottom: "1px solid rgb(var(--c-red) / 0.25)",
         background: "rgba(0,0,0,0.6)",
         position: "relative", flexShrink: 0,
       }}>
         <span aria-hidden style={{
           position: "absolute", top: -1, left: -1, width: 12, height: 12,
-          borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e", pointerEvents: "none",
+          borderTop: "2px solid rgb(var(--c-red))", borderLeft: "2px solid rgb(var(--c-red))", pointerEvents: "none",
         }} />
         <span aria-hidden style={{
           position: "absolute", bottom: -1, right: -1, width: 12, height: 12,
-          borderBottom: "2px solid var(--accent, #8e2a80)", borderRight: "2px solid var(--accent, #8e2a80)", pointerEvents: "none", filter: "drop-shadow(0 0 6px var(--accent-lit, #b034a0))",
+          borderBottom: "2px solid var(--accent, rgb(var(--c-purple)))", borderRight: "2px solid var(--accent, rgb(var(--c-purple)))", pointerEvents: "none", filter: "drop-shadow(0 0 6px var(--accent-lit, rgb(var(--c-purple-lit))))",
         }} />
 
         {DISPLAYS.map((d) => {

@@ -3,6 +3,7 @@
 import { useCallback, useEffect } from "react";
 import { GlitchTitle } from "@/components/effects/GlitchEffect";
 import { useProfile } from "@/lib/profile";
+import ThemeSwitch from "@/components/ui/ThemeSwitch";
 import ContactButton from "./ContactButton";
 import { scrollToTop } from "@/lib/scrollProgress";
 
@@ -23,13 +24,13 @@ export default function TopBar() {
   return (
     <header
       className="flex items-center justify-between gap-3 px-4 sm:px-6 bg-[#0e0407] shrink-0 overflow-hidden relative"
-      style={{ borderBottom: "1px solid rgba(184,15,46,0.25)", height: 52 }}
+      style={{ borderBottom: "1px solid rgb(var(--c-red) / 0.25)", height: 52 }}
     >
         {/* Horizontal scan line sweeping left to right */}
         <div
           className="topbar-scan"
           aria-hidden
-          style={{ position: "absolute", top: 0, left: "-4px", width: 4, height: "100%", background: "rgba(184,15,46,0.15)", pointerEvents: "none", zIndex: 10 }}
+          style={{ position: "absolute", top: 0, left: "-4px", width: 4, height: "100%", background: "rgb(var(--c-red) / 0.15)", pointerEvents: "none", zIndex: 10 }}
         />
 
         <div className="flex items-center gap-4 sm:gap-6 relative z-0 min-w-0">
@@ -42,14 +43,14 @@ export default function TopBar() {
             // HOME
           </button>
 
-          <div className="flex flex-col gap-[2px]">
+          <div className={`flex flex-col gap-[2px] ${me ? "" : "max-[349px]:hidden"}`}>
             <GlitchTitle
               text="J.A.R.V.I.S"
               className="font-display text-[0.95rem] tracking-[0.08em] sm:text-[1.05rem] sm:tracking-[0.2em] text-[#e3264a] uppercase leading-none"
             />
             <span
               className="font-mono uppercase hidden lg:block whitespace-nowrap"
-              style={{ fontSize: "0.75rem", letterSpacing: "0.06em", color: "#c2a5ac", lineHeight: 1 }}
+              style={{ fontSize: "0.75rem", letterSpacing: "0.06em", color: "rgb(var(--c-label))", lineHeight: 1 }}
             >
               JUST A RATHER VERY INTELLIGENT SYSTEM
             </span>
@@ -59,7 +60,7 @@ export default function TopBar() {
           </span>
         </div>
 
-        <div className="flex items-center gap-4 relative z-0 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-4 relative z-0 shrink-0">
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("jarvis:palette"))}
@@ -78,6 +79,7 @@ export default function TopBar() {
               ACTIVE
             </span>
           </span>
+          {!me && <ThemeSwitch />}
         </div>
     </header>
   );

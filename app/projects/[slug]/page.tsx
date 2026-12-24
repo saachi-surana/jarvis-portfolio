@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PROJECTS, projectBySlug, projectSlug } from "@/lib/projects";
+import ThemeSwitch from "@/components/ui/ThemeSwitch";
 import CircuitCursor from "@/components/effects/CircuitCursor";
 import ProjectPageBody from "@/components/project/ProjectPageBody";
 
@@ -31,7 +32,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <CircuitCursor page="project" />
       <nav className="flex items-center justify-between font-mono text-[0.9rem] tracking-[0.18em] uppercase border-b border-[rgba(184,15,46,0.25)]">
         <Link href="/" className="text-[#e3264a] py-3 hover:text-white">// HOME</Link>
-        <span className="text-[#b3a3a7] py-3 text-right">SAACHI SURANA<span className="hidden sm:inline"> // CS &amp; DATA SCIENCE @ UW</span></span>
+        <span className="flex items-center gap-3 text-[#b3a3a7] text-right">SAACHI SURANA<span className="hidden sm:inline"> // CS &amp; DATA SCIENCE @ UW</span><ThemeSwitch /></span>
       </nav>
       <ProjectPageBody project={project} />
       <nav aria-label="All projects" className="mt-3 grid grid-cols-3 lg:grid-cols-9 border-l border-t border-[rgba(184,15,46,0.18)]">

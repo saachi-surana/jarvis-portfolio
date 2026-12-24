@@ -4,9 +4,9 @@ import { useRef, useCallback, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ReactorMode } from "@/lib/store";
-import { MODE_COLORS } from "@/lib/constants";
 import { createCoreMaterial } from "./coreShader";
 import { createGlowMaterial } from "./glowMaterial";
+import { usePalette } from "./palette";
 
 interface CoreProps {
   hovered:      boolean;
@@ -17,6 +17,7 @@ interface CoreProps {
 }
 
 export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }: CoreProps) {
+  const palette     = usePalette();
   const sphereRef   = useRef<THREE.Mesh>(null!);
   const coronaRef   = useRef<THREE.Mesh>(null!);
   const coronaScale = useRef(0);
@@ -46,14 +47,10 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
       clickFlash.current -= delta;
       mat.emissiveIntensity = 25;
     } else if (spinningUp) {
-      mat.emissive.lerp(new THREE.Color("#ff0a08"), 10 * delta);
-      mat.emissiveIntensity += (9 - mat.emissiveIntensity) * 6 * delta;
+      mat.emissive.lerp(new THREE.Color(palette.dive.core), 10 * delta);
+      mat.emissiveIntensity += (palette.dive.intensity - mat.emissiveIntensity) * 6 * delta;
     } else {
-      const coreColor =
-        mode === "red-alert" ? "#ffa51f" :
-        mode === "stealth"   ? "#220840" :
-        mode === "overdrive" ? "#ffffff" :
-        "#ffffff";
+      const coreColor = mode === "online" ? palette.core : palette.mode.core[mode];
       mat.emissive.lerp(new THREE.Color(coreColor), 4 * delta);
       const targetEI = hovered ? 18 : mode === "overdrive" ? 14 : mode === "stealth" ? 2 : 8;
       mat.emissiveIntensity += (targetEI - mat.emissiveIntensity) * 6 * delta;
@@ -69,9 +66,6 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
     lightRef.current.intensity += ((hovered ? 8 : 3) - lightRef.current.intensity) * 5 * delta;
   });
 
-  // Suppress unused import
-  void MODE_COLORS;
-
   const handleClick = useCallback(() => {
     clickFlash.current = 0.12;
     onCoreClick();
@@ -86,7 +80,7 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
 
       <mesh ref={coronaRef} scale={0}>
         <sphereGeometry args={[0.9, 32, 32]} />
-        <meshStandardMaterial color="#b80f2e" emissive="#b80f2e" emissiveIntensity={3}
+        <meshStandardMaterial color={palette.line} emissive={palette.line} emissiveIntensity={3}
           transparent opacity={0} side={THREE.BackSide} toneMapped={false} depthWrite={false} />
       </mesh>
 
@@ -94,11 +88,11 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
         <sphereGeometry args={[0.16, 48, 48]} />
       </mesh>
 
-      {mode === "online" && !spinningUp && (
+      {palette.coreGlow && mode === "online" && !spinningUp && (
         <mesh material={coreGlow}><sphereGeometry args={[0.5, 32, 32]} /></mesh>
       )}
 
-      <pointLight ref={lightRef} color="#b80f2e" intensity={3} distance={4} />
+      <pointLight ref={lightRef} color={palette.line} intensity={3} distance={4} />
     </group>
   );
 }

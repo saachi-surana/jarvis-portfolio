@@ -5,12 +5,13 @@ import * as THREE from "three";
 import {
   CASING_RADIUS, CASING_SEG, CASING_GAP,
   TICK_COUNT, TICK_RADIUS,
-  C_CYAN,
 } from "@/lib/constants";
+import { usePalette } from "./palette";
 
 // ─── Segmented outer casing (static) ─────────────────────────────────────────
 
 export function CasingRing() {
+  const { line } = usePalette();
   const segments = useMemo(() => {
     const items: THREE.Mesh[] = [];
     const segAngle = (Math.PI * 2) / CASING_SEG;
@@ -22,7 +23,7 @@ export function CasingRing() {
       );
       const mat = new THREE.MeshStandardMaterial({
         color: new THREE.Color("#1a1a1a"),
-        emissive: new THREE.Color(C_CYAN),
+        emissive: new THREE.Color(line),
         emissiveIntensity: 0.3,
         metalness: 0.8,
         roughness: 0.4,
@@ -33,7 +34,7 @@ export function CasingRing() {
       items.push(mesh);
     }
     return items;
-  }, []);
+  }, [line]);
 
   return (
     <group>
@@ -45,6 +46,7 @@ export function CasingRing() {
 // ─── Tick marks ring ─────────────────────────────────────────────────────────
 
 export function TickMarks() {
+  const { line } = usePalette();
   const geo = useMemo(() => {
     const positions: number[] = [];
     for (let i = 0; i < TICK_COUNT; i++) {
@@ -64,7 +66,7 @@ export function TickMarks() {
 
   return (
     <lineSegments geometry={geo}>
-      <lineBasicMaterial color={C_CYAN} toneMapped={false} />
+      <lineBasicMaterial color={line} toneMapped={false} />
     </lineSegments>
   );
 }

@@ -4,6 +4,8 @@ import { useCallback, useRef, useState } from "react";
 import BootSequence from "@/components/effects/BootSequence";
 import ScrollIndicator from "@/components/effects/ScrollIndicator";
 import SplashIdentity from "@/components/layout/SplashIdentity";
+import ThemeSwitch from "@/components/ui/ThemeSwitch";
+import { useProfile } from "@/lib/profile";
 import { remap } from "@/lib/transitionCurves";
 import { useTransitionPose } from "@/lib/useTransitionPose";
 
@@ -13,6 +15,8 @@ import { useTransitionPose } from "@/lib/useTransitionPose";
 export default function SplashLayer() {
   const [booted, setBooted] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  const themeRef = useRef<HTMLDivElement>(null);
+  const me = useProfile();
   const cueRef = useRef<HTMLButtonElement>(null);
   const flashRef = useRef<HTMLDivElement>(null);
 
@@ -32,6 +36,11 @@ export default function SplashLayer() {
       cue.style.setProperty("--cue-p", remap(st.p, 0, 0.54).toFixed(3));
       cue.dataset.moving = st.p > 0.03 ? "1" : "0";
       cue.style.visibility = o <= 0 ? "hidden" : "";
+    }
+    if (themeRef.current) { // hands over to the switch in the HUD's top bar
+      const o = 1 - remap(st.p, 0.3, 0.5);
+      themeRef.current.style.opacity = String(o);
+      themeRef.current.style.visibility = o <= 0 ? "hidden" : "";
     }
     const card = cardRef.current;
     if (!card) return;
@@ -65,6 +74,7 @@ export default function SplashLayer() {
     <div className="fixed inset-0 z-40 pointer-events-none">
       <div ref={flashRef} aria-hidden className="splash-flash absolute inset-0" style={{ opacity: 0 }} />
       <ScrollIndicator ref={cueRef} visible={booted} />
+      {!me && booted && <div ref={themeRef} className="absolute top-2 right-3 sm:right-5"><ThemeSwitch label /></div>}
       <BootSequence onComplete={onBoot} />
       <SplashIdentity ref={cardRef} />
     </div>

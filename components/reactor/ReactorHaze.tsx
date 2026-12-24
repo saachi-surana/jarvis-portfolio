@@ -3,14 +3,12 @@
 import { useMemo } from "react";
 import * as THREE from "three";
 import type { ReactorMode } from "@/lib/store";
+import { usePalette } from "./palette";
 
-// Background haze behind the reactor. In the cyan version this comes from the
+// Background haze behind the reactor. In the blue theme this comes from the
 // bloom pass; deep red is too dim to bloom, so it is drawn directly. The
-// falloff is fitted to brightness samples of the cyan version. It dips toward
+// falloff is fitted to brightness samples of the blue theme. It dips toward
 // the center so red never mixes into the white core (that turned it pink).
-const HAZE: Record<ReactorMode, string> = {
-  "online": "#ff2c4c", "red-alert": "#ffae2b", "stealth": "#2a0a1c", "overdrive": "#ff3c50",
-};
 const SIZE = 14; // world units; the outer ring sits at ~3.4
 
 export function ReactorHaze({ mode }: { mode: ReactorMode }) {
@@ -32,7 +30,9 @@ export function ReactorHaze({ mode }: { mode: ReactorMode }) {
       }`,
     transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, toneMapped: false,
   }), []);
-  mat.uniforms.uColor.value.set(HAZE[mode]);
+  const haze = usePalette().haze;
+  if (!haze) return null;
+  mat.uniforms.uColor.value.set(haze[mode]);
   return (
     <mesh material={mat} renderOrder={-1} raycast={() => null}>
       <planeGeometry args={[SIZE, SIZE]} />

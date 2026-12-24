@@ -17,14 +17,14 @@ export default function VoicePanel(_props: VoicePanelProps) {
           </span>
           <span
             className="font-mono text-[0.8rem] tracking-[0.15em] text-[#e9e0e2] uppercase px-1.5 py-0.5"
-            style={{ border: "1px solid rgba(184,15,46,0.35)" }}
+            style={{ border: "1px solid rgb(var(--c-red) / 0.35)" }}
           >
             NOMINAL
           </span>
         </div>
       </div>
       <div className="px-4 pb-4 flex justify-center">
-        <Waveform width={220} height={38} color="#b80f2e" />
+        <Waveform width={220} height={38} />
       </div>
     </Panel>
   );

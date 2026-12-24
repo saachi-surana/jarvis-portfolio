@@ -4,11 +4,13 @@ import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ReactorMode } from "@/lib/store";
-import { BURST_COUNT, C_CYAN } from "@/lib/constants";
+import { BURST_COUNT } from "@/lib/constants";
+import { usePalette } from "./palette";
 
 // ─── Burst particles (core click) ────────────────────────────────────────────
 
 export function BurstParticles({ burstTick, mode }: { burstTick: number; mode: ReactorMode }) {
+  const palette  = usePalette();
   const ref      = useRef<THREE.Points>(null!);
   const vels     = useRef(new Float32Array(BURST_COUNT * 3));
   const active   = useRef(false);
@@ -56,9 +58,7 @@ export function BurstParticles({ burstTick, mode }: { burstTick: number; mode: R
     if (progress >= 1) active.current = false;
   });
 
-  const burstColor =
-    mode === "red-alert" ? "#ffb84d" : mode === "stealth" ? "#4a2080" :
-    mode === "overdrive" ? "#ffffff" : C_CYAN;
+  const burstColor = mode === "online" ? palette.line : palette.mode.burst[mode];
 
   return (
     <points geometry={geo} ref={ref}>

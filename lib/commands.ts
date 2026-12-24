@@ -1,3 +1,4 @@
+import { toggleTheme } from "./theme";
 import { PROJECTS, projectSlug, CATEGORY_LABELS, type ProjectCategory } from "./projects";
 import { PERSON } from "./site";
 import { ARHAN } from "./arhan";
@@ -45,8 +46,9 @@ export function buildCommands(router: { push: (href: string) => void }): Command
     { id: "github", group: "CONTACT", label: "GITHUB", hint: "github.com/saachi-surana", run: () => openTab(PERSON.github) },
     { id: "linkedin", group: "CONTACT", label: "LINKEDIN", hint: "linkedin.com/in/saachi-surana", run: () => openTab(PERSON.linkedin) },
   ];
+  const theme: Command[] = [{ id: "theme", group: "THEME", label: "SWITCH COLORS // RED OR BLUE", hint: "blue is the original", run: toggleTheme }];
   const reactor = reactorCommands();
-  return [...nav, ...projects, ...pages, ...filters, ...contact, ...reactor];
+  return [...nav, ...projects, ...pages, ...filters, ...contact, ...theme, ...reactor];
 }
 
 export function reactorCommands(): Command[] {

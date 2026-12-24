@@ -38,14 +38,14 @@ export default function Panel({
   return (
     <motion.div
       animate={isHighlighted
-        ? { boxShadow: ["inset 0 0 12px rgba(184,15,46,0.04)", "0 0 20px rgba(184,15,46,0.5)", "inset 0 0 12px rgba(184,15,46,0.04)"] }
-        : { boxShadow: "inset 0 0 12px rgba(184,15,46,0.04)" }
+        ? { boxShadow: ["inset 0 0 12px rgb(var(--c-red) / 0.04)", "0 0 20px rgb(var(--c-red) / 0.5)", "inset 0 0 12px rgb(var(--c-red) / 0.04)"] }
+        : { boxShadow: "inset 0 0 12px rgb(var(--c-red) / 0.04)" }
       }
       transition={{ duration: 0.8 }}
       data-operator-target={dataOperatorTarget || undefined}
       data-section={sectionId}
       style={{
-        border: `1px solid ${isHighlighted ? "#b80f2e" : "rgba(184,15,46,0.25)"}`,
+        border: `1px solid ${isHighlighted ? "rgb(var(--c-red))" : "rgb(var(--c-red) / 0.25)"}`,
         ...style,
       }}
       className={`panel-scan relative bg-[#0e0407] ${noPadding ? "" : "p-4"} ${className}`}
@@ -57,8 +57,8 @@ export default function Panel({
           className="absolute top-[-1px] left-[-1px] pointer-events-none"
           style={{
             width: 16, height: 16,
-            borderTop: "2px solid #b80f2e",
-            borderLeft: "2px solid #b80f2e",
+            borderTop: "2px solid rgb(var(--c-red))",
+            borderLeft: "2px solid rgb(var(--c-red))",
           }}
         />
       )}
@@ -69,9 +69,9 @@ export default function Panel({
           className="absolute bottom-[-1px] right-[-1px] pointer-events-none"
           style={{
             width: 16, height: 16,
-            borderBottom: "2px solid var(--accent, #8e2a80)",
-            borderRight: "2px solid var(--accent, #8e2a80)",
-            filter: "drop-shadow(0 0 5px var(--accent-lit, #b034a0))",
+            borderBottom: "2px solid var(--accent, rgb(var(--c-purple)))",
+            borderRight: "2px solid var(--accent, rgb(var(--c-purple)))",
+            filter: "drop-shadow(0 0 5px var(--accent-lit, rgb(var(--c-purple-lit))))",
           }}
         />
       )}

@@ -122,11 +122,11 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
 
       <div
         className="flex items-center gap-2 px-4 py-3 shrink-0"
-        style={{ borderTop: "1px solid rgba(184,15,46,0.12)" }}
+        style={{ borderTop: "1px solid rgb(var(--c-red) / 0.12)" }}
       >
         <span
           className="font-mono text-[1rem] shrink-0 select-none"
-          style={{ color: "#e3264a" }}
+          style={{ color: "rgb(var(--c-red-text))" }}
           aria-hidden
         >
           &gt;
@@ -141,7 +141,7 @@ export default function JarvisChat({ booted }: JarvisChatProps) {
           autoComplete="off"
           spellCheck={false}
           className="flex-1 bg-transparent outline-none border-none font-mono text-[1rem] text-white placeholder:text-[#b3a3a7] tracking-[0.04em]"
-          style={{ caretColor: "#b80f2e" }}
+          style={{ caretColor: "rgb(var(--c-red))" }}
         />
       </div>
     </div>

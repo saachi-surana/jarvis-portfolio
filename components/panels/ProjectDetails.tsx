@@ -79,7 +79,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
               <span
                 key={tech}
                 className="font-mono text-[0.8rem] tracking-[0.1em] text-[#e9e0e2] uppercase px-2 py-[3px]"
-                style={{ border: "1px solid rgba(184,15,46,0.22)" }}
+                style={{ border: "1px solid rgb(var(--c-red) / 0.22)" }}
               >
                 {tech}
               </span>

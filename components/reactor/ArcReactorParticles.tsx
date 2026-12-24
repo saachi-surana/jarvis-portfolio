@@ -13,10 +13,9 @@ import { MODE_SPEED_MULT } from "@/lib/constants";
 export interface Attract { point: THREE.Vector3; strength: number }
 const ATTRACT_R = 2.2;
 const tmp = new THREE.Vector3();
-// Lighter than the UI palette: single-pixel dots in dark red vanish on black.
-const COLORS = ["#ff3350", "#c25ab4", "#c4142e"];
 
-export function Particles({ count = 2000, mode, attract, colors = COLORS, scale }: { count?: number; colors?: string[]; scale?: { current: number }; mode: ReactorMode; attract?: React.MutableRefObject<Attract> }) {
+
+export function Particles({ count = 2000, mode, attract, colors, scale }: { count?: number; colors: string[]; scale?: { current: number }; mode: ReactorMode; attract?: React.MutableRefObject<Attract> }) {
   const ref = useRef<THREE.Points>(null!);
 
   const geo = useMemo(() => {

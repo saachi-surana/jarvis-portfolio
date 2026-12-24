@@ -67,9 +67,9 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         transition={SPRING}
         className="absolute top-0 right-0 h-full w-full sm:w-[min(600px,80vw)] overflow-y-auto"
         style={{
-          background: "#0e0407",
-          borderLeft: "1px solid rgba(184,15,46,0.4)",
-          boxShadow: "inset 4px 0 24px rgba(184,15,46,0.03)",
+          background: "rgb(var(--c-panel))",
+          borderLeft: "1px solid rgb(var(--c-red) / 0.4)",
+          boxShadow: "inset 4px 0 24px rgb(var(--c-red) / 0.03)",
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -77,21 +77,21 @@ export default function ProjectOverlay({ project, onClose }: ProjectOverlayProps
         <span
           aria-hidden
           className="absolute top-[-1px] left-[-1px] w-3 h-3 pointer-events-none"
-          style={{ borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e" }}
+          style={{ borderTop: "2px solid rgb(var(--c-red))", borderLeft: "2px solid rgb(var(--c-red))" }}
         />
 
         {/* Sticky close bar: stays reachable while the panel scrolls (44px tap
             target). A real bar (not a zero-height box) so WebKit keeps it in view. */}
         <div
           className="sticky top-0 z-10 flex justify-end px-2 pb-2"
-          style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))", background: "linear-gradient(#0e0407 70%, rgba(14,4,7,0))" }}
+          style={{ paddingTop: "max(0.5rem, env(safe-area-inset-top))", background: "linear-gradient(rgb(var(--c-panel)) 70%, rgb(var(--c-panel) / 0))" }}
         >
           <button
             type="button"
             onClick={requestClose}
             aria-label="Close project details"
             className="min-w-[44px] min-h-[44px] px-3 font-mono text-[0.8rem] tracking-[0.2em] uppercase text-[#e3264a] bg-[#0e0407] hover:bg-[rgba(184,15,46,0.08)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#b80f2e]"
-            style={{ border: "1px solid rgba(184,15,46,0.35)" }}
+            style={{ border: "1px solid rgb(var(--c-red) / 0.35)" }}
           >
             [&times;] CLOSE
           </button>

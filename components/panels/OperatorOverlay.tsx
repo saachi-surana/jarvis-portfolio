@@ -28,15 +28,15 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
     >
       <motion.div
         className="w-full relative"
-        style={{ background: "#060203", border: "1px solid #b80f2e", borderBottom: "none" }}
+        style={{ background: "rgb(var(--c-overlay))", border: "1px solid rgb(var(--c-red))", borderBottom: "none" }}
         initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }}
         transition={{ duration: 0.35, ease: EASE_REVEAL }}
         onClick={(e) => e.stopPropagation()}
       >
         <span aria-hidden className="absolute top-[-1px] left-[-1px] pointer-events-none"
-          style={{ width: 12, height: 12, borderTop: "2px solid #b80f2e", borderLeft: "2px solid #b80f2e", position: "absolute" }} />
+          style={{ width: 12, height: 12, borderTop: "2px solid rgb(var(--c-red))", borderLeft: "2px solid rgb(var(--c-red))", position: "absolute" }} />
         <span aria-hidden className="absolute top-[-1px] right-[-1px] pointer-events-none"
-          style={{ width: 12, height: 12, borderTop: "2px solid #b80f2e", borderRight: "2px solid #b80f2e", position: "absolute" }} />
+          style={{ width: 12, height: 12, borderTop: "2px solid rgb(var(--c-red))", borderRight: "2px solid rgb(var(--c-red))", position: "absolute" }} />
 
         <div className="px-6 pt-5 pb-6">
           <div className="flex items-center justify-between mb-5">
@@ -63,7 +63,7 @@ export default function OperatorOverlay({ onClose }: OperatorOverlayProps) {
             <OverlayDataRow label="ROLE"        value="STUDENT // DEVELOPER"         valueColor="cyan"  />
           </div>
 
-          <div className="flex flex-col gap-0 mb-5" style={{ borderTop: "1px solid rgba(184,15,46,0.1)" }}>
+          <div className="flex flex-col gap-0 mb-5" style={{ borderTop: "1px solid rgb(var(--c-red) / 0.1)" }}>
             <OverlayLinkRow label="EMAIL"            display="saachisurana@outlook.com"      href="mailto:saachisurana@outlook.com" />
             <OverlayLinkRow label="LINKEDIN"         display="saachi-surana"                 href="https://linkedin.com/in/saachi-surana" external />
             <OverlayLinkRow label="GITHUB"           display="saachi-surana"                 href="https://github.com/saachi-surana" external />

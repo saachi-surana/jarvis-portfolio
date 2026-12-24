@@ -11,6 +11,7 @@ import { BurstParticles } from "@/components/reactor/ArcReactorBurst";
 import { ReactorHaze } from "@/components/reactor/ReactorHaze";
 import { CasingRing, TickMarks } from "@/components/reactor/ArcReactorSweep";
 import { DataLabels } from "@/components/reactor/ArcReactorLabels";
+import { usePalette } from "@/components/reactor/palette";
 import { useMouseZone } from "@/lib/mouseZoneStore";
 
 const PROJECT_RING_PINGS: Record<string, string> = {
@@ -46,7 +47,8 @@ const ReactorModel = forwardRef<THREE.Group, ReactorModelProps>(function Reactor
   const [hoveredRing, setHoveredRing] = useState<string | null>(null);
   const [burstTick, setBurstTick] = useState(0);
   const zone = useMouseZone();
-  const outerAccent = zone === "EXPERIENCE" ? "#8e2a80" : zone === "PROJECTS" ? "#d41233" : undefined;
+  const palette = usePalette();
+  const outerAccent = zone === "EXPERIENCE" ? palette.zone.experience : zone === "PROJECTS" ? palette.zone.projects : undefined;
   const { reactorMode: mode, setHighlightSection, queueMessage, setShowAbout, pingProject } = useJarvisStore();
 
   const onRingHover = useCallback((h: boolean, id: string) => setHoveredRing(h ? id : null), []);
@@ -70,7 +72,7 @@ const ReactorModel = forwardRef<THREE.Group, ReactorModelProps>(function Reactor
         {labels === "splash" && <DataLabels />}
         {RINGS.map((spec, i) => (
           <group key={spec.sectionId} ref={(g) => { refs.rings.current[i] = g; }}>
-            <Ring {...spec} mode={mode}
+            <Ring {...spec} index={i} mode={mode}
               isHovered={navEnabled && hoveredRing === spec.sectionId}
               onHoverChange={onRingHover} onRingClick={onRingClick}
               zoneAccent={navEnabled && i === 0 ? outerAccent : undefined}
@@ -82,7 +84,7 @@ const ReactorModel = forwardRef<THREE.Group, ReactorModelProps>(function Reactor
         <Core hovered={hovered} onHover={setHovered} mode={mode}
           onCoreClick={() => setBurstTick((t) => t + 1)} spinningUp={spinUp} />
         <group ref={refs.particles}>
-          <Particles count={particleCount} mode={mode} attract={refs.attract} />
+          <Particles count={particleCount} mode={mode} attract={refs.attract} colors={palette.dots} />
         </group>
         <BurstParticles burstTick={burstTick} mode={mode} />
       </group>

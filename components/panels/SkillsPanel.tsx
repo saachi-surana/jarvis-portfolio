@@ -30,7 +30,7 @@ export default function SkillsPanel(_props: SkillsPanelProps) {
                 <li
                   key={item}
                   className="font-ui font-medium text-[1.15rem] leading-none tracking-[0.03em] text-[#e9e0e2] px-2 py-[5px]"
-                  style={{ border: "1px solid rgba(184,15,46,0.22)", background: "rgba(184,15,46,0.03)" }}
+                  style={{ border: "1px solid rgb(var(--c-red) / 0.22)", background: "rgb(var(--c-red) / 0.03)" }}
                 >
                   {item}
                 </li>

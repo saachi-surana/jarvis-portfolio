@@ -38,7 +38,7 @@ export default function ProjectPageBody({ project }: { project: Project }) {
             // PROJECT_{project.id} // <span className="text-[#ba84b8]">{CATEGORY_LABELS[project.category]}</span>
           </p>
           <h1 className="font-ui font-semibold uppercase text-white tracking-[0.03em] leading-[0.9] mt-4 text-[clamp(2.5rem,8.5vw,8.5rem)]"
-            style={{ textShadow: "0 0 28px rgba(184,15,46,0.25)" }}>
+            style={{ textShadow: "0 0 28px rgb(var(--c-red) / 0.25)" }}>
             {project.name}
           </h1>
           <p className="font-ui font-medium text-[clamp(1.2rem,2vw,2rem)] leading-[1.3] text-white mt-5 max-w-[34ch] sm:max-w-[46ch]">

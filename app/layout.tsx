@@ -3,6 +3,7 @@ import { Space_Mono, Rajdhani, Orbitron } from "next/font/google";
 import "./globals.css";
 import ScanLine from "@/components/effects/ScanLine";
 import { SITE_URL } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/themeScript";
 
 const spaceMono = Space_Mono({
   weight: ["400", "700"],
@@ -67,9 +68,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning // the inline script may add data-theme
       className={`${spaceMono.variable} ${rajdhani.variable} ${orbitron.variable}`}
     >
       <body className="bg-black">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* Open at the splash on every load — disable scroll restoration only.
             Runs once at parse time; does NOT listen for or cancel scrolling. */}
         <script

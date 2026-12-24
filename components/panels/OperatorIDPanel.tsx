@@ -37,7 +37,7 @@ export default function OperatorIDPanel({ target }: OperatorIDPanelProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="font-mono text-[0.8rem] tracking-[0.08em] text-white hover:text-[#e3264a] transition-colors duration-150"
-          style={{ textDecoration: "underline", textDecorationColor: "rgba(184,15,46,0.35)" }}
+          style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / 0.35)" }}
         >
           saachi-surana
         </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRgb } from "@/lib/theme";
 
 interface RadarDisplayProps {
   size?: number;
@@ -13,6 +14,7 @@ const BLIPS = [
 ];
 
 export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
+  const red = useRgb("red");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef    = useRef<number>(0);
   const angleRef  = useRef(0);
@@ -41,7 +43,7 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       for (let i = 1; i <= 3; i++) {
         ctx.beginPath();
         ctx.arc(cx, cy, (maxR * i) / 3, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(184,15,46,0.1)";
+        ctx.strokeStyle = `rgba(${red}, 0.1)`;
         ctx.lineWidth   = 0.5;
         ctx.stroke();
       }
@@ -50,7 +52,7 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       ctx.beginPath();
       ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy);
       ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR);
-      ctx.strokeStyle = "rgba(184,15,46,0.07)";
+      ctx.strokeStyle = `rgba(${red}, 0.07)`;
       ctx.lineWidth   = 0.5;
       ctx.stroke();
 
@@ -65,8 +67,8 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       const x2 = cx + maxR * Math.cos(sweepRad);
       const y2 = cy + maxR * Math.sin(sweepRad);
       const grad = ctx.createLinearGradient(cx, cy, x2, y2);
-      grad.addColorStop(0, "rgba(184,15,46,0)");
-      grad.addColorStop(1, "rgba(184,15,46,0.12)");
+      grad.addColorStop(0, `rgba(${red}, 0)`);
+      grad.addColorStop(1, `rgba(${red}, 0.12)`);
       ctx.fillStyle = grad;
       ctx.fill();
       ctx.restore();
@@ -75,10 +77,10 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
       ctx.beginPath();
       ctx.moveTo(cx, cy);
       ctx.lineTo(x2, y2);
-      ctx.strokeStyle = "rgba(184,15,46,0.75)";
+      ctx.strokeStyle = `rgba(${red}, 0.75)`;
       ctx.lineWidth   = 1;
       ctx.shadowBlur  = 5;
-      ctx.shadowColor = "#b80f2e";
+      ctx.shadowColor = `rgb(${red})`;
       ctx.stroke();
       ctx.shadowBlur  = 0;
 
@@ -91,9 +93,9 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
           const by = cy + maxR * blip.r * Math.sin((blip.angle * Math.PI) / 180);
           ctx.beginPath();
           ctx.arc(bx, by, 2, 0, Math.PI * 2);
-          ctx.fillStyle  = `rgba(184,15,46,${opacity})`;
+          ctx.fillStyle  = `rgba(${red}, ${opacity})`;
           ctx.shadowBlur = 8;
-          ctx.shadowColor = "#b80f2e";
+          ctx.shadowColor = `rgb(${red})`;
           ctx.fill();
           ctx.shadowBlur = 0;
         }
@@ -105,7 +107,7 @@ export default function RadarDisplay({ size = 100 }: RadarDisplayProps) {
 
     rafRef.current = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [size]);
+  }, [size, red]);
 
   // Sized in markup so the first paint (before the effect) isn't the 300×150
   // canvas default, which briefly widened the mobile layout (CLS).

@@ -111,7 +111,11 @@ own gear reactor. Own title, icon, share image. Saachi asked for "more like mine
 - Tests: `scripts/verify/arhanTest.ts` (part of `scripts/verify.ts`) and `scripts/check-chat.ts`.
 
 ## Current Step
-LIVE SITE = burgundy theme on `main` (Dec 23, 2026). The cyan version is kept on `revamp-auto`.
+LIVE SITE = burgundy theme on `main` (Dec 23, 2026). The original cyan site is also on branch `revamp-auto`.
+RED/BLUE SWITCH: top-right corner (`components/ui/ThemeSwitch.tsx`), red is the default, choice kept in localStorage.
+- Write colors in the source as their RED value. `postcss-theme.cjs` turns the ones in `lib/themeTokens.json` into CSS variables; a new
+  color needs a pair there or it stays red in the blue theme. Inline styles: `rgb(var(--c-red) / 0.35)`. Canvas: `useRgb()` in `lib/theme.ts`.
+- Reactor colors per theme: `components/reactor/palette.ts`. `/arhan` never turns blue. Test: `scripts/verify/themeTest.ts`.
 Colors: see DESIGN.md. HUD stats around the reactor = components/reactor/ReactorReadouts.tsx.
 
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).

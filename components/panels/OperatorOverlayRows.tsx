@@ -29,7 +29,7 @@ export function OverlayLinkRow({
   return (
     <div
       className="flex justify-between items-baseline gap-3 py-[4px]"
-      style={{ borderBottom: "1px solid rgba(184,15,46,0.06)" }}
+      style={{ borderBottom: "1px solid rgb(var(--c-red) / 0.06)" }}
     >
       <span className="font-mono text-[0.8rem] tracking-[0.1em] text-[#b3a3a7] uppercase shrink-0">
         {label}
@@ -39,7 +39,7 @@ export function OverlayLinkRow({
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
         className="font-mono text-[0.9rem] tracking-[0.06em] text-[#e3264a] hover:text-white transition-colors duration-150 text-right"
-        style={{ textDecoration: "underline", textDecorationColor: "rgba(184,15,46,0.35)" }}
+        style={{ textDecoration: "underline", textDecorationColor: "rgb(var(--c-red) / 0.35)" }}
         onClick={(e) => e.stopPropagation()}
       >
         {display}

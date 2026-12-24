@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useRgb } from "@/lib/theme";
 
 interface WaveformProps {
   width?: number;
   height?: number;
-  color?: string;
 }
 
-export default function Waveform({ width = 240, height = 40, color = "#b80f2e" }: WaveformProps) {
+export default function Waveform({ width = 240, height = 40 }: WaveformProps) {
+  const color = `rgb(${useRgb("red")})`;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef    = useRef<number>(0);
   const tRef      = useRef(0);

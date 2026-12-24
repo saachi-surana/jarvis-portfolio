@@ -8,7 +8,7 @@ const LABEL_STYLE: React.CSSProperties = {
   fontFamily:    "var(--font-space-mono), monospace",
   fontSize:      "0.8rem",
   letterSpacing: "0.12em",
-  color:         `#c2a5ac`,
+  color:         `rgb(var(--c-label))`,
   textTransform: "uppercase" as const,
   whiteSpace:    "nowrap",
   pointerEvents: "none",
