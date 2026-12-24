@@ -118,7 +118,8 @@ RED/BLUE SWITCH: top-right corner (`components/ui/ThemeSwitch.tsx`), red is the 
   also multiplied by `--glow` (1.8) because red looks dimmer than cyan (Saachi asked Dec 23 for red to glow like blue; no coral, no hot pink).
 - Write colors in the source as their first (original red) value. `postcss-theme.cjs` turns the ones in `lib/themeTokens.json` into CSS variables; a new
   color needs a pair there or it stays red in the blue theme. Inline styles: `rgb(var(--c-red) / 0.35)`. Canvas: `useRgb()` in `lib/theme.ts`.
-- Reactor colors per theme: `components/reactor/palette.ts`. `/arhan` never turns blue. Test: `scripts/verify/themeTest.ts`.
+- Reactor colors per theme: `components/reactor/palette.ts`. Both have a white-hot center (Saachi asked); red keeps `bloom` low and no green in
+  its reds, or the rings turn orange and the haze pink. `/arhan` never turns blue. Test: `scripts/verify/themeTest.ts`.
 Colors: see DESIGN.md. HUD stats around the reactor = components/reactor/ReactorReadouts.tsx.
 
 REVAMP (unattended session Dec 10, branch `revamp-auto`, see REVAMP_LOG.md + QUESTIONS.md).

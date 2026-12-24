@@ -7,6 +7,7 @@ import { scrollStore } from "@/lib/scrollProgress";
 import { pose, reducedPose } from "@/lib/transitionCurves";
 import { splashLayout, hudLayout, placementToWorld, SCENE_Z, type ScreenBox } from "@/lib/reactorCamera";
 import { RINGS } from "@/components/reactor/ArcReactorRings";
+import { usePalette } from "@/components/reactor/palette";
 import { useMouseZone } from "@/lib/mouseZoneStore";
 import ReactorModel, { type ModelRefs, type ReactorModelType } from "./ReactorModel";
 
@@ -40,6 +41,8 @@ export default function ReactorRig({ reduced, fx, caRef, particleCount, bloomRef
   const mouse = useRef({ x: 0, y: 0 });
   const box = useRef<ScreenBox>({ cx: 0, cy: 0, r: 1 });
   const cardRest = useRef<DOMRect | null>(null); // card rect before it starts flying
+  const palette = usePalette();
+  const spread = Model === ReactorModel ? palette.bloom : 1;
   const zone = useMouseZone();
   const [nav, setNav] = useState(false);
   const [labels, setLabels] = useState<Labels>("splash");
@@ -102,7 +105,7 @@ export default function ReactorRig({ reduced, fx, caRef, particleCount, bloomRef
       t.rotation.x += (-mouse.current.y * m - t.rotation.x) * 3 * delta;
       t.rotation.y += (mouse.current.x * m - t.rotation.y) * 3 * delta;
     }
-    if (bloomRef.current) bloomRef.current.intensity = baseBloom * ps.bloom * (1 + 0.5 * speed);
+    if (bloomRef.current) bloomRef.current.intensity = baseBloom * spread * ps.bloom * (1 + 0.5 * speed);
     caRef.current.setScalar(0.0008 + 0.0022 * speed);
 
     // Particles drift toward the cursor while it moves (fades out after ~1.5s idle).

@@ -3,7 +3,8 @@ import { useThemeStore, type Theme } from "@/lib/theme";
 
 // Reactor colors per theme. Deep red is too dark for the bloom pass, so the red
 // set draws its own glow (halos, haze).
-interface RingLook { color: string; intensity: number; halo?: { color: string; strength: number; falloff: number } }
+interface RingLook { color: string; intensity: number; hot?: boolean; // hot = turns dive.ring red in the dive
+  halo?: { color: string; strength: number; falloff: number } }
 type Modes = Record<Exclude<ReactorMode, "online">, string>;
 export interface Palette {
   rings: RingLook[];                    // outermost first, same order as RINGS
@@ -11,26 +12,31 @@ export interface Palette {
   mode: { ring: Modes; core: Modes; burst: Modes };
   core: string; line: string;           // line = casing, ticks, corona, burst
   dive: { core: string; intensity: number; ring?: string };
-  coreGlow: boolean;
+  coreGlow?: { radius: number; strength: number }; // white light around the core
   haze?: Record<ReactorMode, string>;
   dots: string[];
+  bloom: number; // share of the usual bloom; in red only white blooms, and too much turns the haze pink
 }
 
 const RASPBERRY = { color: "#962c98", strength: 0.6, falloff: 4 };
-const BLOOD = { color: "#dc0c22", strength: 0.58, falloff: 5 };
-const EMBER = { color: "#dc0c22", strength: 0.26, falloff: 6 };
+const BLOOD = { color: "#d00030", strength: 0.58, falloff: 5 };
+const WHITE = { color: "#ffffff", strength: 0.34, falloff: 4 };
+const EMBER = { color: "#d00030", strength: 0.26, falloff: 6 };
 
 const CIRCUIT = { color: "#009a3a", strength: 0.6, falloff: 4 };
 
 const PALETTES: Record<Theme, Palette> = {
   red: {
+    // No green in the reds: at this brightness even a little turns them orange.
     // The outer red rings get only a faint halo; the white one blooms.
     rings: [
-      { color: "#c00c24", intensity: 3.0, halo: EMBER }, { color: "#ac0b22", intensity: 2.8, halo: EMBER },
-      { color: "#942c92", intensity: 1.45, halo: RASPBERRY }, { color: "#c00c24", intensity: 3.0, halo: EMBER },
-      { color: "#782a80", intensity: 1.65, halo: RASPBERRY }, { color: "#d40d26", intensity: 3.0, halo: BLOOD },
-      { color: "#de1029", intensity: 3.4, halo: BLOOD }, { color: "#dc0a1f", intensity: 3.2, halo: BLOOD },
-      { color: "#dc0014", intensity: 2.6, halo: BLOOD }, { color: "#ffffff", intensity: 2.6 },
+      { color: "#bc0026", intensity: 3.0, halo: EMBER }, { color: "#a80024", intensity: 2.8, halo: EMBER },
+      { color: "#942c92", intensity: 1.45, halo: RASPBERRY }, { color: "#bc0026", intensity: 3.0, halo: EMBER },
+      { color: "#782a80", intensity: 1.65, halo: RASPBERRY }, { color: "#cc002a", intensity: 3.0, halo: BLOOD },
+      // White-hot center, like the blue theme. Kept low, with their own tight
+      // glow: a strong bloom would wash the reds out to pink.
+      { color: "#ffffff", intensity: 1.08, hot: true, halo: WHITE }, { color: "#ffffff", intensity: 1.15, hot: true, halo: WHITE },
+      { color: "#ffffff", intensity: 1.3, hot: true, halo: WHITE }, { color: "#ffffff", intensity: 2.0, hot: true },
     ],
     zone: { experience: "#8e2a80", projects: "#e81a3c" },
     mode: {
@@ -40,10 +46,11 @@ const PALETTES: Record<Theme, Palette> = {
     },
     core: "#ffffff", line: "#e0183c",
     dive: { core: "#ff0a08", intensity: 9, ring: "#e00a10" }, // white over red haze turns pink
-    coreGlow: true,
+    coreGlow: { radius: 1.25, strength: 0.34 },
     haze: { online: "#ff2c4c", "red-alert": "#ffae2b", stealth: "#2a0a1c", overdrive: "#ff3c50" },
     // Lighter than the UI palette: single-pixel dots in dark red vanish on black.
     dots: ["#ff4059", "#d06ac2", "#dc1a38"],
+    bloom: 0.55,
   },
   // Bright cyan, which blooms by itself, and dark circuit-board green, which
   // needs a halo.
@@ -63,8 +70,8 @@ const PALETTES: Record<Theme, Palette> = {
     },
     core: "#e0fbff", line: "#1af0ff",
     dive: { core: "#ffffff", intensity: 14 },
-    coreGlow: false,
     dots: ["#1af0ff", "#1fb866", "#00c8dc"],
+    bloom: 1,
   },
 };
 

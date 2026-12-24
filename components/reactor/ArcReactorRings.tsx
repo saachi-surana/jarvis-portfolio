@@ -23,7 +23,7 @@ export interface RingProps extends RingSpec {
   onRingClick:   (sectionId: string) => void;
   isHovered:     boolean;
   zoneAccent?:   string; // outer ring only — zone-based color tint
-  diving?:       boolean; // red theme: the white ring turns red during the dive
+  diving?:       boolean; // red theme: the white rings turn red during the dive
   disableNav?:   boolean; // when true: hide hit area + hover label (splash mode)
 }
 
@@ -47,8 +47,7 @@ export function Ring({
   disableNav = false, diving = false,
 }: RingProps) {
   const palette  = usePalette();
-  const { color, intensity, halo: look } = palette.rings[index];
-  const inner    = index === RINGS.length - 1;
+  const { color, intensity, hot = false, halo: look } = palette.rings[index];
   const meshRef  = useRef<THREE.Mesh>(null!);
   const portal   = useCanvasPortal();
   const rotAxis  = useRef(new THREE.Vector3(...axis).normalize());
@@ -58,9 +57,9 @@ export function Ring({
   const haloTube = Math.min(0.2, 0.07 + radius * 0.06); // thinner near the core
 
   useFrame((_, delta) => {
-    const baseColor = (mode !== "online" && palette.mode.ring[mode]) || (diving && inner && palette.dive.ring) || (zoneAccent ?? color);
+    const baseColor = (mode !== "online" && palette.mode.ring[mode]) || (diving && hot && palette.dive.ring) || (zoneAccent ?? color);
     const targetColor = new THREE.Color(baseColor);
-    curColor.current.lerp(targetColor, (inner ? 10 : 5) * delta);
+    curColor.current.lerp(targetColor, (hot ? 10 : 5) * delta);
     const mat = meshRef.current.material as THREE.MeshStandardMaterial;
     mat.color.copy(curColor.current);
     mat.emissive.copy(curColor.current);
@@ -74,7 +73,7 @@ export function Ring({
     <mesh ref={meshRef} rotation={tilt}>
       <torusGeometry args={[radius, tube, 8, tubeSeg]} />
       <meshStandardMaterial color={color} emissive={color} emissiveIntensity={intensity} toneMapped={false} />
-      {halo && mode === "online" && (
+      {halo && mode === "online" && !(diving && hot && palette.dive.ring) && (
         <mesh material={halo}>
           <torusGeometry args={[radius, haloTube, 14, tubeSeg]} />
         </mesh>

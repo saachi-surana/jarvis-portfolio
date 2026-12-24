@@ -26,7 +26,7 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
   // Custom GLSL plasma core; `emissive` / `emissiveIntensity` below map onto
   // its uColor / uIntensity uniforms so the mode logic stays the same.
   const coreMat     = useMemo(createCoreMaterial, []);
-  const coreGlow    = useMemo(() => createGlowMaterial("#ffffff", 0.22, 5), []);
+  const coreGlow    = useMemo(() => createGlowMaterial("#ffffff", palette.coreGlow?.strength ?? 0, 4), [palette]);
   const coreLink    = useMemo(() => ({
     get emissive() { return coreMat.uniforms.uColor.value as THREE.Color; },
     get emissiveIntensity() { return coreMat.uniforms.uIntensity.value as number; },
@@ -89,7 +89,7 @@ export function Core({ hovered, onHover, mode, onCoreClick, spinningUp = false }
       </mesh>
 
       {palette.coreGlow && mode === "online" && !spinningUp && (
-        <mesh material={coreGlow}><sphereGeometry args={[0.5, 32, 32]} /></mesh>
+        <mesh material={coreGlow} raycast={() => null}><sphereGeometry args={[palette.coreGlow.radius, 48, 48]} /></mesh>
       )}
 
       <pointLight ref={lightRef} color={palette.line} intensity={3} distance={4} />
