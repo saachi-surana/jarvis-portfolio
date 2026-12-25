@@ -53,7 +53,7 @@ const GENERAL_RULES: Rule[] = [
     keywords: ["skills", "tech stack", "languages", "what do you know", "technologies", "stack", "machine learning", "python", "java", "typescript", "react", "pytorch", "supabase", "docker"],
     response:
       `Operator skill matrix:\n` +
-      `PRIMARY: Python, Java, TypeScript, JavaScript, C/C++\n` +
+      `PRIMARY: Python, Java, TypeScript, JavaScript, C, C++\n` +
       `ML/AI: PyTorch, TensorFlow.js, Whisper, Ollama, ChromaDB, LangChain, RAG, CNNs\n` +
       `BACKEND: FastAPI, Node.js, PostgreSQL, Supabase, Docker, REST APIs\n` +
       `FRONTEND: React, Next.js, Tailwind CSS, HTML/CSS\n` +

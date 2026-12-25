@@ -9,7 +9,7 @@ interface SkillsPanelProps {
 // Grouped tags, no proficiency bars. Mirrors the "skills" chat reply in
 // components/chat/responses.ts; keep the two in sync.
 const GROUPS: { label: string; items: string[] }[] = [
-  { label: "LANGUAGES", items: ["Python", "Java", "TypeScript", "JavaScript", "C/C++"] },
+  { label: "LANGUAGES", items: ["Python", "Java", "TypeScript", "JavaScript", "C", "C++"] },
   { label: "ML / AI",   items: ["PyTorch", "TensorFlow.js", "Whisper", "Ollama", "ChromaDB", "LangChain", "RAG", "CNNs"] },
   { label: "BACKEND",   items: ["FastAPI", "Node.js", "PostgreSQL", "Supabase", "Docker", "REST APIs"] },
   { label: "FRONTEND",  items: ["React", "Next.js", "Tailwind CSS", "HTML/CSS"] },
