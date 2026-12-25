@@ -113,6 +113,7 @@ export const PROJECTS: Project[] = [
       "Attendance and voting rules: who is required or optional, reminders, and limits like \"I can't do Saturdays\"",
       "A browser demo that runs the real bot in a simulated group chat",
       "A script that tests every database migration on a fresh Postgres",
+      "Customer research and competitor analysis, plus ideation with the team",
     ],
     stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Supabase", "Claude", "Google Calendar API", "Discord"],
     github: "https://github.com/az-di/DH_Next",
