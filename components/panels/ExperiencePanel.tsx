@@ -46,7 +46,7 @@ const ENTRIES: Entry[] = [
     company: "C2S TECHNOLOGIES",
     date: "JULY 2024 – SEP 2024",
     location: "SEATTLE, WA",
-    desc: "Built an end-to-end AI/ML application independently from brief to production.",
+    desc: "Worked in a team of five on AgriConnect, an AI/ML prototype.",
   },
   {
     id: "05",

@@ -71,8 +71,8 @@ on a phone — content must be findable fast and readable on mobile.
 **Undergraduate Researcher · UW BioRobotics Lab** (Jan 2026 – present)
 > Studying how people control their movements in a mouse-tracking task, using control theory to model how they respond to what they see. Right now I'm working out what each person is actually optimizing for, like how they trade off accuracy against effort.
 
-Other experience entries (UW Hsu Lab, C2S Technologies, The Future is Female)
-stay as-is unless Saachi asks.
+Other experience entries: UW Hsu Lab stays as-is unless Saachi asks; C2S Technologies and
+The Future is Female are under Project Facts below.
 
 ## Project Facts (verified — confirm final wording with Saachi before publishing)
 - **Bin Sentinel** (confirmed by Saachi, Dec 24): AI recycling sorter. COCO-SSD (TensorFlow.js) only spots an item in the browser and captures a photo; Claude Sonnet identifies it and checks it against the city's full recycling guidelines to pick recycle, trash, compost, or hazardous. Saachi built the in-browser camera detection, and a separate RAG pipeline over the same guidelines (ChromaDB, LangChain, sentence-transformers) used by a test endpoint. Never say RAG runs the main scan or that COCO-SSD classifies the item. Won Best Use of AI at the Anthropic Startup-a-thon and a track at an AI Collective hackathon. Hackathon demo. Team of 4.
@@ -84,6 +84,7 @@ stay as-is unless Saachi asks.
 - **Notion-Planner** (confirmed Dec 24): Mac app that puts calendar, tasks, assignments, and music in one window. Not a menu bar app (its README still says so; the chat keyword "menu bar" is only for matching).
 - **Snip, TrafficOp**: copy taken from their READMEs (Chunk 2); not separately confirmed by Saachi.
 - **The Future is Female** (confirmed Dec 24): Bellevue, WA. "STEM education nonprofit teaching technical programming to students across the Seattle area."
+- **C2S Technologies** (confirmed Dec 24): worked in a team of five on AgriConnect, an AI/ML prototype that never shipped. Never say she built it independently or took it to production.
 - **Languages**: list C and C++ as separate items, never "C/C++".
 - Never claim LLM fine-tuning.
 
