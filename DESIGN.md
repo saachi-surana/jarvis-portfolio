@@ -226,23 +226,25 @@ J.A.R.V.I.S
 
 ## Projects Reference (for JARVIS chat responses)
 
+The site's real copy is `lib/projects.ts`, and confirmed facts are under Project Facts in CLAUDE.md. If this section disagrees with either, they win.
+
 ### 01 — JARVIS
-Iron Man-style voice AI assistant running locally on macOS. Wake word "Jarvis" or a mic button in its HUD. Runs on a local LLM (Ollama, Llama 3.2); voice through ElevenLabs, falling back to Piper TTS, then macOS say. Connects to calendar, tasks, Spotify, StudySync, search, and system info (time, Seattle weather), and exposes those skills as MCP tools for Claude Desktop. (Do not mention Notion, Canvas, or Flask.)
-**Stack:** Python, Ollama (Llama 3.2), ElevenLabs, Piper TTS, MCP
+Iron Man-style voice AI assistant for macOS. Wake word "Jarvis" or a mic button in its HUD. Speech-to-text (faster-Whisper), the LLM (Ollama, Llama 3.2), and the voice can all run on-device (Piper TTS or the built-in macOS voice), with ElevenLabs as an optional voice upgrade. Connects to calendar, tasks, Spotify, StudySync, search, and system info (time, Seattle weather), some of which go online, and exposes those skills as MCP tools for Claude Desktop. (Do not mention Notion, Canvas, or Flask.)
+**Stack:** Python, Ollama (Llama 3.2), faster-Whisper, ElevenLabs, Piper TTS, MCP
 **GitHub:** https://github.com/saachi-surana/Jarvis
 
 ### 02 — STUDYSYNC
-Local AI study assistant — no API keys, no cloud, no cost. Upload lecture audio/video → Whisper transcribes locally → Llama 3.2 generates structured notes, cheatsheets cross-referenced with past exam PDFs, and practice quizzes with personalized feedback. Fully Dockerized.
+Study assistant whose AI runs entirely on your laptop. Upload lecture audio/video → faster-Whisper transcribes locally → Llama 3.2 generates structured notes, cheatsheets cross-referenced with past exam PDFs, and practice quizzes with personalized feedback. It can also look up course info from UW's public catalog, so it is not fully offline. Dockerized.
 **Stack:** FastAPI, Python, Whisper, Ollama + Llama 3.2, ChromaDB, React + Vite, Docker
 **GitHub:** https://github.com/saachi-surana/studysync
 
 ### 03 — NOTION-PLANNER
-Mac menu bar app unifying Google Calendar, Notion tasks (SQLite + sync), Canvas LMS assignments, and Spotify — all in one compact floating panel. Tabs: Cal, Tasks, Canvas, Music. Electron app with a React renderer.
-**Stack:** Electron, React, Node.js, SQLite, Notion API, Google Calendar API, Spotify API, Canvas LMS API
+Mac app that puts Google Calendar, tasks (SQLite, synced to Notion), a focus timer, and Spotify in one window. Tabs: Cal, Tasks, Focus (Pomodoro), Music. Quick Add saves a note to Notion from any tab. Electron app with a React renderer. (Not a menu bar app; it does not show Canvas assignments.)
+**Stack:** Electron, React, Node.js, SQLite, Notion API, Google Calendar API, Spotify API
 **GitHub:** https://github.com/saachi-surana/notion-planner
 
 ### 04 — QUERY
-Live Q&A platform built for DubHacks. Real-time AI clustering groups audience questions into topics as they come in. Supports polls, word clouds, QR join codes, custom host branding, moderation, post-session reports, and PDF export. 26/26 Playwright E2E tests passing. Deployed on Vercel.
+Live Q&A platform, a team project built during DubHacks NEXT (a startup incubator, not the DubHacks hackathon). Real-time AI clustering groups audience questions into topics as they come in. Supports polls, word clouds, QR join codes, custom host branding, moderation, post-session reports, and PDF export. Has automated tests (do not give a count). Deployed on Vercel.
 **Stack:** Next.js 14, TypeScript, Supabase (Postgres + Realtime), Gemini 2.0 Flash (+ Anthropic fallback), Tailwind
 **GitHub:** https://github.com/saachi-surana/query
 **Live:** https://query-dubhacks-next.vercel.app
@@ -279,3 +281,4 @@ CNN (ShallowConvNet variant) that predicts finger movements from ECoG brain sign
 
 ## Changelog
 - 2026-05-25: Initial design system, full project roster added
+- 2026-12-25: Project facts corrected (JARVIS, StudySync, Notion-Planner, Query)
