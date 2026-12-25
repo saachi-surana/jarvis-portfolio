@@ -48,7 +48,7 @@ export const PROJECTS: Project[] = [
   {
     id: "04", name: "QUERY", category: "fullstack",
     summary: "Live Q&A platform where AI groups audience questions by topic as they come in.",
-    description: "Attendees join with a code or QR, ask and upvote questions, and the host sees them clustered into topics in real time. Also supports polls, word clouds, moderation, and post-session reports with PDF export. Built during DubHacks NEXT, a startup incubator.",
+    description: "A team project built during DubHacks NEXT, a startup incubator. Attendees join with a code or QR, ask and upvote questions, and the host sees them clustered into topics in real time. Also supports polls, word clouds, moderation, and post-session reports with PDF export.",
     built: [
       "AI question clustering with the Gemini API",
       "Real-time updates with Supabase subscriptions",
@@ -56,7 +56,6 @@ export const PROJECTS: Project[] = [
       "The host analytics dashboard",
       "78 Playwright end-to-end tests",
     ],
-    team: "Team project: started with 3 people, finished with 2",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Gemini API", "Tailwind CSS", "Playwright"],
     github: "https://github.com/saachi-surana/query",
     live: "https://query-dubhacks-next.vercel.app",
