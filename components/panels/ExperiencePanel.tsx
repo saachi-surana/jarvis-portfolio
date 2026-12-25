@@ -53,8 +53,8 @@ const ENTRIES: Entry[] = [
     role: "CO-FOUNDER & CO-PRESIDENT",
     company: "THE FUTURE IS FEMALE",
     date: "SEP 2022 – PRESENT",
-    location: "SEATTLE, WA",
-    desc: "CS education nonprofit delivering technical programming to students across the Seattle area.",
+    location: "BELLEVUE, WA",
+    desc: "STEM education nonprofit teaching technical programming to students across the Seattle area.",
   },
 ];
 
