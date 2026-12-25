@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
       "Real-time updates with Supabase subscriptions",
       "The PostgreSQL schema",
       "The host analytics dashboard",
-      "78 Playwright end-to-end tests",
+      "Automated tests",
     ],
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Supabase", "Gemini API", "Tailwind CSS", "Playwright"],
     github: "https://github.com/saachi-surana/query",
