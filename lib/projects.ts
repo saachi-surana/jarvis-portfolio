@@ -26,7 +26,7 @@ export const CATEGORY_LABELS: Record<string, string> = {
 export const PROJECTS: Project[] = [
   {
     id: "01", name: "JARVIS", category: "ml",
-    summary: "Iron Man-style voice AI assistant that runs locally on macOS.",
+    summary: "Iron Man-style voice AI assistant for macOS that can run fully local.",
     description: "Say the wake word \"Jarvis\" or press the mic button in its HUD, and it answers using a local LLM (Llama 3.2 through Ollama). Speech-to-text, the LLM, and the voice can all run on-device (Piper TTS or the built-in macOS voice), with ElevenLabs as an optional voice upgrade. It connects to my calendar, tasks, Spotify, StudySync, search, and system info (time and Seattle weather), and exposes those skills as MCP tools so Claude Desktop can use them too.",
     stack: ["Python", "Ollama", "Llama 3.2", "faster-Whisper", "ElevenLabs", "Piper TTS", "MCP"],
     github: "https://github.com/saachi-surana/Jarvis",
