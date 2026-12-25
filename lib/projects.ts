@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
       "Customer research and competitor analysis, plus ideation with the team",
     ],
     stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Supabase", "Claude", "Google Calendar API", "Discord"],
-    github: "https://github.com/az-di/DH_Next",
+    github: "https://github.com/az-di/Coral",
     githubLabel: "VIEW ON GITHUB (TEAMMATE'S REPO)",
   },
 ];

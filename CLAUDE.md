@@ -85,7 +85,7 @@ The Future is Female are under Project Facts below.
 - **Snip, TrafficOp**: copy taken from their READMEs (Chunk 2); not separately confirmed by Saachi.
 - **The Future is Female** (confirmed Dec 24): Bellevue, WA. "STEM education nonprofit teaching technical programming to students across the Seattle area."
 - **C2S Technologies** (confirmed Dec 24): worked in a team of five on AgriConnect, an AI/ML prototype that never shipped. Never say she built it independently or took it to production.
-- **Coral** (from its repo, az-di/DH_Next, and Saachi's 12 commits there, Dec 25): group chat bot that finds a time for everyone. Team project. She built the Claude message classifier with rule backups, the attendance and voting rules, the browser demo chat, and the database check script. She also did customer research and competitor analysis, and shared the ideation with the team (confirmed by Saachi, Dec 25). Say Discord only: iMessage is in the code but was never confirmed working in a real group. Do not say it was built at DubHacks NEXT unless she confirms.
+- **Coral** (from its repo, az-di/Coral, and Saachi's 12 commits there, Dec 25): group chat bot that finds a time for everyone. Team project. She built the Claude message classifier with rule backups, the attendance and voting rules, the browser demo chat, and the database check script. She also did customer research and competitor analysis, and shared the ideation with the team (confirmed by Saachi, Dec 25). Say Discord only: iMessage is in the code but was never confirmed working in a real group. Do not say it was built at DubHacks NEXT unless she confirms.
 - **Languages**: list C and C++ as separate items, never "C/C++".
 - Never claim LLM fine-tuning.
 
