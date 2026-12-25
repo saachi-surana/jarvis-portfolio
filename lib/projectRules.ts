@@ -12,6 +12,7 @@ export interface Rule {
 // so Bin Sentinel ("bin", "anthropic") is checked before the rest.
 const PROJECT_KEYWORDS: [id: string, keywords: string[]][] = [
   ["09", ["bin sentinel", "bin", "recycling", "waste", "trash", "anthropic"]],
+  ["10", ["coral", "group chat", "discord"]],
   ["01", ["jarvis"]],
   ["02", ["studysync", "study sync", "study"]],
   ["03", ["notion", "notion-planner", "notion planner", "planner", "menu bar"]],
@@ -41,7 +42,7 @@ function briefing(p: Project): string {
 const REGISTRY: Rule = {
   keywords: ["projects", "what have you built", "show projects", "show me", "portfolio", "everything"],
   response:
-    `Nine active entries in the project registry:\n` +
+    `Ten active entries in the project registry:\n` +
     PROJECTS.map((p) => `${p.id} — ${p.name}`).join("\n") +
     `\nType the name of any project for a full briefing.`,
 };

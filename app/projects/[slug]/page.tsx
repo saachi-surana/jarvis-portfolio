@@ -35,7 +35,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <span className="flex items-center gap-3 text-[#b3a3a7] text-right">SAACHI SURANA<span className="hidden sm:inline"> // CS &amp; DATA SCIENCE @ UW</span><ThemeSwitch /></span>
       </nav>
       <ProjectPageBody project={project} />
-      <nav aria-label="All projects" className="mt-3 grid grid-cols-3 lg:grid-cols-9 border-l border-t border-[rgba(184,15,46,0.18)]">
+      <nav aria-label="All projects" className="mt-3 grid grid-cols-2 lg:grid-cols-5 border-l border-t border-[rgba(184,15,46,0.18)]">
         {PROJECTS.map((p) => {
           const on = p.id === project.id;
           return (

@@ -14,7 +14,7 @@ const FALLBACK =
   `I didn't quite catch that. Try: 'show projects', a project name like 'jarvis' or 'query', 'experience', 'skills', or 'about'.`;
 
 export const RING_MESSAGES: Record<string, string> = {
-  "projects":       "Displaying active project registry. Nine entries on file. Type any project name for a full briefing.",
+  "projects":       "Displaying active project registry. Ten entries on file. Type any project name for a full briefing.",
   "github":         "Navigating to external GitHub portal — Saachi Surana's repositories now loading.",
   "about":          "Loading operator profile. Access granted.",
   "skills":         "Operator skill matrix online: languages, ML/AI, backend, frontend, and data tools. Type 'skills' for the full list.",
@@ -36,6 +36,7 @@ export const PROJECT_PING_MAP: Record<string, string> = {
   "STELLAR":   "07",
   "FLEXNET":   "08",
   "BIN":       "09",
+  "CORAL":     "10",
 };
 
 // Before the projects, or "what does she study" opens StudySync.
@@ -103,7 +104,7 @@ const GENERAL_RULES: Rule[] = [
     keywords: ["help", "what can you do", "commands", "options"],
     response:
       `Available queries:\n` +
-      `— Project names: jarvis, studysync, query, snip, trafficop, stellar, bin sentinel\n` +
+      `— Project names: jarvis, studysync, query, snip, trafficop, stellar, bin sentinel, coral\n` +
       `— 'show projects' — full registry\n` +
       `— 'experience' — work history\n` +
       `— 'skills' — operator skill matrix\n` +

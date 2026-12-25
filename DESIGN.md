@@ -267,6 +267,9 @@ HTTP load balancer in pure Go. Round-robin routing via lock-free atomic counter,
 CNN (ShallowConvNet variant) that predicts finger movements from ECoG brain signals (BCI Competition IV dataset 4). Lab research at the UW elementary particle experiment group (Hsu Lab), built as the final project of the lab's ML training on the UW PHYS417 curriculum.
 **GitHub:** https://github.com/saachi-surana/FlexNet
 
+### 09 — BIN SENTINEL, 10 — CORAL
+See `lib/projects.ts`.
+
 ---
 
 ## What This Site Is NOT

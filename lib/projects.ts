@@ -104,6 +104,20 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/abhay7dev/bin-sentinel",
     githubLabel: "VIEW ON GITHUB (TEAMMATE'S REPO)",
   },
+  {
+    id: "10", name: "CORAL", category: "fullstack",
+    summary: "Group chat bot that finds a time that works for everyone.",
+    description: "A team project. Mention @coral in a Discord group with something like \"dinner next weekend\" and it checks everyone's connected Google Calendars, then privately messages each person one time to vote on. If someone who has to be there says no, it tries the next-best time, then posts the final one to the group.",
+    built: [
+      "Understanding messages in plain language: a Claude classifier with rule-based backups",
+      "Attendance and voting rules: who is required or optional, reminders, and limits like \"I can't do Saturdays\"",
+      "A browser demo that runs the real bot in a simulated group chat",
+      "A script that tests every database migration on a fresh Postgres",
+    ],
+    stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Supabase", "Claude", "Google Calendar API", "Discord"],
+    github: "https://github.com/az-di/DH_Next",
+    githubLabel: "VIEW ON GITHUB (TEAMMATE'S REPO)",
+  },
 ];
 
 // URL slug for /projects/[slug], e.g. "STELLAR CLASSIFICATION" → "stellar-classification".

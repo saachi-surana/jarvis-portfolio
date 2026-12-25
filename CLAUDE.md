@@ -85,6 +85,7 @@ The Future is Female are under Project Facts below.
 - **Snip, TrafficOp**: copy taken from their READMEs (Chunk 2); not separately confirmed by Saachi.
 - **The Future is Female** (confirmed Dec 24): Bellevue, WA. "STEM education nonprofit teaching technical programming to students across the Seattle area."
 - **C2S Technologies** (confirmed Dec 24): worked in a team of five on AgriConnect, an AI/ML prototype that never shipped. Never say she built it independently or took it to production.
+- **Coral** (from its repo, az-di/DH_Next, and Saachi's 12 commits there, Dec 25): group chat bot that finds a time for everyone. Team project. She built the Claude message classifier with rule backups, the attendance and voting rules, the browser demo chat, and the database check script. Say Discord only: iMessage is in the code but was never confirmed working in a real group. Do not say it was built at DubHacks NEXT unless she confirms.
 - **Languages**: list C and C++ as separate items, never "C/C++".
 - Never claim LLM fine-tuning.
 
@@ -250,7 +251,7 @@ scrolling HTML, camera driven by scroll progress.
 - Ring click → queueMessage(RING_MESSAGES[sectionId]) → JarvisChat watches pendingMessage → types it out
 - Panel ping: JarvisChat scans responses for project names via PROJECT_PING_MAP → pingProject(id) → ProjectsPanel flashes .pinged for 700ms
 - OperatorOverlay: slides up from bottom of CenterPanel; triggered by "View profile" in the OPERATOR_ID card (ProfileButton.tsx; the old "// OPERATOR" label on the reactor was removed, Saachi disliked it) OR "about" keyword in chat; ESC/click-outside closes
-- Projects: 9 entries (01–09) in lib/projects.ts; rules in lib/projectRules.ts; responses in components/chat/responses.ts
+- Projects: 10 entries (01–10) in lib/projects.ts; rules in lib/projectRules.ts; responses in components/chat/responses.ts
 - Right sidebar order: OperatorID → Projects → Experience → Vitals → Network
 - Column widths live in `.hud-grid` (globals.css): content is wider than the center by request (Dec 23); phones show projects + experience first
 - Left sidebar order: About → Skills → Clock → Location → Operator → Diagnostics → Voice → Atmospheric

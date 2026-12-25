@@ -5,13 +5,13 @@ import { arhanReply } from "../lib/arhanChat";
 
 const CASES: [string, string][] = [
   ["hi", "Online and fully"], ["hello there", "Online and fully"],
-  ["hi, show me your projects", "Nine active"], ["which projects use python", "Nine active"],
+  ["hi, show me your projects", "Ten active"], ["which projects use python", "Ten active"],
   ["who is saachi", "OPERATOR PROFILE"], ["about", "OPERATOR PROFILE"],
   ["what does she study", "Saachi studies"], ["what's her major?", "Saachi studies"],
   ["is she hiring", "Direct contact"], ["email", "Direct contact"], ["resume", "Resume available"],
   ["where does she work", "WORK HISTORY"], ["research", "WORK HISTORY"], ["coreweave", "WORK HISTORY"],
   ["machine learning", "Operator skill"], ["skills?", "Operator skill"],
-  ["tell me about query", "QUERY"], ["q&a", "QUERY"], ["studysync", "STUDYSYNC"], ["stellar", "STELLAR"], ["bin sentinel", "BIN SENTINEL"],
+  ["tell me about query", "QUERY"], ["q&a", "QUERY"], ["studysync", "STUDYSYNC"], ["stellar", "STELLAR"], ["bin sentinel", "BIN SENTINEL"], ["coral", "CORAL"], ["notion planner", "NOTION-PLANNER"],
   ["party", "I didn't quite"], ["this thing", "I didn't quite"], ["startup", "I didn't quite"], ["when does she graduate", "I didn't quite"],
   ["red alert", "RED ALERT"], ["reset", "RETURNING"], ["thanks!", "My pleasure"],
 ];

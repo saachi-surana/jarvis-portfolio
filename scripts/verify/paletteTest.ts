@@ -28,7 +28,7 @@ export async function paletteTest(page: Page, fails: Failures) {
   const y2 = await page.evaluate(() => window.scrollY);
   if (Math.abs(y2 - y) > 4) fails.push(`palette: Escape moved the page ${y} → ${y2}`);
 
-  const slugs = ["jarvis", "studysync", "notion-planner", "query", "snip", "trafficop", "stellar-classification", "flexnet", "bin-sentinel"];
+  const slugs = ["jarvis", "studysync", "notion-planner", "query", "snip", "trafficop", "stellar-classification", "flexnet", "bin-sentinel", "coral"];
   for (const s of slugs) {
     const r = await page.request.get(`${BASE}/projects/${s}`);
     const html = await r.text();
