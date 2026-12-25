@@ -40,9 +40,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "03", name: "NOTION-PLANNER", category: "fullstack",
-    summary: "Mac app that puts my calendar, tasks, assignments, and music in one window.",
-    description: "An Electron app with four tabs: today's Google Calendar events, tasks stored in SQLite and synced to Notion, upcoming Canvas assignments color-coded by due date, and Spotify playback controls. Quick Add saves a note to Notion from any tab.",
-    stack: ["Electron", "React", "Node.js", "SQLite", "Notion API", "Google Calendar API", "Spotify API", "Canvas LMS API"],
+    summary: "Mac app that puts my calendar, tasks, focus timer, and music in one window.",
+    description: "An Electron app with four tabs: today's Google Calendar events, tasks stored in SQLite and synced to Notion, a Pomodoro focus timer, and Spotify playback controls. Quick Add saves a note to Notion from any tab.",
+    stack: ["Electron", "React", "Node.js", "SQLite", "Notion API", "Google Calendar API", "Spotify API"],
     github: "https://github.com/saachi-surana/notion-planner",
   },
   {
