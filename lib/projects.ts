@@ -33,8 +33,8 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "02", name: "STUDYSYNC", category: "ml",
-    summary: "Study assistant that runs fully on your laptop, with no cloud APIs.",
-    description: "Upload a lecture recording and it transcribes it locally with faster-Whisper (word-level timestamps), then a local Llama 3.2 model writes structured notes, a cheatsheet cross-referenced with past exams, and practice quizzes with feedback.",
+    summary: "Study assistant whose AI runs entirely on your laptop.",
+    description: "Upload a lecture recording and it transcribes it locally with faster-Whisper (word-level timestamps), then a local Llama 3.2 model writes structured notes, a cheatsheet cross-referenced with past exams, and practice quizzes with feedback. It can also look up course info from UW's public catalog.",
     stack: ["Python", "FastAPI", "faster-Whisper", "Ollama", "Llama 3.2", "ChromaDB", "SQLite", "React", "Docker"],
     github: "https://github.com/saachi-surana/studysync",
   },
