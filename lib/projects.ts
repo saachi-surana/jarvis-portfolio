@@ -94,10 +94,10 @@ export const PROJECTS: Project[] = [
   {
     id: "09", name: "BIN SENTINEL", category: "ml",
     summary: "AI recycling sorter that tells you which bin an item goes in, using your city's rules.",
-    description: "Hold an item up to the camera: computer vision identifies it, then a retrieval (RAG) pipeline looks up your city's recycling rules to decide the disposal category. Hackathon demo.",
+    description: "Hold an item up to the camera: COCO-SSD spots it in the browser and captures a photo, then Claude identifies it and checks it against your city's full recycling guidelines to decide between recycle, trash, compost, or hazardous. Hackathon demo.",
     built: [
-      "The detection pipeline: Claude Sonnet for detection, COCO-SSD for classification, TensorFlow.js for object tracking",
-      "The RAG pipeline over city recycling rules: ChromaDB, LangChain, sentence-transformers",
+      "The in-browser camera detection with TensorFlow.js and COCO-SSD",
+      "A separate RAG pipeline over the same city guidelines (ChromaDB, LangChain, sentence-transformers), used by a test endpoint",
     ],
     award: "Best Use of AI, Anthropic Startup-a-thon. Track award, AI Collective hackathon.",
     team: "Team of 4",
